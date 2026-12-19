@@ -206,9 +206,15 @@ def build_ai_chain_en(data_root: Path, docs: Path):
         return (s.groupby("cq")["值"].sum().sort_index() / 1e9,
                 s.pivot_table(index="cq", columns="公司", values="值", aggfunc="sum").sort_index() / 1e9)
 
+    comp_en = {"微软": "Microsoft", "Meta": "Meta", "亚马逊": "Amazon", "谷歌": "Alphabet",
+               "英伟达": "NVIDIA", "博通": "Broadcom", "AMD": "AMD", "应用材料": "Applied Materials",
+               "德州仪器": "Texas Instruments", "泛林": "Lam Research", "科磊": "KLA", "美光": "Micron",
+               "英特尔": "Intel", "高通": "Qualcomm", "Constellation": "Constellation",
+               "NRG Energy": "NRG Energy", "Talen": "Talen", "Vistra": "Vistra"}
     capex, capex_per = agg(cq(cloud), "Capex", 3)
     srev, srev_per = agg(cq(semi), "Rev", 6)
     prev, prev_per = agg(cq(power), "Rev", 2)
+    capex_per, srev_per, prev_per = en_cols(capex_per), en_cols(srev_per), en_cols(prev_per)
 
     def yoy(s):
         return (s.iloc[-1] / s.iloc[-5] - 1) * 100
