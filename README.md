@@ -8,10 +8,12 @@ fetch public daily bars → descriptive metrics & honest buy-and-hold reporting 
 single-file dark HTML panels — including a **55-year Nasdaq portrait** with a
 mechanical tops & bottoms episode library.
 
-**Live demo (GitHub Pages):** [index](https://kyk555.github.io/etf-market-monitor/) ·
+**Live demo (GitHub Pages):** [Nasdaq portrait](https://kyk555.github.io/etf-market-monitor/) ·
 [QQQ panel](https://kyk555.github.io/etf-market-monitor/qqq.html) ·
 [honest report](https://kyk555.github.io/etf-market-monitor/qqq_report.html) ·
-[family comparison](https://kyk555.github.io/etf-market-monitor/compare.html)
+[family comparison](https://kyk555.github.io/etf-market-monitor/compare.html) ·
+[macro quadrant](https://kyk555.github.io/etf-market-monitor/macro.html) ·
+[AI value-chain](https://kyk555.github.io/etf-market-monitor/ai_chain.html)
 
 > Every number this pipeline produces is a **description of the past** — price percentile,
 > trend position, drawdown, historical episodes. It is not a prediction, a trading signal, or
@@ -38,10 +40,30 @@ The **report format** that client-supplied strategies are delivered in, demonstr
 on a fixed buy-and-hold position: total return, CAGR, volatility, Sharpe, max drawdown,
 calendar-year table, monthly heatmap. No strategy logic is included by design.
 
+### Macro quadrant (`docs/macro.html`)
+
+Growth momentum × price momentum for one economy (United States sample, public
+official statistics: Census retail sales, BEA core PCE, Fed G.17 industrial production).
+Each indicator's marginal change is scored as a trailing 10-year percentile; the
+quadrant needs 2 consecutive months to switch. The page shows a 5-year trajectory
+through all four regimes — and a "when this page misleads" section.
+
+### AI value-chain structure demo (`docs/ai_chain.html`)
+
+A two-stage reconciliation structure: do upstream buyers' capex and midstream
+sellers' revenue tell the same story? Demonstrated on an **illustrative mini sample**
+(MSFT capex + NVDA revenue, compiled from SEC filings). The full multi-buyer /
+multi-supplier pipeline is not included.
+
 ### Single-ticker panel & family comparison
 QQQ metrics panel (price percentile, MA20/60 trend position, 52-week drawdown,
 realized volatility) and a QQQ/NDX/IXIC growth-of-100 comparison with return
 correlations.
+
+### Research notes (`research/notes/`)
+Concept-level notes on portfolio-construction frameworks — e.g.
+[tiered position sizing](research/notes/tiered-sizing-note.md): public literature and
+honest-evaluation requirements only; no parameters, no results, no signals.
 
 ## Architecture
 
@@ -86,10 +108,14 @@ etf_monitor/swings.py     ±10% mechanical top/bottom detection
 etf_monitor/extremes.py   long-run portrait statistics
 etf_monitor/compare.py    cross-series alignment, correlation, rebasing
 etf_monitor/panel.py      single-ticker dark HTML panel
-etf_monitor/pages.py      full-page renderers (report / portrait / comparison)
+etf_monitor/pages.py      full-page renderers (report / portrait / comparison / macro / ai-chain)
+etf_monitor/macro.py      momentum-deviation quadrant scoring (educational)
 scripts/build_pages.py    rebuilds docs/ for GitHub Pages
 data/                     bundled samples: QQQ (1999+), NDX (1985+), IXIC (1971+),
-                          ndx_tops_bottoms_1985_2026.csv (79-episode library)
+                          ndx_tops_bottoms_1985_2026.csv (79-episode library),
+                          sample_macro_us.csv (US official statistics),
+                          sample_ai_chain_mini.csv (2-ticker structure demo)
+research/notes/           concept-level research notes (no parameters, no results)
 tests/                    pandas-only smoke tests
 docs/                     pre-built demo site (GitHub Pages root)
 ```

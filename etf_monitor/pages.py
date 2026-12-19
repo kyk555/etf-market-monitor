@@ -11,7 +11,7 @@ import html
 import numpy as np
 import pandas as pd
 
-from etf_monitor.panel import _CSS, ACCENT, BG, CARD, LINE, MUTED, STRONG, TEXT
+from etf_monitor.panel import _CSS, ACCENT, BG, CARD, LINE, MUTED, STRONG, TEXT, nav
 
 
 def _heatmap(table: pd.DataFrame) -> str:
@@ -81,7 +81,7 @@ h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
 .method {{ background:{CARD}; border:1px solid #2a2e35; border-left:3px solid {ACCENT}; border-radius:8px; padding:12px 16px; color:{MUTED}; font-size:12.5px; line-height:1.7; }}
 </style></head>
 <body><div class="wrap">
-<div class="brand"><div class="b">ETF MARKET MONITOR</div><div class="t">honest report format · buy &amp; hold demo · no strategy logic</div></div>
+<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("qqq_report.html")}<div class="t">honest report format · buy &amp; hold demo · no strategy logic</div></div>
 <h1>Honest report — {html.escape(symbol)} buy &amp; hold</h1>
 <div class="asof">One position, held for the entire sample. This page demonstrates the <b>report format</b> that client-supplied strategies are delivered in — it contains no strategy logic of its own.</div>
 <div class="cards">{cards}</div>
@@ -217,7 +217,7 @@ h2 {{ color:{STRONG}; font-size:16px; margin:30px 0 8px; }}
 .three {{ display:flex; gap:24px; flex-wrap:wrap; }}
 </style></head>
 <body><div class="wrap">
-<div class="brand"><div class="b">ETF MARKET MONITOR</div><div class="t">nasdaq portrait · public data · educational</div></div>
+<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("index.html")}<div class="t">nasdaq portrait · public data · educational</div></div>
 <h1>Nasdaq portrait, 1971 → today</h1>
 <div class="asof">{s["growth_multiple"]:,.0f}× over {s["years_span"]} years · every number below is a description of the past</div>
 <div class="cards">
@@ -290,7 +290,7 @@ table.corr th {{ color:{MUTED}; font-weight:500; }}
 h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
 </style></head>
 <body><div class="wrap">
-<div class="brand"><div class="b">ETF MARKET MONITOR</div><div class="t">nasdaq family · descriptive comparison</div></div>
+<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("compare.html")}<div class="t">nasdaq family · descriptive comparison</div></div>
 <h1>Growth of 100 — QQQ, NDX, IXIC (2015 →)</h1>
 <div class="asof">the ETF and the two indexes it derives from · rebased to 100 at the first common date</div>
 <div class="chart"><svg viewBox="0 0 {w} {h}" width="100%" height="{h}">{"".join(lines)}
@@ -300,4 +300,160 @@ h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
 <h2>Correlation of daily returns (last ~3 years)</h2>
 <table class="corr">{header}{body}</table>
 <div class="disc">Descriptive only — the ETF tracks its index; differences come from fees, sampling and methodology. Not investment advice.</div>
+</div></body></html>"""
+
+
+def render_macro(economy: str, stats: dict, raw: pd.DataFrame) -> str:
+    """Macro quadrant page — momentum axes, trajectory, methodology box."""
+    from etf_monitor.macro import quadrant_colors
+
+    cur = stats["current"]
+    traj = stats["trajectory"].tail(60)
+    colors = quadrant_colors()
+
+    w, h = 560, 460
+    pts = []
+    path = []
+    for dt, row in traj.iterrows():
+        x = 20 + (row["growth"] + 1.2) / 2.4 * (w - 40)
+        y = 20 + (1.2 - row["price"]) / 2.4 * (h - 40)
+        pts.append((x, y, row["quadrant"], dt))
+    path_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y, _, _ in pts)
+    dots = "".join(
+        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{2 if i < len(pts) - 1 else 7}" '
+        f'fill="{colors.get(q, TEXT)}" fill-opacity="{0.45 if i < len(pts) - 1 else 1}"/>'
+        for i, (x, y, q, _) in enumerate(pts)
+    )
+    axis_lines = (
+        f'<line x1="{w / 2}" y1="10" x2="{w / 2}" y2="{h - 10}" stroke="#2a2e35" stroke-width="1.5"/>'
+        f'<line x1="10" y1="{h / 2}" x2="{w - 10}" y2="{h / 2}" stroke="#2a2e35" stroke-width="1.5"/>'
+    )
+    labels = (
+        f'<text x="{w / 2}" y="20" fill="{MUTED}" font-size="11" text-anchor="middle">expansion (growth↑ price↑)</text>'
+        f'<text x="{w / 2}" y="{h - 8}" fill="{MUTED}" font-size="11" text-anchor="middle">contraction</text>'
+        f'<text x="14" y="{h / 2 - 6}" fill="{MUTED}" font-size="11">stagflation-pressure</text>'
+        f'<text x="{w - 14}" y="{h / 2 - 6}" fill="{MUTED}" font-size="11" text-anchor="end">recovery</text>'
+        f'<text x="{w - 12}" y="{h / 2 + 16}" fill="{MUTED}" font-size="11" text-anchor="end">growth momentum →</text>'
+        f'<text x="14" y="24" fill="{MUTED}" font-size="11">↑ price momentum</text>'
+    )
+    d_last = str(traj.index[-1].date())
+    traj_svg = (
+        f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img" aria-label="macro quadrant trajectory">'
+        f'{axis_lines}{labels}<polyline fill="none" stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 3" points="{path_pts}"/>'
+        f'{dots}</svg>'
+    )
+
+    def card(k, v, s=""):
+        return f'<div class="card"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{s}</div></div>'
+
+    qcolor = colors.get(cur["quadrant"], TEXT)
+    cards = "".join(
+        [
+            card(
+                "Current quadrant",
+                f'<b style="color:{qcolor}">{cur["quadrant"]}</b>',
+                f"as of {d_last} · 2-month confirmation rule applies",
+            ),
+            card("Growth momentum score", f'{cur["growth"]:+.2f}', f"sources: {', '.join(stats['growth_cols'])}"),
+            card("Price momentum score", f'{cur["price"]:+.2f}', f"sources: {', '.join(stats['price_cols'])}"),
+            card("Trajectory length", f'{stats["n_months"]}m', "scored months with full inputs"),
+        ]
+    )
+    sources = "".join(f"<li>{html.escape(str(s))}</li>" for s in raw["source"].dropna().unique()[:6])
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Macro quadrant — {html.escape(economy)}</title><style>{_CSS}
+.two {{ display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; }}
+h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
+.method {{ background:{CARD}; border:1px solid #2a2e35; border-left:3px solid {ACCENT}; border-radius:8px; padding:12px 16px; color:{MUTED}; font-size:12.5px; line-height:1.7; }}
+.method ul {{ margin:6px 0 0; padding-left:18px; }}
+</style></head>
+<body><div class="wrap">
+<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("macro.html")}<div class="t">macro quadrant · public official data · educational sample</div></div>
+<h1>Macro quadrant — {html.escape(economy)}</h1>
+<div class="asof">growth momentum × price momentum · the score is where today's marginal change sits in its own 10-year history</div>
+<div class="cards">{cards}</div>
+<div class="two">
+<div class="chart" style="max-width:{w + 40}px">{traj_svg}
+<div class="legend">dash = 5-year path · big dot = latest month · quadrant confirmed only after 2 consecutive months</div></div>
+<div><h2 style="margin-top:0">Method</h2><div class="method">
+For each indicator: <b>momentum = mean(last 3m) − mean(last 24m)</b> — the series' own marginal change, not its absolute level.
+The momentum is then scored as a <b>trailing 10-year percentile</b> mapped to [−1, +1]. Averages per axis make the
+growth and price scores. Quadrant switches require 2 consecutive months. Migration arrows would be linear extrapolation
+of the last 3 months — explicitly <b>not a forecast</b>, omitted here.
+</div>
+<h2>Data sources</h2><div class="method"><ul>{sources}</ul></div></div>
+</div>
+<h2>When this page misleads</h2>
+<div class="method">Percentile momentum is a description of where an economy's marginal change sits in its own history —
+regimes persist and reverse without warning. A quadrant is not a recommendation: the same quadrant has preceded very
+different asset outcomes in different cycles.</div>
+<div class="disc">Educational tool built from public official statistics. Describes the past; implements no strategy; not investment advice.</div>
+</div></body></html>"""
+
+
+
+
+def render_ai_chain(sample: pd.DataFrame) -> str:
+    """AI value-chain structure demo — two-stage reconciliation on a mini sample."""
+    capex = sample[sample["stage"] == "upstream_cloud_capex"].set_index("period_end")["usd"].astype(float)
+    rev = sample[sample["stage"] == "midstream_semis_revenue"].set_index("period_end")["usd"].astype(float)
+    capex = capex.sort_index() / 1e9
+    rev = rev.sort_index() / 1e9
+
+    def bars(series, color, title):
+        w, h = 520, 220
+        hi = float(series.max()) * 1.1
+        n = len(series)
+        bw = (w - 20) / n * 0.7
+        rects = "".join(
+            f'<rect x="{10 + i * (w - 20) / n:.1f}" y="{h - 24 - v / hi * (h - 44):.1f}" width="{bw:.1f}" '
+            f'height="{v / hi * (h - 44):.1f}" fill="{color}" fill-opacity="0.8"/>'
+            for i, v in enumerate(series.values)
+        )
+        labels = "".join(
+            f'<text x="{10 + (i + 0.5) * (w - 20) / n:.1f}" y="{h - 8}" fill="{MUTED}" font-size="9" text-anchor="middle">'
+            f'{str(idx)[2:7]}</text>'
+            for i, idx in enumerate(series.index)
+        )
+        return (
+            f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img" aria-label="{title}">{rects}{labels}</svg>'
+        )
+
+    capex_g = (capex.iloc[-4:].mean() / capex.iloc[-8:-4].mean() - 1) * 100
+    rev_g = (rev.iloc[-4:].mean() / rev.iloc[-8:-4].mean() - 1) * 100
+
+    def card(k, v, s=""):
+        return f'<div class="card"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{s}</div></div>'
+
+    cards = "".join(
+        [
+            card("MSFT capex, qtr avg", f'${capex.iloc[-4:].mean():,.1f}B', "latest 4 quarters (upstream buyer)"),
+            card("capex 2q-over-2q", f'{capex_g:+.1f}%', "latest-4q avg vs prior-4q avg"),
+            card("NVDA revenue, qtr avg", f'${rev.iloc[-4:].mean():,.1f}B', "latest 4 quarters (midstream seller)"),
+            card("revenue 2q-over-2q", f'{rev_g:+.1f}%', "latest-4q avg vs prior-4q avg"),
+        ]
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI value-chain — structure demo</title><style>{_CSS}
+.two {{ display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; }}
+h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
+.method {{ background:{CARD}; border:1px solid #2a2e35; border-left:3px solid {ACCENT}; border-radius:8px; padding:12px 16px; color:{MUTED}; font-size:12.5px; line-height:1.7; }}
+</style></head>
+<body><div class="wrap">
+<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("ai_chain.html")}<div class="t">ai value-chain · structure demo · mini sample</div></div>
+<h1>AI value-chain — two-stage reconciliation demo</h1>
+<div class="asof">upstream buyers' capex vs midstream sellers' revenue — do the flows reconcile? · <b>illustrative mini sample (MSFT capex + NVDA revenue only)</b></div>
+<div class="cards">{cards}</div>
+<div class="two">
+<div class="chart"><h2 style="margin-top:0">Upstream — MSFT quarterly capex ($B)</h2>{bars(capex, ACCENT, "capex")}</div>
+<div class="chart"><h2 style="margin-top:0">Midstream — NVDA quarterly revenue ($B)</h2>{bars(rev, "#7ee787", "revenue")}</div>
+</div>
+<h2>What the full version adds</h2>
+<div class="method">The complete pipeline aggregates <b>four cloud buyers' capex</b> against <b>ten semiconductor suppliers' revenue</b>
+and four independent power producers, per quarter with filing-date alignment — checking whether buyer spending and seller
+bookings tell the same story, stage by stage. This public demo shows the structure on one buyer and one seller;
+the full compiled dataset is not included.</div>
+<div class="disc">Figures compiled from SEC filings (10-Q/10-K XBRL items), public information; educational demonstration only. Not investment advice.</div>
 </div></body></html>"""

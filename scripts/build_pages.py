@@ -44,6 +44,20 @@ def build() -> None:
     }
     (DOCS / "compare.html").write_text(pages.render_compare(trio), encoding="utf-8")
 
+    # 3b. macro quadrant (United States sample — public official statistics)
+    macro_raw = pd.read_csv(DATA / "sample_macro_us.csv")
+    from etf_monitor import macro as macro_mod
+
+    macro_stats = macro_mod.compute(macro_raw)
+    (DOCS / "macro.html").write_text(
+        pages.render_macro("United States", macro_stats, macro_raw),
+        encoding="utf-8",
+    )
+
+    # 3c. AI value-chain structure demo (mini sample: MSFT capex + NVDA revenue)
+    ai_sample = pd.read_csv(DATA / "sample_ai_chain_mini.csv")
+    (DOCS / "ai_chain.html").write_text(pages.render_ai_chain(ai_sample), encoding="utf-8")
+
     # 4. Nasdaq portrait (IXIC 1971+, NDX 1985+, ±10% swing episodes)
     ixic_close = pd.read_csv(DATA / "sample_ixic_full.csv").set_index("date")["close"].astype(float)
     ixic_close.index = pd.to_datetime(ixic_close.index)
