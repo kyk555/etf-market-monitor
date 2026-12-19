@@ -214,6 +214,9 @@ def build_ai_chain_en(data_root: Path, docs: Path):
     capex, capex_per = agg(cq(cloud), "Capex", 3)
     srev, srev_per = agg(cq(semi), "Rev", 6)
     prev, prev_per = agg(cq(power), "Rev", 2)
+    def en_cols(per):
+        return per.rename(columns=comp_en)
+
     capex_per, srev_per, prev_per = en_cols(capex_per), en_cols(srev_per), en_cols(prev_per)
 
     def yoy(s):
