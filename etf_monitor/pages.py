@@ -371,7 +371,7 @@ h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
 <body><div class="wrap">
 <div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("macro.html")}<div class="t">macro quadrant · public official data · educational sample</div></div>
 <h1>Macro quadrant — {html.escape(economy)}</h1>
-<div class="asof">growth momentum × price momentum · the score is where today's marginal change sits in its own 10-year history</div>
+<div class="asof">growth momentum × price momentum · the score is where today's marginal change sits in its own 10-year history · <b>frozen snapshot</b> — the pipeline refreshes live in production, the public demo ships at a fixed cutoff</div>
 <div class="cards">{cards}</div>
 <div class="two">
 <div class="chart" style="max-width:{w + 40}px">{traj_svg}
@@ -394,66 +394,129 @@ different asset outcomes in different cycles.</div>
 
 
 
-def render_ai_chain(sample: pd.DataFrame) -> str:
-    """AI value-chain structure demo — two-stage reconciliation on a mini sample."""
-    capex = sample[sample["stage"] == "upstream_cloud_capex"].set_index("period_end")["usd"].astype(float)
-    rev = sample[sample["stage"] == "midstream_semis_revenue"].set_index("period_end")["usd"].astype(float)
-    capex = capex.sort_index() / 1e9
-    rev = rev.sort_index() / 1e9
 
-    def bars(series, color, title):
-        w, h = 520, 220
-        hi = float(series.max()) * 1.1
-        n = len(series)
-        bw = (w - 20) / n * 0.7
-        rects = "".join(
-            f'<rect x="{10 + i * (w - 20) / n:.1f}" y="{h - 24 - v / hi * (h - 44):.1f}" width="{bw:.1f}" '
-            f'height="{v / hi * (h - 44):.1f}" fill="{color}" fill-opacity="0.8"/>'
-            for i, v in enumerate(series.values)
-        )
+
+
+
+def render_ai_chain(cloud: pd.DataFrame, semis: pd.DataFrame, power: pd.DataFrame) -> str:
+    """AI value-chain hub — full compiled dataset, frozen snapshot.
+
+    Stage 1: cloud buyers' capex (4 hyperscalers) · Stage 2: semis revenue (10
+    suppliers) · Stage 3: power producers' revenue (4 IPPs). Companies report on
+    different fiscal calendars, so everything is aligned to **calendar quarters**
+    (period_end mapped to its calendar quarter; quarters with low company coverage
+    are dropped and noted). Aggregates and YoY growth per stage; the dataset ships
+    complete but frozen at a cutoff — the pipeline itself supports live updating.
+    """
+
+    def calendar_quarter(df: pd.DataFrame) -> pd.DataFrame:
+        out = df.copy()
+        out["cq"] = pd.to_datetime(out["period_end"]).dt.to_period("Q").astype(str)
+        return out
+
+    def stage(df: pd.DataFrame, indicator: str, min_companies: int):
+        s = calendar_quarter(df[df["indicator"] == indicator])
+        cnt = s.groupby("cq")["company"].nunique()
+        keep = cnt[cnt >= min_companies].index
+        s = s[s["cq"].isin(keep)]
+        agg = s.groupby("cq")["value_usd"].sum().sort_index() / 1e9
+        per = s.pivot_table(index="cq", columns="company", values="value_usd", aggfunc="sum").sort_index() / 1e9
+        return agg, per, int(cnt.loc[keep].min())
+
+    capex, capex_per, nc = stage(cloud, "Capex", 3)
+    srev, srev_per, ns = stage(semis, "Rev", 6)
+    prev, prev_per, np_ = stage(power, "Rev", 2)
+
+    def yoy(s):
+        return (s.iloc[-1] / s.iloc[-5] - 1) * 100 if len(s) >= 5 else float("nan")
+
+    capex_yoy, srev_yoy, prev_yoy = yoy(capex), yoy(srev), yoy(prev)
+
+    def lines_chart(series_list, names, colors):
+        w, h = 1050, 300
+        hi = max(float(s.max()) for s in series_list) * 1.08
+        n = len(series_list[0])
+        lines = []
+        for s, c in zip(series_list, colors):
+            pts = " ".join(
+                f"{i / (n - 1) * (w - 20) + 10:.1f},{h - 26 - v / hi * (h - 44):.1f}" for i, v in enumerate(s.values)
+            )
+            lines.append(f'<polyline fill="none" stroke="{c}" stroke-width="2" points="{pts}"/>')
+        idx = series_list[0].index
         labels = "".join(
-            f'<text x="{10 + (i + 0.5) * (w - 20) / n:.1f}" y="{h - 8}" fill="{MUTED}" font-size="9" text-anchor="middle">'
-            f'{str(idx)[2:7]}</text>'
-            for i, idx in enumerate(series.index)
+            f'<text x="{i / max(1, n - 1) * (w - 20) + 10:.1f}" y="{h - 6}" fill="{MUTED}" font-size="10" text-anchor="middle">'
+            f'{str(v)[:7]}</text>' for i, v in enumerate(idx) if i % 6 == 0
+        )
+        legend = "".join(
+            f'<span style="color:{c}">■</span> <span style="color:{TEXT};margin-right:16px">{n_}</span>'
+            for c, n_ in zip(colors, names)
         )
         return (
-            f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img" aria-label="{title}">{rects}{labels}</svg>'
+            f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img" aria-label="three stages">{"".join(lines)}{labels}</svg>'
+            f'<div class="legend">{legend}<span style="color:{MUTED};margin-left:20px">quarterly, $B · calendar-quarter alignment</span></div>'
         )
-
-    capex_g = (capex.iloc[-4:].mean() / capex.iloc[-8:-4].mean() - 1) * 100
-    rev_g = (rev.iloc[-4:].mean() / rev.iloc[-8:-4].mean() - 1) * 100
 
     def card(k, v, s=""):
         return f'<div class="card"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{s}</div></div>'
 
+    def arrow(v):
+        return "▲" if v >= 0 else "▼"
+
+    cut = str(max(pd.Period(q, freq="Q").end_time.date() for q in [capex.index[-1], srev.index[-1], prev.index[-1]]))
     cards = "".join(
         [
-            card("MSFT capex, qtr avg", f'${capex.iloc[-4:].mean():,.1f}B', "latest 4 quarters (upstream buyer)"),
-            card("capex 2q-over-2q", f'{capex_g:+.1f}%', "latest-4q avg vs prior-4q avg"),
-            card("NVDA revenue, qtr avg", f'${rev.iloc[-4:].mean():,.1f}B', "latest 4 quarters (midstream seller)"),
-            card("revenue 2q-over-2q", f'{rev_g:+.1f}%', "latest-4q avg vs prior-4q avg"),
+            card("Stage 1 · cloud capex", f'${capex.iloc[-1]:,.0f}B', f"4 buyers, {arrow(capex_yoy)} {capex_yoy:+.0f}% YoY · {capex.index[-1]}"),
+            card("Stage 2 · semis revenue", f'${srev.iloc[-1]:,.0f}B', f"10 suppliers, {arrow(srev_yoy)} {srev_yoy:+.0f}% YoY · {srev.index[-1]}"),
+            card("Stage 3 · power revenue", f'${prev.iloc[-1]:,.0f}B', f"4 IPPs, {arrow(prev_yoy)} {prev_yoy:+.0f}% YoY · {prev.index[-1]}"),
+            card("Buyer–seller spread", f'<b>{capex_yoy - srev_yoy:+.0f}pp</b>', "capex YoY − semis revenue YoY — the reconciliation gap"),
         ]
     )
+
+    # align the three aggregates on their common calendar quarters
+    common = sorted(set(capex.index) & set(srev.index) & set(prev.index))
+    c2, s2, p2 = capex[common], srev[common], prev[common]
+    chart = lines_chart([c2, s2, p2], ["cloud capex", "semis revenue", "power revenue"],
+                        [ACCENT, "#7ee787", "#7ea6d9"])
+
+    def per_table(per: pd.DataFrame) -> str:
+        tail = per.tail(4).iloc[::-1]
+        head = "<tr><th>quarter</th>" + "".join(f"<th>{c}</th>" for c in per.columns) + "<th>Total</th></tr>"
+        rows = ""
+        for idx, row in tail.iterrows():
+            cells = "".join(("<td>—</td>" if v != v else f"<td>{v:,.1f}</td>") for v in row.values)
+            total = row.sum(skipna=True)
+            rows += f'<tr><td style="color:{MUTED}">{idx}</td>{cells}<td><b>{total:,.1f}</b></td></tr>'
+        return f'<table class="evt">{head}{rows}</table>'
+
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>AI value-chain — structure demo</title><style>{_CSS}
+<title>AI value-chain — capex vs revenue reconciliation</title><style>{_CSS}
 .two {{ display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; }}
 h2 {{ color:{STRONG}; font-size:16px; margin:28px 0 8px; }}
 .method {{ background:{CARD}; border:1px solid #2a2e35; border-left:3px solid {ACCENT}; border-radius:8px; padding:12px 16px; color:{MUTED}; font-size:12.5px; line-height:1.7; }}
+table.evt {{ border-collapse:collapse; font-size:12px; }}
+table.evt th, table.evt td {{ padding:4px 9px; text-align:left; border-bottom:1px solid #2a2e35; font-variant-numeric:tabular-nums; }}
+table.evt th {{ color:{MUTED}; font-weight:500; font-size:11px; }}
+.frozen {{ display:inline-block; background:{CARD}; border:1px solid {ACCENT}; color:{ACCENT}; border-radius:999px; padding:3px 12px; font-size:12px; }}
 </style></head>
 <body><div class="wrap">
-<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("ai_chain.html")}<div class="t">ai value-chain · structure demo · mini sample</div></div>
-<h1>AI value-chain — two-stage reconciliation demo</h1>
-<div class="asof">upstream buyers' capex vs midstream sellers' revenue — do the flows reconcile? · <b>illustrative mini sample (MSFT capex + NVDA revenue only)</b></div>
+<div class="brand"><div class="b">ETF MARKET MONITOR</div>{nav("ai_chain.html")}<div class="t">ai value-chain · full compiled dataset · frozen snapshot</div></div>
+<h1>AI value-chain — capex vs revenue, three stages</h1>
+<div class="asof">upstream buyers fund the chain; midstream suppliers book it; downstream power sells the electricity it all draws — do the three stages tell the same story?</div>
 <div class="cards">{cards}</div>
+<h2>The three stages, quarterly ($B)</h2>
+<div class="chart">{chart}</div>
+<h2>Per-company detail (latest 4 quarters)</h2>
+<div class="method">Companies report on different fiscal calendars; all series here are aligned to <b>calendar quarters</b>, and quarters with low reporting coverage are dropped per stage (min {nc} / {ns} / {np_} companies). "—" = no report in that calendar quarter.</div>
 <div class="two">
-<div class="chart"><h2 style="margin-top:0">Upstream — MSFT quarterly capex ($B)</h2>{bars(capex, ACCENT, "capex")}</div>
-<div class="chart"><h2 style="margin-top:0">Midstream — NVDA quarterly revenue ($B)</h2>{bars(rev, "#7ee787", "revenue")}</div>
+<div><div class="method" style="margin-bottom:10px"><b>Stage 1 — cloud buyers' capex</b> (from cash-flow statements)</div>{per_table(capex_per)}</div>
+<div><div class="method" style="margin-bottom:10px"><b>Stage 2 — semis revenue</b> / <b>Stage 3 — power revenue</b></div>{per_table(srev_per)}<h2>Data files</h2><div class="method">data/ai_chain/*.csv — every row carries its XBRL item, disclosure date and fiscal period, so any number can be traced back to its filing.</div></div>
 </div>
-<h2>What the full version adds</h2>
-<div class="method">The complete pipeline aggregates <b>four cloud buyers' capex</b> against <b>ten semiconductor suppliers' revenue</b>
-and four independent power producers, per quarter with filing-date alignment — checking whether buyer spending and seller
-bookings tell the same story, stage by stage. This public demo shows the structure on one buyer and one seller;
-the full compiled dataset is not included.</div>
+<h2>Scope &amp; freshness</h2>
+<div class="method"><span class="frozen">frozen snapshot · data through {cut}</span><br>
+This repository ships the <b>complete compiled dataset</b> — 4 hyperscalers (2008 →), 10 semiconductor suppliers and
+4 independent power producers (2020 →), every row traced to its XBRL item and filing date. It is a <b>frozen
+snapshot</b>: the collection pipeline is built for live updating (quarterly filings land and the pages regenerate),
+but the public demo intentionally ships at a fixed cutoff. Fresh updates are part of the delivered service, not this page.</div>
 <div class="disc">Figures compiled from SEC filings (10-Q/10-K XBRL items), public information; educational demonstration only. Not investment advice.</div>
 </div></body></html>"""

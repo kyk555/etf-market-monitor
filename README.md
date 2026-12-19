@@ -1,19 +1,18 @@
 # ETF Market Monitor
 
 [![ci](https://github.com/kyk555/etf-market-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/kyk555/etf-market-monitor/actions/workflows/ci.yml)
+[![data](https://img.shields.io/badge/data-frozen%20snapshot%20%C2%B7%20live--refresh%20capable-f59e0b)](#scope--freshness)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An **educational, self-contained Nasdaq data pipeline**:
-fetch public daily bars → descriptive metrics & honest buy-and-hold reporting →
-single-file dark HTML panels — including a **55-year Nasdaq portrait** with a
-mechanical tops & bottoms episode library.
+**One pipeline, six living pages**: fetch public market data → descriptive statistics →
+self-contained dark HTML — including a **55-year Nasdaq portrait** with a mechanical
+79-episode tops & bottoms library, an honest buy-and-hold report format, and a
+growth × price macro quadrant, and a full AI value-chain reconciliation. The repo ships a **frozen snapshot with live-refresh capability** — the pipeline updates in production; the public demo ships at a fixed cutoff.
 
-**Live demo (GitHub Pages):** [Nasdaq portrait](https://kyk555.github.io/etf-market-monitor/) ·
-[QQQ panel](https://kyk555.github.io/etf-market-monitor/qqq.html) ·
-[honest report](https://kyk555.github.io/etf-market-monitor/qqq_report.html) ·
-[family comparison](https://kyk555.github.io/etf-market-monitor/compare.html) ·
-[macro quadrant](https://kyk555.github.io/etf-market-monitor/macro.html) ·
-[AI value-chain](https://kyk555.github.io/etf-market-monitor/ai_chain.html)
+**Live demo →** [**kyk555.github.io/etf-market-monitor**](https://kyk555.github.io/etf-market-monitor/)
+(portrait · QQQ panel · honest report · comparison · macro quadrant · AI value-chain)
+
+![Nasdaq portrait — log growth, underwater drawdown, extremes](output/hero.png)
 
 > Every number this pipeline produces is a **description of the past** — price percentile,
 > trend position, drawdown, historical episodes. It is not a prediction, a trading signal, or
@@ -22,7 +21,6 @@ mechanical tops & bottoms episode library.
 ## What's inside
 
 ### Nasdaq portrait (`docs/index.html`)
-![Nasdaq portrait](output/portrait.png)
 
 - **55 years of growth** on a log axis (Nasdaq Composite, 1971 → today)
 - headline extremes with equal weight on both sides: +10.53% CAGR, but also a
@@ -48,12 +46,14 @@ Each indicator's marginal change is scored as a trailing 10-year percentile; the
 quadrant needs 2 consecutive months to switch. The page shows a 5-year trajectory
 through all four regimes — and a "when this page misleads" section.
 
-### AI value-chain structure demo (`docs/ai_chain.html`)
+### AI value-chain hub (`docs/ai_chain.html`)
 
-A two-stage reconciliation structure: do upstream buyers' capex and midstream
-sellers' revenue tell the same story? Demonstrated on an **illustrative mini sample**
-(MSFT capex + NVDA revenue, compiled from SEC filings). The full multi-buyer /
-multi-supplier pipeline is not included.
+The **full compiled dataset, frozen snapshot** (data through 2026-09-30): 4 cloud
+buyers' capex (2008 →), 10 semiconductor suppliers' revenue and 4 independent power
+producers (2020 →) — three stages reconciled on calendar quarters, every row traced
+to its XBRL item and filing date. Companies report on different fiscal calendars;
+low-coverage quarters are dropped per stage. Fresh updates are part of the delivered
+service, not the public page.
 
 ### Single-ticker panel & family comparison
 QQQ metrics panel (price percentile, MA20/60 trend position, 52-week drawdown,
@@ -111,10 +111,12 @@ etf_monitor/panel.py      single-ticker dark HTML panel
 etf_monitor/pages.py      full-page renderers (report / portrait / comparison / macro / ai-chain)
 etf_monitor/macro.py      momentum-deviation quadrant scoring (educational)
 scripts/build_pages.py    rebuilds docs/ for GitHub Pages
+scripts/update_data.py    live-refresh capability (manual dispatch; demo ships frozen)
 data/                     bundled samples: QQQ (1999+), NDX (1985+), IXIC (1971+),
                           ndx_tops_bottoms_1985_2026.csv (79-episode library),
                           sample_macro_us.csv (US official statistics),
-                          sample_ai_chain_mini.csv (2-ticker structure demo)
+                          ai_chain/ (full compiled dataset: 4 hyperscalers 2008+,
+                          10 semis + 4 IPPs 2020+, XBRL-traceable)
 research/notes/           concept-level research notes (no parameters, no results)
 tests/                    pandas-only smoke tests
 docs/                     pre-built demo site (GitHub Pages root)

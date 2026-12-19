@@ -1,0 +1,30 @@
+name: data refresh (manual — demonstrates live-update capability)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy yfinance
+      - run: python scripts/update_data.py
+      - run: python scripts/build_pages.py
+      - name: commit if changed
+        run: |
+          git config user.name "kyk555"
+          git config user.email "kyk555@users.noreply.github.com"
+          if git diff --quiet data/ docs/; then
+            echo "no changes"
+          else
+            git add data/ docs/
+            git commit -m "auto: weekly data refresh [skip ci]"
+            git push
+          fi
