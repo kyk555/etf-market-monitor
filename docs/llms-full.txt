@@ -1,0 +1,25 @@
+# etf-market-monitor
+
+An educational, self-contained Nasdaq data pipeline: public daily bars -> descriptive
+statistics -> self-contained dark HTML panels. Frozen snapshot with live-refresh
+capability. All numbers describe the past; nothing here is investment advice.
+
+## Pages
+- [index.html](https://kyk555.github.io/etf-market-monitor/): Nasdaq portrait 1971->2026 - log growth, underwater drawdown, monthly heatmap, 79-episode tops & bottoms library with historical cause labels, intrayear max-drop vs full-year return.
+- [qqq.html](https://kyk555.github.io/etf-market-monitor/qqq.html): QQQ panel - price percentile (10y), MA20/60 trend position, 52-week drawdown, realized volatility.
+- [qqq_report.html](https://kyk555.github.io/etf-market-monitor/qqq_report.html): honest buy-and-hold report format (CAGR, vol, Sharpe, max drawdown, calendar years, monthly heatmap, rolling win-rate).
+- [compare.html](https://kyk555.github.io/etf-market-monitor/compare.html): QQQ vs NDX vs IXIC growth-of-100 and return correlations.
+- [macro.html](https://kyk555.github.io/etf-market-monitor/macro.html): global macro quadrant - 9 economies on growth x price momentum axes (+9 country detail pages).
+- [ai_chain.html](https://kyk555.github.io/etf-market-monitor/ai_chain.html): AI value-chain - cloud capex vs semiconductor revenue vs power producer revenue, 3-stage reconciliation (frozen dataset).
+- [tops_bottoms.html](https://kyk555.github.io/etf-market-monitor/tops_bottoms.html): the 79-episode tops & bottoms visualization with hit-band methodology.
+
+## Open data (JSON)
+- [api/episodes.json](https://kyk555.github.io/etf-market-monitor/api/episodes.json): all 79 episodes with dates, depth, duration, confirmation lag and historical cause.
+- [api/intrayear.json](https://kyk555.github.io/etf-market-monitor/api/intrayear.json): per-year intrayear max drawdown vs full-year return (Nasdaq Composite, 1971+).
+- [api/rolling_winrate.json](https://kyk555.github.io/etf-market-monitor/api/rolling_winrate.json): rolling 1y/3y/5y holding win-rates.
+- [api/qqq_panel.json](https://kyk555.github.io/etf-market-monitor/api/qqq_panel.json): current QQQ descriptive metrics.
+- [api/qqq_report.json](https://kyk555.github.io/etf-market-monitor/api/qqq_report.json): buy-and-hold report metrics.
+
+## Notes
+- Tops & bottoms rule: +/-10% mechanical swing, fully reproducible via etf_monitor/swings.py.
+- The repo implements no trading strategy and provides no investment advice.

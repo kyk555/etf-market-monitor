@@ -1,0 +1,23 @@
+[
+ {
+  "window_years": 1,
+  "windows": 13766,
+  "positive_pct": 76.5,
+  "avg_return_pct": 13.1,
+  "worst_return_pct": -62.9
+ },
+ {
+  "window_years": 3,
+  "windows": 13262,
+  "positive_pct": 84.6,
+  "avg_return_pct": 41.9,
+  "worst_return_pct": -74.1
+ },
+ {
+  "window_years": 5,
+  "windows": 12758,
+  "positive_pct": 87.1,
+  "avg_return_pct": 80.3,
+  "worst_return_pct": -60.1
+ }
+]
