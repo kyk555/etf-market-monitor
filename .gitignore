@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+data/*_daily.csv
+!data/sample_qqq.csv

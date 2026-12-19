@@ -1,0 +1,6 @@
+pandas>=2.0
+numpy>=1.24
+
+# optional data sources (pip install .[sources] style; listed here for convenience)
+yfinance>=0.2.40
+akshare>=1.13
