@@ -1,78 +1,116 @@
 # ETF Market Monitor
 
-An **educational, self-contained ETF data pipeline**:
-fetch public daily bars → compute descriptive metrics → render a single-file dark HTML panel.
+[![ci](https://github.com/kyk555/etf-market-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/kyk555/etf-market-monitor/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+An **educational, self-contained Nasdaq data pipeline**:
+fetch public daily bars → descriptive metrics & honest buy-and-hold reporting →
+single-file dark HTML panels — including a **55-year Nasdaq portrait** with a
+mechanical tops & bottoms episode library.
+
+**Live demo (GitHub Pages):** [index](https://kyk555.github.io/etf-market-monitor/) ·
+[QQQ panel](https://kyk555.github.io/etf-market-monitor/qqq.html) ·
+[honest report](https://kyk555.github.io/etf-market-monitor/qqq_report.html) ·
+[family comparison](https://kyk555.github.io/etf-market-monitor/compare.html)
 
 > Every number this pipeline produces is a **description of the past** — price percentile,
-> trend position, distance from highs. It is not a prediction, a trading signal, or
+> trend position, drawdown, historical episodes. It is not a prediction, a trading signal, or
 > investment advice. See [Disclaimer](#disclaimer).
 
-![QQQ panel sample](output/QQQ_panel.png)
+## What's inside
 
-## What it does
+### Nasdaq portrait (`docs/index.html`)
+![Nasdaq portrait](output/portrait.png)
+
+- **55 years of growth** on a log axis (Nasdaq Composite, 1971 → today)
+- headline extremes with equal weight on both sides: +10.53% CAGR, but also a
+  **-77.9% max drawdown** that took 12.3 years to recover
+- a full **monthly returns heatmap** (NDX, 1985 → today)
+- a **tops & bottoms episode library**: a ±10% mechanical swing rule cuts 79
+  historical episodes — depth distribution, ten deepest episodes with confirmation
+  lag honestly disclosed, ten largest single-day moves
+- a "when these numbers mislead" section: every episode is stamped *after* the fact
+
+### Honest report (`docs/qqq_report.html`)
+![Honest report](output/report.png)
+
+The **report format** that client-supplied strategies are delivered in, demonstrated
+on a fixed buy-and-hold position: total return, CAGR, volatility, Sharpe, max drawdown,
+calendar-year table, monthly heatmap. No strategy logic is included by design.
+
+### Single-ticker panel & family comparison
+QQQ metrics panel (price percentile, MA20/60 trend position, 52-week drawdown,
+realized volatility) and a QQQ/NDX/IXIC growth-of-100 comparison with return
+correlations.
+
+## Architecture
 
 ```
 public bars (yfinance / akshare / local CSV)
         │
+        ├─ etf_monitor.metrics    price percentile, MA trend position, drawdown, vol
+        ├─ etf_monitor.backtest   honest buy-and-hold report format (no strategies)
+        ├─ etf_monitor.swings     ±10% mechanical tops & bottoms (reproducible)
+        ├─ etf_monitor.extremes   long-run portrait stats (best/worst years, recovery)
+        ├─ etf_monitor.compare    alignment, correlation, growth-of-100
         ▼
- etf_monitor.metrics   descriptive stats only:
- │                     price percentile (10y), MA20/MA60 trend position,
- │                     52-week drawdown, realized vol, trailing returns
- ▼
- etf_monitor.panel     one self-contained HTML file — inline SVG + inline CSS,
-                       zero external assets, works offline
+etf_monitor.panel / pages   self-contained dark HTML — inline SVG + CSS, zero assets
 ```
-
-- **Fetch** — `yfinance` for US-listed ETFs, `akshare` for China-listed ETFs; bars cached
-  as local CSV so reruns are offline-friendly.
-- **Metrics** — deliberately descriptive. No entry/exit rules, no signals, no backtests here.
-- **Panel** — the output is a single HTML file you can open, mail, or drop on any static host.
 
 ## Quickstart
 
 ```bash
 pip install pandas numpy
 
-# run on the bundled QQQ sample data (no network needed)
-python run.py --demo
+# single panel + honest report on the bundled QQQ sample (offline)
+python run.py --demo --report
 
 # or fetch fresh bars
 pip install yfinance          # US ETFs
-python run.py --ticker QQQ --source yfinance
+python run.py --ticker QQQ --source yfinance --report
 
 pip install akshare           # China-listed ETFs
 python run.py --ticker 510300 --source akshare
 
-# or feed your own CSV (date,open,high,low,close,volume)
-python run.py --csv path/to/bars.csv --ticker SPY
+# rebuild the full demo site into docs/ (GitHub Pages)
+python scripts/build_pages.py
 ```
-
-Output lands in `output/<SYMBOL>_panel.html`.
 
 ## Repository layout
 
 ```
-etf_monitor/fetch.py     bars from public sources, CSV cache
-etf_monitor/metrics.py   descriptive statistics
-etf_monitor/panel.py     single-file dark HTML report
-run.py                   CLI entry point
-data/sample_qqq.csv      bundled QQQ daily bars (2015 →, public data)
-tests/                   pandas-only smoke tests
+etf_monitor/fetch.py      bars from public sources, CSV cache
+etf_monitor/metrics.py    descriptive statistics
+etf_monitor/backtest.py   honest buy-and-hold report (fixed position, no rules)
+etf_monitor/swings.py     ±10% mechanical top/bottom detection
+etf_monitor/extremes.py   long-run portrait statistics
+etf_monitor/compare.py    cross-series alignment, correlation, rebasing
+etf_monitor/panel.py      single-ticker dark HTML panel
+etf_monitor/pages.py      full-page renderers (report / portrait / comparison)
+scripts/build_pages.py    rebuilds docs/ for GitHub Pages
+data/                     bundled samples: QQQ (1999+), NDX (1985+), IXIC (1971+),
+                          ndx_tops_bottoms_1985_2026.csv (79-episode library)
+tests/                    pandas-only smoke tests
+docs/                     pre-built demo site (GitHub Pages root)
 ```
 
 ## 设计取舍（中文）
 
-- **只做描述，不做预测**：分位、趋势位置、回撤都是对已发生行情的描述；这个仓库刻意
-  不含任何买卖规则、信号或回测——那类内容涉及投资建议边界，教育工具不碰。
-- **面板零外链**：单个 HTML 文件内联 SVG 与 CSS，断网可开，方便存档与分发。
-- **缓存优先**：拉过的行情落 CSV，重跑不重复请求，对免费数据源友好。
-- 报告版式遵循固定的深色六色板，多次运行输出一致。
+- **只做描述，不做预测**：分位、趋势、回撤、历史顶底事件都是对已发生行情的描述；
+  仓库刻意不含任何买卖规则、信号或策略回测——策略类回测报告是收费工程交付物，
+  以「客户自备策略逻辑、私下交付」的形态存在，不进公开仓库。
+- **顶底事件库可复核**：±10% 机械规则 + 确认滞后如实披露（中位 9 个交易日），
+  79 段事件完全可由 `swings.py` 复现；页面自带「什么时候这些数字会骗你」一节。
+- **面板零外链**：单个 HTML 内联 SVG 与 CSS，断网可开；GitHub Pages 直接托管。
+- **诚实报表**：回测报告格式以买入持有演示呈现——负空间（最差年份、最深回撤）与
+  亮点同权重展示。
 
 ## Disclaimer
 
 This project is for **education and research only**. It is built from public price data,
-does not include any trading strategy, and nothing it outputs constitutes investment
-advice or a recommendation to buy or sell any security. Do your own research.
+describes only what has already happened, and implements no trading strategy. Nothing
+here constitutes investment advice, a trading signal, or a recommendation to buy or sell
+any security. Do your own research.
 
 ## License
 
