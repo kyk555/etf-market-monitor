@@ -44,22 +44,8 @@ def build() -> None:
     }
     (DOCS / "compare.html").write_text(pages.render_compare(trio), encoding="utf-8")
 
-    # 3b. macro quadrant (United States sample — public official statistics)
-    macro_raw = pd.read_csv(DATA / "sample_macro_us.csv")
-    from etf_monitor import macro as macro_mod
-
-    macro_stats = macro_mod.compute(macro_raw)
-    macro_stats["frozen_note"] = "full US series through the latest official release · frozen snapshot — the pipeline refreshes live in production, the public demo ships at this cutoff"
-    (DOCS / "macro.html").write_text(
-        pages.render_macro("United States", macro_stats, macro_raw),
-        encoding="utf-8",
-    )
-
-    # 3c. AI value-chain hub (full compiled dataset, frozen snapshot)
-    cloud = pd.read_csv(DATA / "ai_chain" / "ai_chain_cloud_cashflow.csv")
-    semis = pd.read_csv(DATA / "ai_chain" / "ai_chain_semis_cashflow.csv")
-    power = pd.read_csv(DATA / "ai_chain" / "ai_chain_power_cashflow.csv")
-    (DOCS / "ai_chain.html").write_text(pages.render_ai_chain(cloud, semis, power), encoding="utf-8")
+    # 3b/3c: macro quadrant + AI value-chain now come from the production dashboards
+    # via scripts/sync_allweather.py (frozen snapshot copies) — not generated here.
 
     # 4. Nasdaq portrait (IXIC 1971+, NDX 1985+, ±10% swing episodes)
     ixic_close = pd.read_csv(DATA / "sample_ixic_full.csv").set_index("date")["close"].astype(float)

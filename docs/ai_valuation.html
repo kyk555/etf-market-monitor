@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 估值与预期差 · 纳指100</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink)}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:#6b7686}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+</style></head>
+<body><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI 估值与预期差 · 纳斯达克100</h1>
+<p class="lead">前瞻 PE / 滚动 PE / 隐含盈利增速 / 敏感性 ｜ 来源 WSJ 周度 + History of Market + NDX 估值（日频）｜ 报告期 2026-09-25 ｜ 只读，不构成投资建议</p>
+<p class="note">同系列：<a href="ai_chain.html">AI 产业链总览</a>（云厂 → 半导体 → 电力） ｜ <a href="ai_cashflow.html">AI 现金流总账本 · 纳指四大厂</a>（季度 OCF / Capex / FCF / 剪刀差）</p>
+
+<div class="sec"><h2>这个页在干什么（一句话）</h2>
+<p>纳指 100 现在的价格里，<b>已经包含了多少乐观、多少悲观</b>？本页用「市盈率（PE）」来量：同样的盈利，市场愿意付多贵的价。</p>
+<p>三件事摆在一起看：<b>① 前瞻 PE 在历史上算贵还是便宜</b>（分位）；<b>② 现在的价格已经默认未来一年盈利要涨多少</b>（隐含 EPS 增速）；<b>③ 如果盈利被下修，估值会变成什么样</b>（敏感性表）。</p>
+<p class="note">本页不预测涨跌，只回答「现在的价格已经 price in 了什么」。</p></div>
+
+<div class="cards"><div class="card"><div class="v">24.15</div><div class="k">前瞻 PE（WSJ，2026-09-25）</div><div class="s">近 5 年分位 20% ｜ 近 10 年 44%</div></div><div class="card"><div class="v">35.22</div><div class="k">滚动 PE（WSJ，同日）</div><div class="s">隐含 1 年 EPS 增速 +45.8%</div></div><div class="card"><div class="v">22.37</div><div class="k">前瞻 PE（History of Market）</div><div class="s">近 10 年分位 45%（另一套口径，不与 WSJ 合并）</div></div><div class="card"><div class="v">24.24</div><div class="k">NDX 加权 PE（剔亏损，日频 2026-12-17）</div><div class="s">TTM 净利增速 +55%</div></div></div>
+
+<div class="sec"><h2>名词解释（说人话）</h2>
+<table class="t"><thead><tr><th style="width:200px">词</th><th>是什么意思</th></tr></thead><tbody>
+<tr><td>PE · 市盈率</td><td>股价 ÷ 每股盈利。通俗讲：按现在的盈利水平，需要多少年才能把股价赚回来。PE 高 = 市场愿意为未来多付钱，也意味着盈利一旦不及预期、跌得更狠。</td></tr>
+<tr><td>前瞻 PE（forward PE）</td><td>现在股价 ÷ <b>未来 12 个月</b>的预估盈利（分析师一致预期）。看「市场为明天付多少钱」。</td></tr>
+<tr><td>滚动 PE（trailing PE）</td><td>现在股价 ÷ <b>过去 12 个月</b>已经赚到的盈利。看「今天已经落袋的钱值多少价」。</td></tr>
+<tr><td>隐含 1 年 EPS 增速</td><td>= 滚动 PE ÷ 前瞻 PE − 1。意思是：要让今天的价格说得通，市场<b>已经默认</b>未来一年每股盈利要涨这么多。它是价格里藏着的假设，不是我们的预测。</td></tr>
+<tr><td>分位</td><td>当前数值在最近 N 年历史上排第几：0% = 历史最低，100% = 历史最高。比只看绝对值更有参照。</td></tr>
+<tr><td>敏感性</td><td>假设股价不动、盈利被下修 x%，前瞻 PE 会变成多少。用来量「估值还有多少缓冲」：下修 20% 后 PE 如果到了历史高位，说明容错空间很小。</td></tr>
+<tr><td>一致预期</td><td>一群分析师对未来盈利预测的平均值（来自 WSJ 周度数据）。</td></tr>
+<tr><td>口径不合并</td><td>估值有几套数据源、算法各有差异（WSJ / History of Market / NDX 日频），本页分开列、不拼成一条线——像几把刻度不同的尺子，不能直接接起来。</td></tr>
+<tr><td>TTM 净利增速</td><td>最近四季净利合计比去年同期涨了多少（NDX 加权口径）。</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>专业解读：最新数据在说什么</h2>
+<ul>
+<li><b>前瞻 PE 在近年低位，但「便宜」是预期推出来的</b>：WSJ 前瞻 PE 24.15（2026-09-25），近 3 年 5% 分位、5 年 20%、10 年 44%；2026 年内区间 22.69~27.27，目前低于年内均值 25.18。同期滚动 PE 35.22，反解出市场已默认未来一年 EPS 增长 +45.8%（TTM 净利增速 +55.2%）。</li>
+<li><b>最近 12 周：前瞻 PE 降、滚动 PE 升</b>：前瞻 PE 从 25.50 降到 24.15，滚动 PE 从 34.50 升到 35.22，隐含 1 年 EPS 增速从 +35.3% 抬到 +45.8%——一降一升之间，估值「变便宜」不是股价跌出来的，是盈利预期上修推出来的。</li>
+<li><b>安全垫有多薄</b>：EPS 下修 10% → 前瞻 PE 26.8（近 5 年 56% / 近 10 年 64% 分位）；下修 20% → 30.2（94% / 90%）；下修 30% → 34.5（100% / 100%）。EPS 只要下修 20%，前瞻 PE 就从「3 年低位」跳到 10 年 90% 分位。</li>
+<li><b>另一把尺子（日频、TTM、剔亏损）</b>：NDX 加权 PE 24.24（2026-12-17），2007 年以来 51% 分位；2026 年内区间 22.9~36.6；TTM 净利增速 +55.2%。它是 TTM 口径、不是前瞻，不能和 WSJ 的 24.15 直接比。</li>
+<li><b>历史参照</b>：WSJ 前瞻 PE 从 2021 年末的 30.2 倍降到 2022-06 的 19.85 倍（-34%）——估值收缩本身能有多猛，这是一份现货参考。</li>
+</ul></div>
+
+<div class="sec"><h2>风险提醒</h2>
+<ul>
+<li><b>前瞻 PE 低 ≠ 便宜</b>：分母是分析师一致预期，不是事实；在 AI 资本开支上行期，一致预期往往滞后且偏乐观。</li>
+<li><b>EPS 与估值会双击</b>：敏感性表假设「股价不动」，现实中盈利下修时股价通常同时下跌（2022 年即是）；别把敏感性表当成「跌完就到位」。</li>
+<li><b>分位依赖窗口</b>：同一读数 3 年 5% vs 10 年 44%——近 3 年因为 2024-2025 估值偏高抬高了窗口；不要只挑最低的那个分位说事。</li>
+<li><b>数据滞后、口径也不一致</b>：WSJ 周度止于 2026-09-25（距 NDX 日频 2026-12-17 约 83 天）、History of Market 止于 2026-08-05（约 134 天）。这两套读的是几个月前的估值，不能描述「今天」；今天只有 NDX 日频的 TTM 口径。</li>
+<li><b>五套口径不合并</b>：不同来源的 PE 算法、样本、是否剔亏损、是否前瞻都不同，跨源比较会得出错误结论。</li>
+<li><b>结构不同</b>：NDX 成分与盈利集中度（AI 四大厂占比）已经和 10 年前不同，历史分位只是参照，不是均值回归的保证。</li>
+<li>本页不预测涨跌、不做买卖判断。</li>
+</ul></div>
+
+
+<div class="sec"><h2>图 1 · 前瞻 PE：WSJ 周度（近 5 年）</h2>
+<div id="c1" class="chart"></div>
+<p class="note">WSJ 的每周噪声大（原文说明），看趋势建议 4~8 周平滑；下方表给分位。</p></div>
+
+<div class="sec"><h2>图 2 · 前瞻 PE 年度中位（WSJ，2011 起）</h2>
+<div id="c2" class="chart"></div></div>
+
+<div class="sec"><h2>表 1 · 前瞻 PE 分位（当前值 24.15）</h2>
+<table class="t"><thead><tr><th>序列</th><th class="n">窗口</th><th class="n">当前值分位</th><th class="n">窗口内中位</th><th class="n">样本周数</th></tr></thead><tbody><tr><td>WSJ 前瞻 PE</td><td class="n">3 年</td><td class="n">5%</td><td class="n">27.2</td><td class="n">148</td></tr><tr><td>WSJ 前瞻 PE</td><td class="n">5 年</td><td class="n">20%</td><td class="n">26.3</td><td class="n">251</td></tr><tr><td>WSJ 前瞻 PE</td><td class="n">10 年</td><td class="n">44%</td><td class="n">24.9</td><td class="n">509</td></tr><tr><td>History of Market 前瞻 PE</td><td class="n">3 年</td><td class="n">31%</td><td class="n">25.3</td><td class="n">157</td></tr><tr><td>History of Market 前瞻 PE</td><td class="n">5 年</td><td class="n">41%</td><td class="n">24.8</td><td class="n">262</td></tr><tr><td>History of Market 前瞻 PE</td><td class="n">10 年</td><td class="n">58%</td><td class="n">23.2</td><td class="n">523</td></tr></tbody></table>
+<p class="note">两套口径不合并。WSJ 前瞻比 History of Market 高约 7%（说明.html §2），所以分位不同；表格只作各自窗口的参照。</p></div>
+
+<div class="sec"><h2>表 2 · 敏感性：如果前瞻 EPS 被下修，前瞻 PE 变成什么</h2>
+<table class="t"><thead><tr><th class="n">EPS 下修</th><th class="n">前瞻 PE 变为</th><th class="n">近 5 年分位</th><th class="n">近 10 年分位</th></tr></thead><tbody><tr><td class="n">−10%</td><td class="n">26.8</td><td class="n">56%</td><td class="n">64%</td></tr><tr><td class="n">−20%</td><td class="n">30.2</td><td class="n">94%</td><td class="n">90%</td></tr><tr><td class="n">−30%</td><td class="n">34.5</td><td class="n">100%</td><td class="n">100%</td></tr></tbody></table>
+<p class="note">PE_新 = 24.15 ÷ (1 − 下修幅度)。分位用 WSJ 前瞻序列的同一窗口算。下修 20% 后前瞻 PE 到 30.2（近 10 年 90% 分位）——这是需求里「EPS 下修 10/20/30% 后的前瞻 PE」那一格。</p></div>
+
+<div class="sec"><h2>数据边界</h2>
+<ul class="note">
+<li><b>只有 1 年期一致预期</b>：前瞻 PE 反解出来的是未来 12 个月；2027/2028 的卖方一致预期不在库，页面上没有。</li>
+<li><b>「隐含 1 年 EPS 增速」= 滚动 PE ÷ 前瞻 PE − 1 = +45.8%</b>：这是市场当前价格里已经包含的「未来一年盈利要涨多少」，不是我们的预测。</li>
+<li><b>五套估值口径不合并</b>（见 估值/说明.html）：本页只用 WSJ 与 History of Market 两套作对照，NDX 估值日频独立列出。</li>
+<li>WSJ 周度数据到 2026-09-25；NDX 日频到 2026-12-17。两者日期不同，不能相互替换。</li>
+<li>Capex 指引未接（XBRL 没有）；「股价隐含 Capex 增速」不做。</li>
+</ul></div>
+</main>
+<script>
+const D1 = {x: ["2021-07", "2021-08", "2021-08", "2021-08", "2021-08", "2021-09", "2021-09", "2021-09", "2021-09", "2021-10", "2021-10", "2021-10", "2021-10", "2021-10", "2021-11", "2021-11", "2021-11", "2021-11", "2021-12", "2021-12", "2021-12", "2021-12", "2021-12", "2022-01", "2022-01", "2022-01", "2022-01", "2022-02", "2022-02", "2022-02", "2022-02", "2022-03", "2022-03", "2022-03", "2022-03", "2022-04", "2022-04", "2022-04", "2022-04", "2022-04", "2022-05", "2022-05", "2022-05", "2022-05", "2022-06", "2022-06", "2022-06", "2022-06", "2022-07", "2022-07", "2022-07", "2022-07", "2022-08", "2022-08", "2022-08", "2022-08", "2022-09", "2022-09", "2022-09", "2022-09", "2022-09", "2022-10", "2022-10", "2022-10", "2022-10", "2022-11", "2022-11", "2022-11", "2022-11", "2022-11", "2022-12", "2022-12", "2022-12", "2022-12", "2022-12", "2023-01", "2023-01", "2023-01", "2023-01", "2023-02", "2023-02", "2023-02", "2023-02", "2023-03", "2023-03", "2023-03", "2023-03", "2023-03", "2023-04", "2023-04", "2023-04", "2023-04", "2023-05", "2023-05", "2023-05", "2023-05", "2023-06", "2023-06", "2023-06", "2023-06", "2023-07", "2023-07", "2023-07", "2023-07", "2023-08", "2023-08", "2023-08", "2023-08", "2023-09", "2023-09", "2023-09", "2023-09", "2023-09", "2023-10", "2023-10", "2023-10", "2023-10", "2023-11", "2023-11", "2023-11", "2023-11", "2023-12", "2023-12", "2023-12", "2023-12", "2023-12", "2024-01", "2024-01", "2024-01", "2024-01", "2024-02", "2024-02", "2024-02", "2024-02", "2024-03", "2024-03", "2024-03", "2024-03", "2024-03", "2024-04", "2024-04", "2024-04", "2024-04", "2024-05", "2024-05", "2024-05", "2024-05", "2024-06", "2024-06", "2024-06", "2024-06", "2024-07", "2024-07", "2024-07", "2024-07", "2024-08", "2024-08", "2024-08", "2024-08", "2024-08", "2024-09", "2024-09", "2024-09", "2024-10", "2024-10", "2024-10", "2024-11", "2024-11", "2024-11", "2024-11", "2024-11", "2024-12", "2024-12", "2024-12", "2024-12", "2025-01", "2025-01", "2025-01", "2025-01", "2025-01", "2025-01", "2025-02", "2025-02", "2025-02", "2025-02", "2025-03", "2025-03", "2025-03", "2025-03", "2025-04", "2025-04", "2025-04", "2025-04", "2025-05", "2025-05", "2025-05", "2025-05", "2025-05", "2025-06", "2025-06", "2025-06", "2025-06", "2025-07", "2025-07", "2025-07", "2025-07", "2025-08", "2025-08", "2025-08", "2025-09", "2025-09", "2025-09", "2025-10", "2025-10", "2025-10", "2025-10", "2025-10", "2025-11", "2025-11", "2025-12", "2025-12", "2025-12", "2026-01", "2026-01", "2026-01", "2026-01", "2026-01", "2026-02", "2026-02", "2026-02", "2026-03", "2026-03", "2026-03", "2026-03", "2026-04", "2026-04", "2026-04", "2026-04", "2026-05", "2026-05", "2026-05", "2026-05", "2026-05", "2026-06", "2026-06", "2026-06", "2026-06", "2026-07", "2026-07", "2026-07", "2026-07", "2026-07", "2026-08", "2026-08", "2026-08", "2026-08", "2026-09", "2026-09", "2026-09", "2026-09"], y: [29.5, 29.1, 29.1, 28.6, 29.3, 29.1, 29.2, 29.1, 28.8, 27.8, 28.0, 28.2, 28.9, 29.4, 30.4, 29.9, 30.5, 30.4, 29.8, 30.0, 29.8, 30.1, 30.2, 28.0, 27.6, 22.9, 23.9, 24.9, 25.6, 24.8, 24.8, 24.5, 23.6, 25.0, 25.8, 26.1, 25.6, 24.8, 24.8, 23.2, 22.9, 22.1, 21.4, 22.0, 22.8, 22.0, 19.9, 21.2, 21.0, 21.0, 21.9, 22.8, 23.1, 24.3, 24.4, 24.2, 22.3, 22.6, 22.6, 20.9, 20.8, 20.8, 20.3, 21.0, 21.1, 20.9, 22.3, 22.5, 22.5, 22.4, 23.1, 22.8, 21.8, 21.9, 22.0, 21.2, 21.6, 21.5, 23.1, 24.9, 25.2, 25.1, 24.0, 24.0, 24.2, 24.7, 24.9, 25.4, 25.7, 26.0, 26.1, 26.1, 25.8, 26.3, 26.6, 26.7, 27.6, 28.4, 29.8, 28.6, 28.9, 29.3, 30.5, 29.1, 29.1, 27.6, 27.1, 27.0, 27.4, 27.0, 27.3, 26.8, 26.1, 26.1, 26.8, 26.5, 25.1, 25.8, 26.4, 27.2, 27.6, 27.6, 27.3, 28.5, 28.8, 28.9, 27.9, 28.5, 29.1, 30.1, 29.6, 30.0, 30.3, 30.6, 30.4, 31.3, 28.6, 28.0, 27.4, 26.8, 27.1, 26.2, 26.1, 26.0, 27.4, 27.4, 27.4, 28.1, 28.6, 29.0, 29.0, 29.5, 29.6, 28.6, 28.2, 27.9, 27.4, 29.0, 29.8, 29.4, 28.8, 29.1, 29.2, 29.8, 30.4, 30.3, 29.6, 30.7, 31.3, 30.9, 28.7, 28.3, 28.0, 27.4, 27.1, 26.4, 25.1, 25.1, 27.1, 27.6, 27.2, 27.6, 27.9, 28.1, 26.1, 25.2, 24.5, 25.1, 25.2, 23.4, 24.4, 23.7, 24.5, 25.4, 25.4, 27.4, 27.5, 27.9, 28.1, 29.4, 28.6, 29.1, 29.4, 29.6, 29.9, 30.0, 29.9, 29.9, 29.0, 26.4, 26.6, 26.5, 26.9, 29.1, 28.5, 27.9, 27.8, 26.2, 26.1, 26.4, 25.1, 25.9, 25.6, 25.7, 25.6, 25.8, 25.9, 25.3, 25.3, 25.5, 24.4, 24.6, 23.2, 23.0, 22.7, 23.6, 24.6, 25.1, 24.9, 24.5, 26.2, 26.1, 27.1, 27.3, 26.6, 26.6, 26.3, 27.0, 25.5, 25.1, 25.1, 24.8, 25.3, 25.9, 24.1, 24.2, 25.2, 24.6, 24.2, 24.1]};
+const D2 = {x: ["2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], y: [13.5, 14.0, 16.2, 18.9, 19.4, 19.0, 21.1, 20.6, 21.2, 30.4, 29.2, 22.7, 26.6, 28.8, 27.0, 25.3]};
+function 画(id, D, name, color){
+  const el = document.getElementById(id); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({tooltip:{trigger:'axis'}, grid:{left:52,right:20,top:30,bottom:48},
+    xAxis:{type:'category', data:D.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis:{type:'value', axisLabel:{color:'#9ca3af'}},
+    series:[{name:name, type:'line', data:D.y, itemStyle:{color:color}, lineStyle:{width:2}, symbol:'none'}]});
+  window.addEventListener('resize', ()=>c.resize());
+}
+画('c1', D1, '前瞻 PE', '#4a9eff');
+画('c2', D2, '年度中位前瞻 PE', '#c792ea');
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 电力链现金流 · 独立发电商 4 家</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dim{color:var(--muted);font-size:12px}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
+</style></head>
+<body><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI 电力链现金流 · 独立发电商 4 家</h1>
+<p class="lead">Vistra · NRG Energy · Constellation · Talen ｜ 季度营收 / 净利 / OCF / Capex / FCF ｜ 数据源 SEC companyfacts（XBRL）｜ 最新季 2026Q2 ｜ 只读，不构成投资建议</p>
+<p class="note">AI 产业链：<a href="ai_cashflow.html">上游 · 四大云厂</a> → <a href="ai_semis.html">中游 · 半导体 10 家</a> → <b>下游 · 电力 4 家（本页）</b> ｜ 总览：<a href="ai_chain.html">AI 产业链总览</a></p>
+
+<div class="sec"><h2>这个页在干什么（一句话）</h2>
+<p>数据中心是「吃电的工厂」：AI 每一次训练和推理都要耗电，而新增负荷集中在 PJM（宾州-新泽西）和 ERCOT（德克萨斯）两个市场。本页盯 4 家<b>独立发电商</b>（Vistra、NRG、Constellation、Talen）每季度的<b>营收、净利润、经营现金流、资本开支</b>，回答一个问题：<b>数据中心的电，有没有变成电价和收入？</b></p>
+<p>盯法和半导体不同：受监管的电价让「利润率」意义有限、发电商重 Capex 让 FCF 常年为负是常态——所以电这一段主要看两条：<b>① 营收兑现</b>（增速里有没有数据中心负荷的影子）；<b>② Capex 方向</b>（扩产能 = 它们信不信 AI 需求的真金白银投票）。</p>
+<p class="note">本页只摆事实、不下买卖结论；所有数字都能回到 SEC 原始财报（XBRL）核对。</p></div>
+
+<div class="cards"><div class="card"><div class="v">76.4B</div><div class="k">最近四季营收合计</div><div class="s">同比 +4.1%</div></div><div class="card"><div class="v">7.5B</div><div class="k">最近四季 Capex 合计</div><div class="s">同比 +32.2%</div></div><div class="card"><div class="v">+4.53B</div><div class="k">最近四季 FCF 合计</div><div class="s">发电商重 Capex，正负是常态</div></div><div class="card"><div class="v">-0.3%</div><div class="k">最新季（2026Q2）营收同比</div><div class="s">净利率 6.2%</div></div><div class="card"><div class="v">4/4 家</div><div class="k">最新季有数的公司</div><div class="s">CEG 缺则该季只有 3 家</div></div></div>
+
+<div class="sec"><h2>名词解释（说人话）</h2>
+<table class="t"><thead><tr><th style="width:200px">词</th><th>是什么意思</th></tr></thead><tbody>
+<tr><td>独立发电商（IPP）</td><td>自己发电、按市场价卖电的公司（本页 4 家）。和「电网公司 / 受监管公用事业」不同：后者的电价由政府核价、赚的是固定回报，数据中心来了也难马上多赚钱。</td></tr>
+<tr><td>PJM / ERCOT</td><td>美国两个电力批发市场：PJM 在东部（宾州-新泽西一带），ERCOT 在德克萨斯。数据中心新增负荷集中在这两地，本页 4 家正是这两个市场的主要玩家。</td></tr>
+<tr><td>营收同比（电力版）</td><td>含电价、燃料成本、对冲损益的影响，不是「电量」增速；数据中心负荷是其中一部分，且滞后 1~2 年（签购电协议→并网→计费）。</td></tr>
+<tr><td>Capex（发电商版）</td><td>买燃气轮机、重启核电机组、扩建电厂的钱。Capex 抬升 = 公司在为未来负荷扩产能——这是它们对 AI 需求的表态。</td></tr>
+<tr><td>FCF（发电商版）</td><td>OCF − Capex。发电商重资产，FCF 正负交替是<b>常态</b>，不像半导体「FCF 转负 = 红灯」；这里只看方向和幅度。</td></tr>
+<tr><td>购电协议（PPA）</td><td>数据中心与电厂签的长期买电合同（如 CEG 给微软的核电协议）。签了不马上进收入，但锁定了未来收入——XBRL 里看不到，要看公告。</td></tr>
+<tr><td>carve-out 口径</td><td>CEG 2022 年从 Exelon 分拆，分拆前的财务是「从大公司里切出来的账」，不是完整独立公司的报表，2021-2022 早期别用。</td></tr>
+<tr><td>破产重组断点</td><td>TLN 2022 年破产、2023 年重组出来，前后法律主体变了、历史财务不可比；本表只收重组后。</td></tr>
+<tr><td>TTM / TTM PE</td><td>TTM = 最近四个季度加总；TTM PE = 市值 ÷ TTM 净利（本页用在「在纳指里的位置」一节）。</td></tr>
+<tr><td>XBRL / SEC companyfacts</td><td>美国证监会要求上市公司用统一机器可读格式报财报，本页数字全部出自这个官方库——不是二手转载。</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>专业解读：最新数据在说什么</h2>
+<ul>
+<li><b>营收在温和增长</b>：最新季（2026Q2）4 家合计营收 19.9B（同比 -0.3%），逐家同比 = Vistra +2.1%、NRG Energy -12.9%、Constellation +10.5%、Talen +36.7%。注意这是「有数那几家」的同比——CEG 缺季时合计只含 3 家，别跨季硬比。</li>
+<li><b>Capex 在抬头</b>：最近四季 Capex 7.5B（同比 +32.2%），逐家最新季同比 = Vistra -10.3%、NRG Energy +55.8%、Constellation +54.6%、Talen +672.2%——独立发电商在为数据中心负荷扩产能（燃气轮机、重启机组、购电协议），Capex 是它们「信不信 AI 需求」的真金白银投票。</li>
+<li><b>FCF 正负是常态</b>：最新季 FCF +0.42B——发电商重 Capex、燃料与对冲保证金扰动 OCF，别照搬半导体的「FCF/净利」盯法；电力段盯「营收兑现 + Capex 方向」。</li>
+<li><b>和上游对账</b>：半导体最近四季营收 846B（+70.6%）、电力 4 家最近四季 76.4B（+4.1%）——电这一段体量小、弹性也小：数据中心用电占比再高也是从几十亿美元营收里长出来的，别拿半导体的增速预期它。</li>
+<li><b>在纳指里的位置</b>：截至 2026-06：电力 4 家（CEG/EXC/AEP/XEL）占 NDX 市值 0.7%、TTM 净利 0.9%；电力 TTM 净利同比 +2.1%；TTM PE 22.4 倍（其余成分 30.5 倍）。</li>
+</ul></div>
+
+<div class="sec"><h2>风险提醒</h2>
+<ul>
+<li><b>数据中心收入不单列</b>：四家都不在 XBRL 里拆「数据中心 / 大客户」收入，只有合并口径；营收同比含电价、燃料成本、对冲损益等非 AI 因素，不能直接等于 AI 需求。</li>
+<li><b>只收独立发电商</b>：受监管公用事业（AEP/XEL/EXC/DUK）费率受管制、数据中心弹性要等费率案才进利润，不在本表——本表低估「电力板块全貌」，高估「数据中心弹性」。</li>
+<li><b>CEG 是分拆口径</b>：2022-02 从 Exelon 分拆，2021-2022 早期年度是 carve-out（ carve-out 不是完整公司报表），早期别用。</li>
+<li><b>TLN 破产重组断点</b>：2022-05 破产、2023-05 重组出，前后不是同一家会计主体；本表 TLN 只有 2023-09 起，<b>不要拿 TLN 做跨断点同比</b>。TLN 的 2026Q1 NI 缺（源侧）。</li>
+<li><b>CEG 最新季缺</b>：2026Q3 四项全缺（源侧），该季合计只有 3 家；「家数」卡片会标。</li>
+<li><b>电价与天气</b>：夏季/冬季峰谷、燃料价格、对冲策略（NRG 与 VST 风格不同）都会扰动单季；看 TTM 与最近四季更稳。</li>
+<li><b>监管与政策</b>：数据中心并网排队、地方电价政治（涨价挨骂）、核电购电协议（CEG-微软式）审批都有外生变量。</li>
+<li><b>数据会修订</b>：季度值按「最晚 filed」取；上游已核对 76 组四季和 vs 财年（0 处不符）。</li>
+<li>本页只摆事实，不做买卖判断。</li>
+</ul></div>
+
+
+<div class="sec"><h2>图 1 · 4 家合计营收（柱，十亿美元）与同比（线，%）</h2>
+<div id="chart1" class="chart"></div>
+<p class="note">合计口径 = 该季有数的公司加总（CEG 缺 2026Q3 时只有 3 家）；营收含电价与燃料因素，不是纯电量。</p></div>
+
+<div class="sec"><h2>图 2 · 4 家合计：OCF / Capex / FCF（十亿美元）</h2>
+<div id="chart2" class="chart"></div>
+<p class="note">FCF 正负交替是发电商常态；看 Capex 的方向（扩产节奏）比看 FCF 的正负更有信息。</p></div>
+
+<div class="sec"><h2>图 3 · 逐家营收（十亿美元）</h2>
+<div id="chart3" class="chart"></div></div>
+
+<div class="sec"><h2>表 1 · 最近 8 季合计（十亿美元）</h2><table class="t"><thead><tr><th>季度</th><th class="n">营收(B)</th><th class="n">营收同比</th><th class="n">净利率</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th></tr></thead><tbody><tr><td>2024Q2（4家）</td><td class="n">16.32</td><td class="n">+nan%</td><td class="n">14.5%</td><td class="n">1.62</td><td class="n">1.17</td><td class="n pos">+0.45</td></tr><tr><td>2024Q3（4家）</td><td class="n">20.52</td><td class="n">+nan%</td><td class="n">12.1%</td><td class="n">1.72</td><td class="n">1.36</td><td class="n pos">+0.35</td></tr><tr><td>2024Q4（4家）</td><td class="n">16.59</td><td class="n">+nan%</td><td class="n">12.2%</td><td class="n">1.30</td><td class="n">1.37</td><td class="n neg">-0.07</td></tr><tr><td>2025Q1（4家）</td><td class="n">19.96</td><td class="n">+17.0%</td><td class="n">2.3%</td><td class="n">1.68</td><td class="n">1.81</td><td class="n neg">-0.13</td></tr><tr><td>2025Q2（4家）</td><td class="n">17.50</td><td class="n">+7.2%</td><td class="n">6.5%</td><td class="n">2.32</td><td class="n">1.87</td><td class="n pos">+0.45</td></tr><tr><td>2025Q3（4家）</td><td class="n">19.87</td><td class="n">-3.2%</td><td class="n">9.8%</td><td class="n">4.29</td><td class="n">1.12</td><td class="n pos">+3.17</td></tr><tr><td>2025Q4（4家）</td><td class="n">19.17</td><td class="n">+15.5%</td><td class="n">1.9%</td><td class="n">2.64</td><td class="n">2.15</td><td class="n pos">+0.49</td></tr><tr><td>2026Q2（4家）</td><td class="n">19.90</td><td class="n">-0.3%</td><td class="n">6.2%</td><td class="n">2.83</td><td class="n">2.41</td><td class="n pos">+0.42</td></tr></tbody></table>
+<p class="note">口径：该季有数的公司加总；季度 = 期末减 45 天对齐日历季。</p></div>
+
+<div class="sec"><h2>表 2 · 最新季（2026Q2）逐家</h2><table class="t"><thead><tr><th>公司</th><th class="n">营收(B)</th><th class="n">营收同比</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">Capex同比</th><th class="n">FCF(B)</th></tr></thead><tbody><tr><td><span class="dot" style="background:#4a9eff"></span>Vistra <span class="dim">VST</span></td><td class="n">4.02</td><td class="n">+2.1%</td><td class="n">1.02</td><td class="n">0.69</td><td class="n">-10.3%</td><td class="n pos">+0.33</td></tr><tr><td><span class="dot" style="background:#ffb300"></span>NRG Energy <span class="dim">NRG</span></td><td class="n">7.48</td><td class="n">-12.9%</td><td class="n">1.12</td><td class="n">0.34</td><td class="n">+55.8%</td><td class="n pos">+0.78</td></tr><tr><td><span class="dot" style="background:#3ecf8e"></span>Constellation <span class="dim">CEG</span></td><td class="n">7.50</td><td class="n">+10.5%</td><td class="n">1.13</td><td class="n">1.25</td><td class="n">+54.6%</td><td class="n neg">-0.12</td></tr><tr><td><span class="dot" style="background:#c792ea"></span>Talen <span class="dim">TLN</span></td><td class="n">0.89</td><td class="n">+36.7%</td><td class="n">-0.43</td><td class="n">0.14</td><td class="n">+672.2%</td><td class="n neg">-0.57</td></tr></tbody></table>
+<p class="note">「该季无数（源侧）」= 公司尚未申报该季；不要拿缺季公司的历史数据补。</p></div>
+
+<div class="sec"><h2>在纳指里的位置（成分股基本面，截至 2026-06）</h2>
+<table class="t"><thead><tr><th>季度</th><th class="n">电力市值占比</th><th class="n">电力净利占比</th><th class="n">电力 TTM PE</th><th class="n">其余 TTM PE</th><th class="n">电力净利同比</th></tr></thead><tbody><tr><td>2025-03</td><td class="n">0.89%</td><td class="n">1.40%</td><td class="n">20.1</td><td class="n">31.9</td><td class="n">+10.7%</td></tr><tr><td>2025-06</td><td class="n">0.86%</td><td class="n">1.41%</td><td class="n">21.1</td><td class="n">34.7</td><td class="n">+22.4%</td></tr><tr><td>2025-09</td><td class="n">0.82%</td><td class="n">1.28%</td><td class="n">23.0</td><td class="n">36.2</td><td class="n">+13.5%</td></tr><tr><td>2025-12</td><td class="n">0.81%</td><td class="n">1.17%</td><td class="n">24.6</td><td class="n">35.9</td><td class="n">-3.8%</td></tr><tr><td>2026-03</td><td class="n">0.88%</td><td class="n">1.16%</td><td class="n">22.1</td><td class="n">29.1</td><td class="n">+18.5%</td></tr><tr><td>2026-06</td><td class="n">0.69%</td><td class="n">0.93%</td><td class="n">22.4</td><td class="n">30.5</td><td class="n">+2.1%</td></tr></tbody></table>
+<p class="note">口径：NDX 成分股逐季基本面，电力 = CEG / EXC / AEP / XEL 四家（受监管的 EXC/AEP/XEL 也计入位置表，因为它们在指数里）；这张表和上半页不是同一批公司、也不是同一日期：位置表到 2026-06，现金流到 2026Q2。</p></div>
+
+<div class="sec"><h2>数据边界（先写在这里，防误读）</h2>
+<ul class="note">
+<li>数据来自 SEC XBRL 标准科目；季度值由单季或累计差分得到，<b>上游已核对</b>（四季和 vs 财年 76 组 0 处不符）。</li>
+<li>CEG 缺 2026Q3（四项全缺，该季合计只有 3 家）；TLN 只有 2023-09 起（2022 破产重组、前后不可比）、缺 2026Q1 NI；CEG 2021-2022 早期是分拆 carve-out 口径。</li>
+<li><b>数据中心收入不单列</b>：合并口径含居民 / 工商业用电，不能把营收同比直接当 AI 需求；购电协议（PPA）不在 XBRL。</li>
+<li><b>受监管公用事业不在本表</b>（费率管制、弹性进不了当期利润）；GE Vernova（电网设备）缺 Capex 标签也不在。</li>
+<li>本页只摆事实，不做买卖判断。</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q2"], "rev": [17.06, 16.32, 20.52, 16.59, 19.96, 17.5, 19.87, 19.17, 19.9], "yoy": [null, null, null, null, 17.0, 7.2, -3.2, 15.5, -0.3]};
+const D2 = {"x": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q2"], "ocf": [0.03, 1.62, 1.72, 1.3, 1.68, 2.32, 4.29, 2.64, 2.83], "capex": [1.3, 1.17, 1.36, 1.37, 1.81, 1.87, 1.12, 2.15, 2.41], "fcf": [-1.27, 0.45, 0.35, -0.07, -0.13, 0.45, 3.17, 0.49, 0.42]};
+const D3 = {"x": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q2"], "series": [{"name": "Vistra", "color": "#4a9eff", "data": [3.05, 3.85, 6.29, 4.04, 3.93, 4.25, 4.97, 4.58, 4.02]}, {"name": "NRG Energy", "color": "#ffb300", "data": [7.43, 6.66, 7.22, 6.82, 8.59, 6.74, 7.63, 7.75, 7.48]}, {"name": "Constellation", "color": "#3ecf8e", "data": [6.16, 5.47, 6.55, 5.38, 6.79, 6.1, 6.57, 6.07, 7.5]}, {"name": "Talen", "color": "#c792ea", "data": [0.42, 0.35, 0.46, 0.35, 0.65, 0.41, 0.7, 0.76, 0.89]}]};
+
+function 画1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['营收','同比']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'%', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'营收', type:'bar', data:D1.rev, itemStyle:{color:'#4a9eff'}},
+      {name:'同比', type:'line', yAxisIndex:1, data:D1.yoy, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['OCF','Capex','FCF']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'OCF', type:'bar', data:D2.ocf, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex', type:'bar', data:D2.capex, itemStyle:{color:'#ffb300'}},
+      {name:'FCF', type:'line', data:D2.fcf, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:D3.series.map(s=>s.name)},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: D3.series.map(s=>({name:s.name, type:'line', data:s.data, itemStyle:{color:s.color}, lineStyle:{width:2}})),
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+画1(); 画2(); 画3();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

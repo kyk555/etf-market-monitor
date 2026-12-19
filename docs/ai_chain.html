@@ -1,52 +1,174 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>AI value-chain — capex vs revenue reconciliation</title><style>
-body { margin:0; background:#16181c; color:#d6d9de; font-family:'Segoe UI',system-ui,sans-serif; }
-.wrap { max-width:1180px; margin:0 auto; padding:28px 36px 40px; }
-.brand { display:flex; justify-content:space-between; border-bottom:1px solid #2a2e35; padding-bottom:14px; }
-.brand .b { color:#fab219; font-weight:700; letter-spacing:2px; }
-.brand .t { color:#8b929c; font-size:12px; }
-h1 { color:#eef0f3; font-size:30px; margin:26px 0 4px; }
-.asof { color:#8b929c; font-size:13px; margin-bottom:22px; }
-.cards { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px; }
-.card { background:#1d2026; border:1px solid #2a2e35; border-radius:10px; padding:14px 18px; min-width:150px; }
-.card .k { color:#8b929c; font-size:12px; margin-bottom:6px; }
-.card .v { color:#eef0f3; font-size:22px; font-variant-numeric:tabular-nums; }
-.card .s { color:#8b929c; font-size:11.5px; margin-top:4px; }
-.card .v b { color:#fab219; }
-.chart { background:#1d2026; border:1px solid #2a2e35; border-radius:12px; padding:18px; }
-.chart h2 { color:#eef0f3; font-size:15px; margin:0 0 10px; }
-.legend { color:#8b929c; font-size:11.5px; margin-top:8px; }
-.disc { color:#8b929c; font-size:12px; margin-top:26px; line-height:1.7; }
-.bar-wrap { background:#101216; border-radius:6px; height:14px; position:relative; margin-top:6px; }
-.bar-mark { position:absolute; top:-3px; width:3px; height:20px; background:#fab219; border-radius:2px; }
-
-.two { display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; }
-h2 { color:#eef0f3; font-size:16px; margin:28px 0 8px; }
-.method { background:#1d2026; border:1px solid #2a2e35; border-left:3px solid #fab219; border-radius:8px; padding:12px 16px; color:#8b929c; font-size:12.5px; line-height:1.7; }
-table.evt { border-collapse:collapse; font-size:12px; }
-table.evt th, table.evt td { padding:4px 9px; text-align:left; border-bottom:1px solid #2a2e35; font-variant-numeric:tabular-nums; }
-table.evt th { color:#8b929c; font-weight:500; font-size:11px; }
-.frozen { display:inline-block; background:#1d2026; border:1px solid #fab219; color:#fab219; border-radius:999px; padding:3px 12px; font-size:12px; }
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 产业链总览 · 云厂 → 半导体 → 电力</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--amber:#ffb300;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.ok{background:rgba(62,207,142,.15);color:var(--green)}
+.badge.warn{background:rgba(255,179,0,.15);color:var(--amber)}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
 </style></head>
-<body><div class="wrap">
-<div class="brand"><div class="b">ETF MARKET MONITOR</div><nav style="display:flex;gap:18px;font-size:12.5px;align-items:center;flex-wrap:wrap"><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="macro.html" style="color:#8b929c;text-decoration:none">Macro quadrant</a><a href="ai_chain.html" style="color:#fab219;font-weight:700;text-decoration:none">AI chain</a></nav><div class="t">ai value-chain · full compiled dataset · frozen snapshot</div></div>
-<h1>AI value-chain — capex vs revenue, three stages</h1>
-<div class="asof">upstream buyers fund the chain; midstream suppliers book it; downstream power sells the electricity it all draws — do the three stages tell the same story?</div>
-<div class="cards"><div class="card"><div class="k">Stage 1 · cloud capex</div><div class="v">$202B</div><div class="s">4 buyers, ▲ +108% YoY · 2026Q3</div></div><div class="card"><div class="k">Stage 2 · semis revenue</div><div class="v">$248B</div><div class="s">10 suppliers, ▲ +92% YoY · 2026Q3</div></div><div class="card"><div class="k">Stage 3 · power revenue</div><div class="v">$17B</div><div class="s">4 IPPs, ▼ -12% YoY · 2026Q3</div></div><div class="card"><div class="k">Buyer–seller spread</div><div class="v"><b>+15pp</b></div><div class="s">capex YoY − semis revenue YoY — the reconciliation gap</div></div></div>
-<h2>The three stages, quarterly ($B)</h2>
-<div class="chart"><svg viewBox="0 0 1050 300" width="100%" height="300" role="img" aria-label="three stages"><polyline fill="none" stroke="#fab219" stroke-width="2" points="10.0,254.7 49.6,254.1 89.2,250.0 128.8,246.1 168.5,247.8 208.1,244.5 247.7,242.7 287.3,239.0 326.9,240.0 366.5,238.6 406.2,236.4 445.8,236.4 485.4,241.5 525.0,242.0 564.6,238.7 604.2,232.9 643.8,231.6 683.5,223.4 723.1,217.7 762.7,204.8 802.3,205.2 841.9,189.6 881.5,180.9 921.2,160.5 960.8,149.9 1000.4,116.1 1040.0,80.8"/><polyline fill="none" stroke="#7ee787" stroke-width="2" points="10.0,224.2 49.6,224.0 89.2,218.4 128.8,214.4 168.5,212.7 208.1,209.5 247.7,205.5 287.3,201.5 326.9,218.8 366.5,198.0 406.2,203.5 445.8,194.5 485.4,230.6 525.0,214.8 564.6,187.8 604.2,196.8 643.8,193.6 683.5,187.6 723.1,179.2 762.7,168.8 802.3,166.5 841.9,160.0 881.5,150.8 921.2,135.5 960.8,114.4 1000.4,76.3 1040.0,37.0"/><polyline fill="none" stroke="#7ea6d9" stroke-width="2" points="10.0,269.3 49.6,269.5 89.2,267.9 128.8,269.6 168.5,257.9 208.1,262.6 247.7,260.6 287.3,258.8 326.9,258.1 366.5,260.3 406.2,255.1 445.8,255.8 485.4,255.1 525.0,259.7 564.6,256.0 604.2,259.0 643.8,257.7 683.5,258.4 723.1,254.4 762.7,258.1 802.3,254.9 841.9,257.3 881.5,255.0 921.2,255.7 960.8,246.7 1000.4,255.0 1040.0,257.3"/><text x="10.0" y="294" fill="#8b929c" font-size="10" text-anchor="middle">2020Q1</text><text x="247.7" y="294" fill="#8b929c" font-size="10" text-anchor="middle">2021Q3</text><text x="485.4" y="294" fill="#8b929c" font-size="10" text-anchor="middle">2023Q1</text><text x="723.1" y="294" fill="#8b929c" font-size="10" text-anchor="middle">2024Q3</text><text x="960.8" y="294" fill="#8b929c" font-size="10" text-anchor="middle">2026Q1</text></svg><div class="legend"><span style="color:#fab219">■</span> <span style="color:#d6d9de;margin-right:16px">cloud capex</span><span style="color:#7ee787">■</span> <span style="color:#d6d9de;margin-right:16px">semis revenue</span><span style="color:#7ea6d9">■</span> <span style="color:#d6d9de;margin-right:16px">power revenue</span><span style="color:#8b929c;margin-left:20px">quarterly, $B · calendar-quarter alignment</span></div></div>
-<h2>Per-company detail (latest 4 quarters)</h2>
-<div class="method">Companies report on different fiscal calendars; all series here are aligned to <b>calendar quarters</b>, and quarters with low reporting coverage are dropped per stage (min 3 / 8 / 2 companies). "—" = no report in that calendar quarter.</div>
-<div class="two">
-<div><div class="method" style="margin-bottom:10px"><b>Stage 1 — cloud buyers' capex</b> (from cash-flow statements)</div><table class="evt"><tr><th>quarter</th><th>Alphabet</th><th>Amazon</th><th>Meta</th><th>Microsoft</th><th>Total</th></tr><tr><td style="color:#8b929c">2026Q3</td><td>51.4</td><td>77.3</td><td>33.9</td><td>39.4</td><td><b>201.9</b></td></tr><tr><td style="color:#8b929c">2026Q2</td><td>44.9</td><td>54.2</td><td>30.1</td><td>35.8</td><td><b>165.0</b></td></tr><tr><td style="color:#8b929c">2026Q1</td><td>35.7</td><td>44.2</td><td>19.0</td><td>30.9</td><td><b>129.8</b></td></tr><tr><td style="color:#8b929c">2025Q4</td><td>27.9</td><td>39.5</td><td>21.4</td><td>29.9</td><td><b>118.6</b></td></tr></table></div>
-<div><div class="method" style="margin-bottom:10px"><b>Stage 2 — semis revenue</b> / <b>Stage 3 — power revenue</b></div><table class="evt"><tr><th>quarter</th><th>AMD</th><th>Applied Materials</th><th>Broadcom</th><th>Intel</th><th>KLA</th><th>Lam Research</th><th>Micron</th><th>NVIDIA</th><th>Qualcomm</th><th>Texas Instruments</th><th>Total</th></tr><tr><td style="color:#8b929c">2026Q3</td><td>13.4</td><td>9.1</td><td>29.6</td><td>16.5</td><td>4.1</td><td>8.2</td><td>54.2</td><td>96.2</td><td>10.3</td><td>6.1</td><td><b>247.8</b></td></tr><tr><td style="color:#8b929c">2026Q2</td><td>11.5</td><td>7.9</td><td>22.2</td><td>16.1</td><td>3.7</td><td>6.7</td><td>41.5</td><td>81.6</td><td>9.9</td><td>5.5</td><td><b>206.6</b></td></tr><tr><td style="color:#8b929c">2026Q1</td><td>10.3</td><td>7.0</td><td>19.3</td><td>13.6</td><td>3.4</td><td>5.8</td><td>23.9</td><td>68.1</td><td>10.6</td><td>4.8</td><td><b>166.8</b></td></tr><tr><td style="color:#8b929c">2025Q4</td><td>10.3</td><td>6.8</td><td>18.0</td><td>13.7</td><td>3.3</td><td>5.3</td><td>13.6</td><td>57.0</td><td>12.3</td><td>4.4</td><td><b>144.7</b></td></tr></table><h2>Data files</h2><div class="method">data/ai_chain/*.csv — every row carries its XBRL item, disclosure date and fiscal period, so any number can be traced back to its filing.</div></div>
-</div>
-<h2>Scope &amp; freshness</h2>
-<div class="method"><span class="frozen">frozen snapshot · data through 2026-09-30</span><br>
-This repository ships the <b>complete compiled dataset</b> — 4 hyperscalers (2008 →), 10 semiconductor suppliers and
-4 independent power producers (2020 →), every row traced to its XBRL item and filing date. It is a <b>frozen
-snapshot</b>: the collection pipeline is built for live updating (quarterly filings land and the pages regenerate),
-but the public demo intentionally ships at a fixed cutoff. Fresh updates are part of the delivered service, not this page.</div>
-<div class="disc">Figures compiled from SEC filings (10-Q/10-K XBRL items), public information; educational demonstration only. Not investment advice.</div>
-</div></body></html>
+<body><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI 产业链总览 · 云厂 → 半导体 → 电力</h1>
+<p class="lead">一条链三段：上游买方（四大云厂 Capex）→ 中游卖方（半导体 10 家营收）→ 下游负荷（独立发电商 4 家营收）｜ 全部 TTM 口径 ｜ 最新季 2026Q3 ｜ 只读，不构成投资建议</p>
+<p class="note">明细页：<a href="ai_cashflow.html">上游 · AI 现金流总账本</a> ｜ <a href="ai_semis.html">中游 · 半导体链现金流</a> ｜ <a href="ai_power.html">下游 · AI 电力</a> ｜ 估值另一条线：<a href="ai_valuation.html">AI 估值与预期差</a></p>
+
+<div class="sec"><h2>这个页在干什么（一句话）</h2>
+<p>AI 的钱沿一条链流动：<b>云厂借钱或用自己的现金买芯片（Capex）→ 芯片公司确认收入 → 数据中心建成耗电 → 电力公司确认收入</b>。
+本页把三段的季度数摆成一条链，盯两件事：<b>① 每一段的转化有没有断</b>（买方花了钱，卖方收入跟没跟上）；<b>② 每一段各自的「健康读数」有没有亮黄</b>。</p>
+<p>一句话用法：<b>上游看「造血够不够花」，中游看「赚的是不是真钱」，下游看「扩产节奏」</b>——三段各盯一条，任何一段骤变翻对应明细页。</p>
+<p class="note">本页是总览，不做明细计算；所有数字都能回溯到三份数据层（SEC XBRL）与三张明细页。</p></div>
+
+<div class="cards"><div class="card"><div class="v">615B</div><div class="k">上游 · 云厂 Capex（TTM）</div><div class="s">同比 +107.6%</div></div><div class="card"><div class="v">846B</div><div class="k">中游 · 半导体营收（TTM）</div><div class="s">同比 +95.3%</div></div><div class="card"><div class="v">85.1B</div><div class="k">下游 · 电力营收（TTM）</div><div class="s">同比 -12.1%</div></div><div class="card"><div class="v">72.8%</div><div class="k">段 1 对账：云 Capex ÷ 半营收</div><div class="s">增量转化率 1.28</div></div><div class="card"><div class="v">10.1%</div><div class="k">段 2 规模：电营收 ÷ 半营收</div><div class="s">增量转化率 -0.02</div></div></div>
+
+
+<div class="sec"><h2>三段各盯什么（每段一条主读数）</h2>
+<table class="t">
+<thead><tr><th>段</th><th>盯法</th><th class="n">当前读数</th><th>状态</th></tr></thead><tbody>
+<tr><td><b>上游 · 云厂</b><br><span class="dim">造血够不够花</span></td><td>FCF 率 = (OCF−Capex)/OCF（最新季为主，TTM 参考）</td><td class="n">-15.1%（TTM +9.1%）</td><td><span class="badge warn">注意</span></td></tr>
+<tr><td><b>中游 · 半导体</b><br><span class="dim">赚的是不是真钱</span></td><td>净利现金含量 = OCF/净利（TTM）</td><td class="n">0.92</td><td><span class="badge warn">注意</span></td></tr>
+<tr><td><b>下游 · 电力</b><br><span class="dim">扩产节奏</span></td><td>Capex（TTM）同比</td><td class="n">+38.0%</td><td><span class="badge ok">正常</span></td></tr>
+</tbody></table>
+<p class="note">最新季 FCF 率 -15.1%（TTM +9.1%）；负值 = 当季投资超过经营现金流，得靠发债 / 融资租赁 / 吃存量现金（AI现金流页：2026-09 为样本内首次转负） ｜ 现金含量 OCF/净利（TTM）0.92；赚的是不是真钱（<1 = 利润压在存货/应收） ｜ Capex（TTM）同比 +38.0%；扩产 = 对 AI 需求的表态（正负是常态，只看方向）</p></div>
+
+
+<div class="sec"><h2>链条现在在哪（解读）</h2>
+<p>最新一格（2026Q3）：<b>云厂每花 100 美元 Capex，对应半导体链 72 美元营收</b>——
+比值从 2020 年的 ~40% 一路抬到这里，说明云厂的开支越来越集中在芯片（AI 服务器里半导体占比上升）；
+段 1 增量转化率 1.28（>1 正常：半导体还卖手机/汽车/存储，设备商有二次放大）。
+段 2 是规模感不是对账：<b>电这一段的体量只有半导体的 10%</b>——即使数据中心是电力公司最大的增量客户，
+它也是从一个小基数里长，弹性远小于半导体；段 2 转化率只看方向。</p>
+<p>截至 2026-06 的成分股基本面：半导体链占 NDX 市值 32.5%、TTM 净利 26.2%；电力 4 家（CEG/EXC/AEP/XEL）占市值 0.69%、净利 0.93%——<b>这条链的权重几乎全压在中游</b>，盯纳指就是先盯半导体，电力是「确认信号」不是「主仓信号」。</p></div>
+
+<div class="sec"><h2>图 1 · 链条三段 TTM（十亿美元）：云厂 Capex / 半导体营收 / 电力营收</h2>
+<div id="chart1" class="chart"></div>
+<p>这张图是整条链的「体量与速度」。三条线都是<b>最近四个季度加总（TTM）</b>，比单季平滑、看趋势用。
+看三层：</p>
+<ul>
+<li><b>两条大数线的距离在收窄</b>：云厂 Capex 从 95B 涨到 615B（2020Q4 至今 <b>6.5 倍</b>，年化翻一倍多）；
+半导体营收同期从 228B 涨到 846B（3.7 倍）。
+买方涨得比卖方快（6.5 vs 3.7 倍）——这就是「云厂越来越集中在买芯片」的直观形态。两条线<b>什么时候重新拉开</b>，就是云厂开支转向其他用途（土地、机房）的信号。</li>
+<li><b>看斜率不看高低</b>：半导体营收的绝对值（846B）比云厂 Capex（615B）大是正常的——半导体还卖手机、汽车、存储，不是只卖给云厂。真正要盯的是<b>两条线斜率的关系</b>：斜率接近 = 链条传导顺畅；云厂那根突然变陡而半导体没跟上 = 钱花出去了、货还没交付（时滞正常，但连续 2~3 个季度跟不上就要警惕）。</li>
+<li><b>绿线（电力）在右轴，是「小数」</b>：从 21B 到 85B，体量只有半导体的 10%。<b>别拿它跟另两条线比高度</b>（一比就被压成贴地），只看它自己的斜率——往上翘 = 数据中心负荷开始进收入；走平或下滑 = 电价、燃料等非 AI 因素在主导。它近期同比 -12.1%，就是「体量小、波动大」的样子。</li>
+</ul></div>
+
+<div class="sec"><h2>图 2 · 两段对账：段 1 比值 / 段 1 转化率 / 段 2 规模</h2>
+<div id="chart2" class="chart"></div>
+<p>这张图是全页的核心——<b>链条有没有断，就看它</b>。三条线三种含义：</p>
+<ul>
+<li><b>蓝线（段 1 比值）= 云厂 Capex ÷ 半导体营收，现在 72.8%</b>。通俗讲：云厂每花 100 美元，对应半导体卖 100 多美元的货。这个比值从 2020 年的 42% 一路涨到 73%——不是云厂乱花钱，是他们的开支结构里<b>芯片占比越来越高</b>（AI 服务器里 GPU/HBM 值钱的部分越来越大）。这条线<b>掉头向下</b>有两种可能：好的（云厂开支转向机房土地，芯片交付跟上后比值回落）和坏的（云厂砍 Capex）——要配合黄线分辨。</li>
+<li><b>紫线（段 1 转化率）= 半导体营收增量 ÷ 云厂 Capex 增量，是「报警器」</b>。通俗讲：云厂每<b>多花</b> 1 美元，半导体<b>多卖</b>几美元。正常在 0.5~2 之间晃（半导体还有自己的需求，设备商有二次放大）；<b>骤降或变负 = 链条断了</b>——最近一次是 2022Q4（掉到 -334.52），那之后半导体营收 TTM 在 2022Q4~2023Q2 连续负增长。当前 1.28，近四季都在 0.5~2 的正常带里，形态健康。</li>
+<li><b>绿线（段 2 规模）= 电力营收 ÷ 半导体营收，现在 10.1%</b>。这不是对账，是<b>规模感</b>：电力那段只有半导体的一成。它从 2021 年高点 27% 一路滑到现在的 10%，不是电力变差了，是半导体涨得太快——<b>分母膨胀把比值压下去了</b>。看这条线只需记住一句话：电力是「确认信号」的量级，不是「主信号」的量级。</li>
+</ul>
+<p class="note">提醒：转化率在云厂 Capex 增量接近 0 的季度会失真（分母趋近零，数值乱跳，如 2023Q3）——那种格子只看方向别看数值。</p></div>
+
+<div class="sec"><h2>图 3 · 三段同比增速（%）</h2>
+<div id="chart3" class="chart"></div>
+<p>这张图把三段的「心跳」放在一起，<b>专门用来看时滞和错位</b>。</p>
+<ul>
+<li><b>为什么三根线不同步是正常的</b>：钱沿链流动要时间——云厂<b>当季</b>下采购单花钱（Capex），半导体<b>晚 1~2 个季度</b>才能确认收入（交货+验收），电力<b>再晚 1~2 年</b>（数据中心建成→并网→签计量）。所以黄线（云厂）通常是三根里最先动的，蓝线（半导体）跟着，绿线（电力）殿后。<b>排序乱了才要留意</b>。</li>
+<li><b>当前形态：黄线 +107.6% 领跑、蓝线 +95.3% 紧跟</b>——买方加速、卖方跟上，这是链条<b>顺畅</b>的样子。历史上蓝线反超黄线的时段（如 2024Q1 前后）一般是云厂开支降速、卖方吃库存订单的错位期；黄蓝剪刀差拉大（黄远高于蓝）则是「钱已花、货未到」，看图 2 的转化率确认。</li>
+<li><b>绿线 -12.1% 是三根里最弱的</b>：一方面电力体量小、波动天然大（燃料、电价、对冲都能把单季同比打出 ±20pp）；另一方面 CEG 缺最新季、合计只含 3 家，同比里混着口径变化。<b>别拿绿线的读数下结论</b>，它的价值在方向：转正并连续上行 = 数据中心负荷兑现进收入；持续为负 = 这一段的「AI 故事」还没走到收入端。</li>
+<li><b>怎么看这张图</b>：三根线同时向上 = 链条全速；黄线掉头（云厂砍开支）是最领先的警报——它掉 2~3 个季度后，蓝线、绿线会依次跟上；三根线同时向下时链条已在收缩，股票通常早就反映了。</li>
+</ul></div>
+
+<div class="sec"><h2>表 1 · 链条 8 季对照</h2><table class="t"><thead><tr><th>季度</th><th class="n">云Capex(B)</th><th class="n">半营收(B)</th><th class="n">电营收(B)</th><th class="n">云Capex TTM</th><th class="n">半营收 TTM</th><th class="n">电营收 TTM</th><th class="n">段1 比值</th><th class="n">段1 转化率</th><th class="n">段2 规模</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">72.3</td><td class="n">115.2</td><td class="n">16.59</td><td class="n">228</td><td class="n">404</td><td class="n">70.5</td><td class="n">56.5%</td><td class="n">0.95</td><td class="n">17.4%</td></tr><tr><td>2025Q1</td><td class="n">71.9</td><td class="n">117.2</td><td class="n">19.96</td><td class="n">256</td><td class="n">433</td><td class="n">73.4</td><td class="n">59.1%</td><td class="n">1.04</td><td class="n">17.0%</td></tr><tr><td>2025Q2</td><td class="n">88.2</td><td class="n">123.0</td><td class="n">17.50</td><td class="n">291</td><td class="n">461</td><td class="n">74.6</td><td class="n">63.2%</td><td class="n">0.79</td><td class="n">16.2%</td></tr><tr><td>2025Q3</td><td class="n">97.3</td><td class="n">140.6</td><td class="n">19.87</td><td class="n">330</td><td class="n">496</td><td class="n">73.9</td><td class="n">66.5%</td><td class="n">0.91</td><td class="n">14.9%</td></tr><tr><td>2025Q4</td><td class="n">118.6</td><td class="n">157.4</td><td class="n">19.17</td><td class="n">376</td><td class="n">538</td><td class="n">76.5</td><td class="n">69.9%</td><td class="n">0.91</td><td class="n">14.2%</td></tr><tr><td>2026Q1</td><td class="n">129.8</td><td class="n">184.1</td><td class="n">28.59</td><td class="n">434</td><td class="n">605</td><td class="n">85.1</td><td class="n">71.7%</td><td class="n">1.16</td><td class="n">14.1%</td></tr><tr><td>2026Q2</td><td class="n">165.1</td><td class="n">229.8</td><td class="n">19.90</td><td class="n">511</td><td class="n">712</td><td class="n">87.5</td><td class="n">71.7%</td><td class="n">1.39</td><td class="n">12.3%</td></tr><tr><td>2026Q3</td><td class="n">201.9</td><td class="n">274.5</td><td class="n">17.48</td><td class="n">615</td><td class="n">846</td><td class="n">85.1</td><td class="n">72.8%</td><td class="n">1.28</td><td class="n">10.1%</td></tr></tbody></table>
+<p class="note">全部 TTM 口径；转化率在云厂 Capex 增量接近 0 的季度失真（分母小），看方向即可。</p></div>
+
+<div class="sec"><h2>数据边界（先写在这里，防误读）</h2>
+<ul class="note">
+<li>三段口径不同：<b>云厂 Capex 是「买」</b>（含服务器、土地、机房等非芯片支出）；<b>半导体营收是「卖」</b>（含手机/汽车/存储等非 AI 需求）；<b>电力营收是「用电后」</b>（含居民/工商业）。对账看<b>走势与骤变</b>，不是会计恒等。</li>
+<li>三段时滞不同：云厂当季花、半导体晚 1~2 季确认收入、电力再晚（签 PPA→并网→计费 1~2 年）；增速错位是结构性的。</li>
+<li>半导体现金含量 2026Q3 = 0.92（跌破 1 = 利润压在存货/应收里）；本页只挂读数，明细与 2022 标本对照看 <a href="ai_semis.html">半导体页</a>。</li>
+<li>CEG 缺 2026Q3（下游该季只有 3 家）；TLN 2023 重组前后不可比；细节见 <a href="ai_power.html">电力页</a>数据边界。</li>
+<li>「在纳指里的位置」用的是成分股基本面（2026-06），与现金流季度不同日。</li>
+<li>本页只摆事实，不做买卖判断。</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "cap": [null, null, null, 95.2, 102.5, 112.5, 120.2, 127.6, 135.7, 141.8, 148.4, 151.1, 149.5, 145.9, 143.6, 147.2, 157.6, 177.0, 198.9, 228.3, 256.0, 291.3, 329.8, 376.1, 433.9, 510.7, 615.4], "semi": [null, null, null, 228.4, 241.8, 257.4, 270.2, 283.7, 295.7, 302.1, 302.9, 294.0, 280.2, 274.1, 277.7, 297.2, 322.3, 347.9, 376.2, 404.0, 432.8, 460.8, 495.9, 538.1, 605.0, 711.9, 845.8], "pw": [null, null, null, 20.54, 32.52, 39.73, 47.38, 58.72, 58.47, 60.84, 66.55, 69.71, 72.81, 73.46, 72.56, 69.19, 66.53, 67.88, 69.59, 70.5, 73.4, 74.57, 73.92, 76.5, 85.13, 87.52, 85.13]};
+const D2 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "r1": [null, null, null, 41.7, 42.4, 43.7, 44.5, 45.0, 45.9, 46.9, 49.0, 51.4, 53.4, 53.2, 51.7, 49.5, 48.9, 50.9, 52.9, 56.5, 59.1, 63.2, 66.5, 69.9, 71.7, 71.7, 72.8], "c1": [null, null, null, null, 184.1, 154.9, 167.5, 181.9, 148.1, 104.2, 12.3, -334.5, 867.3, 169.5, -150.4, 530.7, 242.5, 131.8, 129.1, 94.7, 104.1, 79.0, 91.5, 91.1, 115.7, 139.1, 128.0], "r2": [null, null, null, 9.0, 13.4, 15.4, 17.5, 20.7, 19.8, 20.1, 22.0, 23.7, 26.0, 26.8, 26.1, 23.3, 20.6, 19.5, 18.5, 17.4, 17.0, 16.2, 14.9, 14.2, 14.1, 12.3, 10.1]};
+const D3 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "capY": [null, null, null, null, 36.2, 48.1, 30.6, 25.6, 29.6, 19.8, 20.1, 7.3, -4.5, -9.7, -6.0, 9.4, 30.5, 58.1, 59.3, 68.5, 62.3, 67.0, 65.3, 64.0, 80.5, 87.0, 107.6], "semiY": [null, null, null, null, 26.0, 29.0, 21.4, 21.4, 18.4, 9.2, 1.1, -11.7, -17.9, -8.0, 4.8, 28.8, 39.7, 36.9, 36.7, 31.9, 32.5, 29.4, 33.3, 36.6, 57.1, 86.9, 95.3], "pwY": [null, null, null, null, 245.6, 152.0, 120.2, 249.2, -1.5, 19.8, 40.7, 19.9, 18.7, 4.5, -4.6, -17.7, -13.5, 9.0, 9.1, 5.8, 17.0, 7.2, -3.2, 15.5, 43.2, 13.7, -12.1]};
+
+function 画1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['云厂Capex','半导体营收','电力营收']},
+    grid: {left:60, right:60, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'电力(小)', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'云厂Capex', type:'line', data:D1.cap, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'半导体营收', type:'line', data:D1.semi, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'电力营收', type:'line', yAxisIndex:1, data:D1.pw, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['段1 比值','段1 转化率','段2 规模']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'转化率 %', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'段1 比值', type:'line', data:D2.r1, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'段1 转化率', type:'line', yAxisIndex:1, data:D2.c1, itemStyle:{color:'#c792ea'}, lineStyle:{width:2}},
+      {name:'段2 规模', type:'line', data:D2.r2, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['云Capex同比','半营收同比','电营收同比']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'云Capex同比', type:'line', data:D3.capY, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'半营收同比', type:'line', data:D3.semiY, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'电营收同比', type:'line', data:D3.pwY, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+画1(); 画2(); 画3();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

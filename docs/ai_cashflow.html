@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 现金流总账本 · 纳指四大厂</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dim{color:var(--muted);font-size:12px}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
+</style></head>
+<body><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI 现金流总账本 · 纳指四大厂</h1>
+<p class="lead">Microsoft · Amazon · Alphabet · Meta ｜ 季度 OCF / Capex / FCF ｜ 数据源 SEC companyfacts（XBRL）｜ 截至 2026-09-30 ｜ 只读，不构成投资建议</p>
+<p class="note">AI 产业链：<b>上游 · 云厂（本页）</b> → <a href="ai_semis.html">中游 · 半导体 10 家</a> → <a href="ai_power.html">下游 · 电力 4 家</a> ｜ 总览：<a href="ai_chain.html">AI 产业链</a> ｜ 同系列估值线：<a href="ai_valuation.html">AI 估值与预期差 · 纳指100</a></p>
+
+<div class="sec"><h2>这个页在干什么（一句话）</h2>
+<p>Microsoft、Amazon、Alphabet、Meta 这四家正在 AI 上砸前所未有的钱（买 GPU、盖数据中心）。本页把四家每季度的<b>经营现金流（OCF）</b>和<b>资本开支（Capex）</b>摆在一起，回答一个问题：<b>这些钱是「自己赚的」在付，还是「借来的」在付？</b></p>
+<p>看两张纸上的线就够了：<b>OCF 追得上 Capex → 自我造血</b>；<b>Capex 超过 OCF（融资缺口为正）→ 得靠发债、融资租赁撑</b>。这是判断「纳指盈利能不能兑现」的第一层证据——说人话：<b>它们花钱的速度，有没有快过赚钱的速度。</b></p>
+<p class="note">本页只摆事实、不下买卖结论；所有数字都能回到 SEC 原始财报（XBRL）核对。</p></div>
+
+<div class="cards"><div class="card"><div class="v">677B</div><div class="k">最近四季 OCF 合计</div><div class="s">同比 +26.1%</div></div><div class="card"><div class="v">615B</div><div class="k">最近四季 Capex 合计</div><div class="s">同比 +86.6%</div></div><div class="card"><div class="v">+61B</div><div class="k">最近四季 FCF 合计</div><div class="s">OCF − Capex</div></div><div class="card"><div class="v">-26B</div><div class="k">最新季（2026-09）FCF</div><div class="s">OCF 175B / Capex 202B</div></div><div class="card"><div class="v">-97.2pp</div><div class="k">最新季剪刀差（OCF同比 − Capex同比）</div><div class="s">OCF +10.4% / Capex +107.6%</div></div></div>
+
+<div class="sec"><h2>名词解释（说人话）</h2>
+<table class="t"><thead><tr><th style="width:180px">词</th><th>是什么意思</th></tr></thead><tbody>
+<tr><td>OCF · 经营现金流</td><td>公司主业实际收回来的现金（卖订阅、卖云、卖货收到的，扣掉付给员工、供应商的）。比「净利润」实在：净利润会扣掉一笔并不花现金的折旧。</td></tr>
+<tr><td>Capex · 资本开支</td><td>买长期资产花的钱：数据中心、地皮、服务器、GPU。一次花一大笔，但利润表上只按年「折旧」一点点进成本。</td></tr>
+<tr><td>FCF · 自由现金流</td><td>OCF − Capex：主业赚的钱付完投资后，还剩多少可以分红、回购、还债。为负 = 还得从外面找钱。</td></tr>
+<tr><td>融资缺口</td><td>Capex − OCF。为正 = 主业赚的现金不够投，要靠发债 / 融资租赁 / 发股票来补；为负 = 有余钱。</td></tr>
+<tr><td>剪刀差</td><td>OCF 同比 − Capex 同比（百分点）。正 = 赚钱跑得比花钱快（造血在改善）；负 = 花钱跑得更快（缺口在扩大）。</td></tr>
+<tr><td>融资租赁新增</td><td>用「融资租赁」方式新增的设备 / 机房：本质也是借钱买资产，但现金不记在 Capex 那一行（记在融资活动的附注里）。</td></tr>
+<tr><td>D&amp;A · 折旧摊销</td><td>把以前买的东西按年摊进成本的那笔非现金费用。今天花的 Capex，会变成未来几年压利润的折旧。</td></tr>
+<tr><td>RPO · 在手订单</td><td>已经签了合同、还没确认成收入的金额。以后会陆续变成收入，是「未来收入的能见度」。</td></tr>
+<tr><td>TTM</td><td>最近四个季度加总（滚动十二个月）。</td></tr>
+<tr><td>XBRL / SEC companyfacts</td><td>美国证监会要求上市公司用统一机器可读格式报财报，本页数字全部出自这个官方库——不是二手转载。</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>专业解读：最新数据在说什么</h2>
+<ul>
+<li><b>四家合计 FCF 首次转负</b>：最新季（2026-09）自由现金流 -26.4B，占 OCF 的 -15.1%；样本（39 个四家齐全季度，2016-12 起）里 FCF 为负的季度有 1 个（2026-09）。</li>
+<li><b>花钱比赚钱快了一个数量级</b>：最新季 Capex 同比 +107.6%（全样本第 2 高）、OCF 同比 +10.4%，剪刀差 -97.2pp（全样本第 2 低，最低 -98.9pp）。</li>
+<li><b>最近四季 FCF 只剩 61B</b>：前四季 207B → 最近四季 61B（-70%）；OCF 最近四季同比均值 +27.1%，但最新季单季同比只剩 +10.4%（上一季 +33.7%）——单季在明显减速。</li>
+<li><b>逐家</b>：最新季 FCF 为正的只有 微软 +19B；为负的是 亚马逊 -35B、谷歌 -9B、Meta -1B。亚马逊长期负（样本 39 季里 15 季）；谷歌 2 季、Meta 1 季——这两家是这一轮才转负。</li>
+<li><b>2018 年对照</b>：上一次剪刀差接近 −100pp 是 2018-03（-98.9pp）：那一季 FCF 率还有 45.9%，下一季 OCF 同比回到 +49.3%、FCF 率回到 54.2%。这次 FCF 率是 -15.1%、OCF 同比 +10.4%——剪刀差差不多大，底子更薄；能不能照 2018 那样回升，看 OCF 增速。</li>
+<li><b>旁证</b>：融资租赁新增最新季合计 8.7B（不经 Capex 那一行，但同样是借钱买资产）；RPO（在手订单）微软 683B、谷歌 568B——未来收入的能见度还在，但只有这两家有。</li>
+</ul></div>
+
+<div class="sec"><h2>风险提醒</h2>
+<ul>
+<li><b>不是「AI 投入」的精确数字</b>：OCF / Capex 是四家集团的合并口径，含广告、电商、软件等非 AI 业务；Capex 也含非 AI 用途（土地、办公楼），不能直接当成 AI 支出。</li>
+<li><b>单季会有季节性</b>：日历 Q4 通常是 OCF / Capex 双高季，别拿单季外推；看最近四季合计更稳。</li>
+<li><b>高 Capex 的账单在后面</b>：今天的 Capex 会变成未来 2~4 年的折旧摊销、压低利润率；微软季度 D&amp;A 缺失（自定义标签），折旧节奏看不全。</li>
+<li><b>缺口持续 → 依赖债市</b>：剪刀差继续为负就得发债、加融资租赁或收缩回购；融资租赁新增不在 Capex 里，真实资金需求比表内 Capex 更大。</li>
+<li><b>同比有基数陷阱</b>：2025-09 的 OCF 同比 +37.6%、Capex 同比 +65.3%，抬高了今年同季的基数；单季同比容易被基数放大或缩小。</li>
+<li><b>样本缺口</b>：RPO 只有微软 / 谷歌有（亚马逊 2020-06 停更、Meta 不披露）；租赁新增 Meta 缺——不要拿两家推四家。</li>
+<li><b>数据会修订</b>：季度值来自 XBRL 累计差分、按「最晚 filed」取数，公司重述会让历史值变；上游已核对四季和 vs 财年（0 处不符），但不保证以后不修。</li>
+<li>本页只摆事实，不做买卖判断。</li>
+</ul></div>
+
+
+<div class="sec"><h2>图 1 · 四大厂合计：OCF 与 Capex（十亿美元，最近 20 季）</h2>
+<div id="chart1" class="chart"></div>
+<p class="note">柱 = 调整后经营现金流（OCF）与资本开支（Capex）；线 = FCF（OCF − Capex）。季度值为累计差分的还原，见 说明.md。</p></div>
+
+<div class="sec"><h2>图 2 · 同比剪刀差：OCF 同比 − Capex 同比（百分点）</h2>
+<div id="chart2" class="chart"></div>
+<p class="note">正值 = 经营现金流跑得比资本开支快（自我造血能力改善）；负值 = 资本开支跑得更快（缺口扩大）。</p></div>
+
+<div class="sec"><h2>图 3 · 逐家 FCF（十亿美元，最近 20 季）</h2>
+<div id="chart3" class="chart"></div></div>
+
+<div class="sec"><h2>表 1 · 最近 8 季合计（十亿美元）</h2><table class="t"><thead><tr><th>季度</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">OCF 同比</th><th class="n">Capex 同比</th><th class="n">剪刀差</th></tr></thead><tbody><tr><td>2024-12</td><td class="n">135.0</td><td class="n">72.3</td><td class="n pos">+62.7</td><td class="n">+35.5%</td><td class="n">+68.5%</td><td class="n neg">-33.0pp</td></tr><tr><td>2025-03</td><td class="n">114.2</td><td class="n">71.9</td><td class="n pos">+42.3</td><td class="n">+15.4%</td><td class="n">+62.3%</td><td class="n neg">-47.0pp</td></tr><tr><td>2025-06</td><td class="n">128.5</td><td class="n">88.2</td><td class="n pos">+40.2</td><td class="n">+18.4%</td><td class="n">+67.0%</td><td class="n neg">-48.5pp</td></tr><tr><td>2025-09</td><td class="n">159.0</td><td class="n">97.3</td><td class="n pos">+61.7</td><td class="n">+37.6%</td><td class="n">+65.3%</td><td class="n neg">-27.7pp</td></tr><tr><td>2025-12</td><td class="n">178.8</td><td class="n">118.6</td><td class="n pos">+60.2</td><td class="n">+32.4%</td><td class="n">+64.0%</td><td class="n neg">-31.6pp</td></tr><tr><td>2026-03</td><td class="n">150.7</td><td class="n">129.8</td><td class="n pos">+21.0</td><td class="n">+31.9%</td><td class="n">+80.5%</td><td class="n neg">-48.5pp</td></tr><tr><td>2026-06</td><td class="n">171.8</td><td class="n">165.1</td><td class="n pos">+6.7</td><td class="n">+33.7%</td><td class="n">+87.0%</td><td class="n neg">-53.3pp</td></tr><tr><td>2026-09</td><td class="n">175.5</td><td class="n">201.9</td><td class="n neg">-26.4</td><td class="n">+10.4%</td><td class="n">+107.6%</td><td class="n neg">-97.2pp</td></tr></tbody></table>
+<p class="note">口径：四家都齐的季度才计入（39 个季度有完整数据）。「剪刀差」= OCF 同比 − Capex 同比。</p></div>
+
+<div class="sec"><h2>表 2 · 最新季（2026-09）逐家</h2><table class="t"><thead><tr><th>公司</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">OCF 同比</th><th class="n">Capex 同比</th></tr></thead><tbody><tr><td><span class="dot" style="background:#4a9eff"></span>微软 <span class="dim">MSFT</span></td><td class="n">58</td><td class="n">39</td><td class="n pos">+19</td><td class="n">+28.7%</td><td class="n">+103.0%</td></tr><tr><td><span class="dot" style="background:#ffb300"></span>亚马逊 <span class="dim">AMZN</span></td><td class="n">42</td><td class="n">77</td><td class="n neg">-35</td><td class="n">+19.4%</td><td class="n">+120.1%</td></tr><tr><td><span class="dot" style="background:#3ecf8e"></span>谷歌 <span class="dim">GOOGL</span></td><td class="n">42</td><td class="n">51</td><td class="n neg">-9</td><td class="n">-12.6%</td><td class="n">+114.4%</td></tr><tr><td><span class="dot" style="background:#c792ea"></span>Meta <span class="dim">META</span></td><td class="n">33</td><td class="n">34</td><td class="n neg">-1</td><td class="n">+9.3%</td><td class="n">+80.3%</td></tr></tbody></table>
+<p class="note">最新季为 2026-09-30（各公司披露日不同，详见季度表「披露日」列）。</p></div>
+
+<div class="sec"><h2>数据边界（先写在这里，防误读）</h2>
+<ul class="note">
+<li>数据来自 SEC XBRL 标准科目；季度值由单季或累计差分得到，<b>上游年度已核对</b>（四季和 vs 财年 0 处不符）。</li>
+<li>D&A：MSFT 季度缺（自定义标签）；GOOGL 仅 2023 起、RPO：MSFT/GOOGL 可用；AMZN 停 2020-06；META 不披露。</li>
+<li><b>不是「AI 收入」</b>：OCF/Capex 是集团口径，云分部不单独披露 OCF/Capex。Capex 含非 AI 用途，不能直接当 AI 投入。</li>
+<li>「Capex 指引」不在 XBRL，本页不含；「一致预期」未接。</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"], "ocf": [79.6, 61.8, 65.2, 67.6, 78.5, 66.7, 91.2, 102.9, 99.6, 99.0, 108.5, 115.6, 135.0, 114.2, 128.5, 159.0, 178.8, 150.7, 171.8, 175.5], "capex": [36.6, 35.5, 37.0, 39.3, 39.3, 33.9, 33.4, 36.9, 42.9, 44.3, 52.9, 58.9, 72.3, 71.9, 88.2, 97.3, 118.6, 129.8, 165.1, 201.9], "fcf": [43.0, 26.3, 28.2, 28.3, 39.2, 32.8, 57.8, 65.9, 56.7, 54.7, 55.6, 56.7, 62.7, 42.3, 40.2, 61.7, 60.2, 21.0, 6.7, -26.4]};
+const D2 = {"x": ["2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"], "ocf_yoy": [-0.1, 6.7, -7.6, -5.4, -1.4, 8.0, 39.9, 52.1, 27.0, 48.3, 18.9, 12.4, 35.5, 15.4, 18.4, 37.6, 32.4, 31.9, 33.7, 10.4], "capex_yoy": [25.6, 29.6, 19.8, 20.1, 7.3, -4.5, -9.7, -6.0, 9.4, 30.5, 58.1, 59.3, 68.5, 62.3, 67.0, 65.3, 64.0, 80.5, 87.0, 107.6], "sci": [-25.6, -22.9, -27.4, -25.5, -8.7, 12.5, 49.5, 58.1, 17.6, 17.8, -39.2, -47.0, -33.0, -47.0, -48.5, -27.7, -31.6, -48.5, -53.3, -97.2]};
+const D3 = {"x": ["2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"], "series": [{"name": "微软", "color": "#4a9eff", "data": [8.6, 20.0, 17.8, 16.9, 4.9, 17.8, 19.8, 20.7, 9.1, 21.0, 23.3, 19.3, 6.5, 20.3, 25.6, 25.7, 5.9, 15.8, 19.6, 18.6]}, {"name": "亚马逊", "color": "#ffb300", "data": [3.2, -17.7, -6.8, -5.0, 12.6, -9.4, 5.0, 8.7, 27.9, 4.1, 7.7, 3.4, 17.8, -8.0, 0.3, 0.4, 14.9, -18.2, -8.8, -34.8]}, {"name": "谷歌", "color": "#3ecf8e", "data": [18.6, 15.3, 12.6, 16.1, 16.0, 17.2, 21.8, 22.6, 7.9, 16.8, 13.5, 17.6, 24.8, 19.0, 5.3, 24.5, 24.6, 10.1, -5.9, -9.1]}, {"name": "Meta", "color": "#c792ea", "data": [12.7, 8.6, 4.6, 0.3, 5.7, 7.2, 11.2, 13.9, 11.8, 12.8, 11.2, 16.5, 13.6, 11.1, 9.0, 11.2, 14.8, 13.2, 1.7, -1.2]}]};
+
+function 画1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['OCF','Capex','FCF']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'OCF', type:'bar', data:D1.ocf, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex', type:'bar', data:D1.capex, itemStyle:{color:'#ffb300'}},
+      {name:'FCF', type:'line', data:D1.fcf, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'百分点', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: [
+      {name:'OCF 同比', type:'line', data:D2.ocf_yoy, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex 同比', type:'line', data:D2.capex_yoy, itemStyle:{color:'#ffb300'}},
+      {name:'剪刀差', type:'bar', data:D2.sci, itemStyle:{color:'#c792ea'}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:D3.series.map(s=>s.name)},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: D3.series.map(s=>({name:s.name, type:'line', data:s.data, itemStyle:{color:s.color}, lineStyle:{width:2}})),
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+画1(); 画2(); 画3();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

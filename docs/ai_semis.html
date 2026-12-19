@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半导体链现金流与运营账本 · 纳指 10 家</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dim{color:var(--muted);font-size:12px}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
+</style></head>
+<body><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>半导体链现金流与运营账本 · 纳指 10 家</h1>
+<p class="lead">英伟达 · 博通 · AMD · 美光 · 应用材料 · 泛林 · 科磊 · 高通 · 德州仪器 · 英特尔 ｜ 季度营收 / 毛利率 / OCF / Capex / FCF / 存货 / 应收 ｜ 数据源 SEC companyfacts（XBRL）｜ 最新季 2026Q3 ｜ 只读，不构成投资建议</p>
+<p class="note">AI 产业链：<a href="ai_cashflow.html">上游 · 四大云厂</a> → <b>中游 · 半导体（本页）</b> → <a href="ai_power.html">下游 · 电力 4 家</a> ｜ 总览：<a href="ai_chain.html">AI 产业链</a> ｜ 同系列估值线：<a href="ai_valuation.html">AI 估值与预期差 · 纳指100</a></p>
+
+<div class="sec"><h2>这个页在干什么（一句话）</h2>
+<p>四大云厂一年花 <b>6000 多亿美元</b>买算力（见 <a href="ai_cashflow.html">AI 现金流页</a>），这笔钱落到了谁的口袋？本页把纳指里 10 家半导体公司每季度的<b>营收、毛利率、经营现金流、资本开支、存货、应收</b>摆在一起，回答两个问题：<b>① AI 资本开支有没有变成芯片公司的收入和现金？② 这段景气有没有变味（存货堆积、应收拉长）的先行迹象？</b></p>
+<p>说人话：上游是买铲子的（云厂花钱），这里是卖铲子的（芯片、存储、设备）。看卖方账本，才知道钱是不是真的赚到了。</p>
+<p class="note">本页只摆事实、不下买卖结论；所有数字都能回到 SEC 原始财报（XBRL）核对。</p></div>
+
+<div class="cards"><div class="card"><div class="v">846B</div><div class="k">最近四季营收合计</div><div class="s">同比 +70.6%</div></div><div class="card"><div class="v">364B</div><div class="k">最近四季 OCF 合计</div><div class="s">同比 +99.4%</div></div><div class="card"><div class="v">68B</div><div class="k">最近四季 Capex 合计</div><div class="s">同比 +36.4%</div></div><div class="card"><div class="v">297B</div><div class="k">最近四季 FCF 合计</div><div class="s">OCF − Capex</div></div><div class="card"><div class="v">70.4%</div><div class="k">最新季毛利率（2026Q3）</div><div class="s">毛利 193B / 营收 275B</div></div><div class="card"><div class="v">122 天</div><div class="k">最新季存货天数</div><div class="s">应收天数 57 天（10/10 家有 AR）</div></div></div>
+
+<div class="sec"><h2>名词解释（说人话）</h2>
+<table class="t"><thead><tr><th style="width:180px">词</th><th>是什么意思</th></tr></thead><tbody>
+<tr><td>半导体链 · 这 10 家</td><td>买铲子的人花钱、卖铲子的人赚钱：芯片设计 / 制造（英伟达 GPU、博通、AMD、美光存储、高通、德州仪器、英特尔）+ 设备（应用材料、泛林、科磊）。</td></tr>
+<tr><td>营收 / 同比</td><td>一个季度卖货收到的钱；同比 = 比一年前的同一个季度涨了多少。看增长有没有加速。</td></tr>
+<tr><td>毛利率</td><td>（营收 − 营业成本）÷ 营收。越高说明定价权越强 / 供需越紧；存储、GPU 周期顶部的毛利率通常很高。</td></tr>
+<tr><td>OCF · 经营现金流</td><td>公司主业实际收回来的现金（卖货收到的，扣掉付给员工、供应商的）。比「净利润」实在：净利润会扣掉一笔并不花现金的折旧。</td></tr>
+<tr><td>Capex · 资本开支</td><td>买长期资产花的钱：晶圆厂、设备、厂房。芯片厂扩产时 Capex 会先上去，未来变成折旧压利润。</td></tr>
+<tr><td>FCF · 自由现金流</td><td>OCF − Capex：主业赚的钱付完投资后，还剩多少可以分红、回购、还债。为正 = 赚的现金够自己花。</td></tr>
+<tr><td>存货 / 存货天数</td><td>期末仓库里还没卖出去的货，÷ 单季营业成本 × 91 天 = 平均要多少天能卖完。天数上升 = 库存开始堆（需求转弱先兆）。</td></tr>
+<tr><td>应收 / 应收天数</td><td>卖了货还没收到的钱；÷ 单季营收 × 91 天 = 要多少天收回来。营收涨得比应收慢（应收天数拉长）= 回款变松，是景气见顶的先行信号之一。</td></tr>
+<tr><td>季度对齐（期末减 45 天）</td><td>各家财季末日子不一样（英伟达 10 月末、博通 11 月初……），用期末减 45 天落在哪一季，把 10 家对齐到同一个日历季。</td></tr>
+<tr><td>TTM / TTM PE</td><td>TTM = 最近四个季度加总（滚动十二个月）；TTM PE = 市值 ÷ TTM 净利，看估值贵不贵（本页用在「在纳指里的位置」一节）。</td></tr>
+<tr><td>对账 · TTM 比值</td><td>云厂 Capex（TTM）÷ 半导体链营收（TTM）。比值抬升 = 云厂买的东西越来越集中在半导体（AI 服务器里芯片占比上升）；骤降 = 买方开支没有转化为卖方收入。</td></tr>
+<tr><td>增量转化率</td><td>半导体链营收 TTM 的增量 ÷ 云厂 Capex TTM 的增量：买方每多花 1 美元，卖方收入多几美元。>100% 不奇怪（半导体还卖手机 / 汽车 / 存储，设备商还有二次放大）；但它骤降（如掉到 0.1~0.5）是景气转向的第一信号——2022Q3 曾掉到 12%。</td></tr>
+<tr><td>净利现金含量</td><td>OCF（TTM）÷ 净利润（TTM）：账面利润里有多少变成了真金白银。健康的年份在 1.2~1.6（折旧大）；<b>跌破 1 = 利润开始压在存货 / 应收里</b>。2021Q4 跌破 1，比营收转负（2022Q4）早了整整一年。</td></tr>
+<tr><td>FCF / 净利</td><td>更严的一把尺：付完资本开支后还剩多少现金 ÷ 净利润。周期顶部掉得最深（2022 年最低 0.51）。</td></tr>
+<tr><td>利润水分</td><td>本季存货增量 + 应收增量：账面利润里「还没变成现金」的那部分。<b>大头是存货 = 仓库堆货（2022 年那样）；大头是应收 = 放宽账期换收入，更值得警惕。</b></td></tr>
+<tr><td>XBRL / SEC companyfacts</td><td>美国证监会要求上市公司用统一机器可读格式报财报，本页数字全部出自这个官方库——不是二手转载。</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>专业解读：最新数据在说什么</h2>
+<ul>
+<li><b>收入端在加速</b>：最新季（2026Q3）10 家合计营收 274.5B（同比 +95.3%），毛利率 70.4%（一年前 61.2%，+9.2pp）。</li>
+<li><b>增量高度集中</b>：同比增量里 英伟达 43.9pp、美光 32.0pp、博通 13.0pp，三家合起来占 89.0%；最新季营收份额前三 = 英伟达 42.2%、美光 19.8%、博通 12.9%。</li>
+<li><b>钱真的进来了</b>：最新季 OCF 127.3B、Capex 23.7B、FCF 103.6B（FCF 率 37.7%）；最近四季 OCF 同比 +97.2%、Capex 同比 +36.5%——利润和现金都在扩，且现金比资本开支扩得快。</li>
+<li><b>存货没堆，应收在涨</b>：最新季存货天数 122 天（一年前 123，-1 天）；存货同比 +47.8% 远低于营收 +95.3%。应收天数 57 天（一年前 49，+9 天）——收入暴涨时应收也跑得更快，是目前最值得盯的边际。</li>
+<li><b>和上游对账</b>：四大云厂最近四季 Capex 615B（同比 +86.6%）；半导体链最近四季营收 846B（同比 +70.6%）——买方花钱和卖方收入的增速在同一个量级。但半导体营收含手机、汽车、工业、存储等非 AI 需求，不能直接画等号。</li>
+<li><b>对账读数</b>：云厂 Capex（TTM）÷ 半导体链营收（TTM）= 72.8%（2020 年以来区间 40.6%~72.8%，比值抬升 = 云厂开支越来越集中在半导体）；增量转化率：云厂 Capex TTM 每多花 1 美元 → 半导体链营收 TTM 多 1.28 美元；最近一次该值骤降要翻 2022 年标本（2022Q3 掉到 0.12，随后半导体营收 TTM 转负）。</li>
+<li><b>现金兑现（利润是不是真钱）</b>：净利现金含量（OCF/净利，TTM）0.92——已跌破 1（2020Q4 以来首次）；FCF/净利（TTM）0.75（2022Q3 标本最低 0.51；上一轮见顶前从 1.07 一路掉到 0.5~0.6 用了 4 个季度）；最新季利润水分（存货+应收增量）+52.0B，其中应收 +35.9B、存货 +16.1B——大头是应收不是存货，和 2022 年（存货堆积）不同。现金含量 <1 的季度：2026Q2、2026Q3。</li>
+<li><b>在纳指里的位置</b>：截至 2026-06 的成分股基本面：半导体链 18 家占 NDX 市值 32.5%、TTM 净利 26.2%；半导体链 TTM 净利同比 +142.9%（其余成分 +36.3%）；TTM PE 37.8 倍（其余 27.8 倍）。</li>
+</ul></div>
+
+<div class="sec"><h2>风险提醒</h2>
+<ul>
+<li><b>不是全部半导体</b>：本页 10 家覆盖 NDX 半导体链 18 家里已披露市值的约 94%；缺 ASML（欧元、20-F）、ARM（2022 起、无存货）和 8 家 EDA / 模拟 / 小众（SNPS、CDNS、ADI、NXPI、MCHP、ON、GFS、MRVL）。</li>
+<li><b>合并口径不是纯 AI</b>：AVGO 含 VMware 软件；INTC 含代工 / PC；QCOM 含手机授权；NVDA 含游戏 / 汽车；MU 是存储——不能直接当「AI 收入」。</li>
+<li><b>财季不同步</b>：用「期末减 45 天」落季，最新季各家期末从 2026-09-03 到 2026-11-01 不等，同一格不是同一天；季度值是单季或累计差分出来的。</li>
+<li><b>毛利率的口径</b>：KLAC / QCOM 的毛利率用 营收 − 营业成本 算，不是报表直接给的 GrossProfit；与公司自己的口径可能有细微差异。</li>
+<li><b>天数用单季算、有季节性</b>：存货天数 = 期末存货 ÷ 单季 COGS × 91，应收天数同理；看一年同季或四季移动更稳。应收天数里 QCOM 只有零散几期（10/10 家有数），早期季度可能缺它。</li>
+<li><b>同比基数很高</b>：2025Q3 是低基数（MU 同比 +379%、NVDA +103% 都是在这个基数上），别把现在的同比线性外推。</li>
+<li><b>强周期</b>：存储（MU 毛利率 86.8%）是这一轮最大弹性，内存价格 / 供给一转，利润和库存会反过来走；存货与应收的边际变化通常先于收入见顶。</li>
+<li><b>没有分部、没有 backlog、没有客户集中度</b>：XBRL 只有合并数，分部拆分 / 在手订单 / 客户集中度都不在 companyfacts 里；Capex 指引也不在。</li>
+<li><b>数据会修订</b>：季度值按「最晚 filed」取，公司重述会改历史；上游已核对 382 组四季和 vs 财年（0 处不符）。</li>
+<li>本页只摆事实，不做买卖判断。</li>
+</ul></div>
+
+
+<div class="sec"><h2>图 1 · 10 家合计营收（柱，十亿美元）与毛利率（线，%）· 最近 20 季</h2>
+<div id="chart1" class="chart"></div>
+<p class="note">营收 = 10 家加总（季度值由单季或累计差分得到）；毛利率 = 10 家毛利合计 ÷ 营收合计。</p></div>
+
+<div class="sec"><h2>图 2 · 10 家合计：OCF / Capex / FCF（十亿美元）· 最近 20 季</h2>
+<div id="chart2" class="chart"></div>
+<p class="note">柱 = 经营现金流与资本开支；线 = FCF（OCF − Capex）。</p></div>
+
+<div class="sec"><h2>图 3 · 逐家 FCF（十亿美元）· 最近 20 季</h2>
+<div id="chart3" class="chart"></div></div>
+
+<div class="sec"><h2>图 4 · 存货天数 与 应收天数（天）· 最近 20 季</h2>
+<div id="chart4" class="chart"></div>
+<p class="note">存货天数 = 期末存货 ÷ 单季营业成本 × 91；应收天数 = 期末应收 ÷ 单季营收 × 91（只用有 AR 的公司）。</p></div>
+
+<div class="sec"><h2>表 1 · 最近 8 季合计（十亿美元）</h2><table class="t"><thead><tr><th>季度</th><th class="n">营收(B)</th><th class="n">营收同比</th><th class="n">毛利率</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">存货天数</th><th class="n">应收天数</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">115.2</td><td class="n">+31.9%</td><td class="n">59.0%</td><td class="n">39.6</td><td class="n">12.6</td><td class="n pos">+27.0</td><td class="n">120</td><td class="n">51</td></tr><tr><td>2025Q1</td><td class="n">117.2</td><td class="n">+32.5%</td><td class="n">54.9%</td><td class="n">47.0</td><td class="n">13.0</td><td class="n pos">+34.0</td><td class="n">112</td><td class="n">48</td></tr><tr><td>2025Q2</td><td class="n">123.0</td><td class="n">+29.4%</td><td class="n">57.8%</td><td class="n">42.3</td><td class="n">11.3</td><td class="n pos">+31.0</td><td class="n">120</td><td class="n">51</td></tr><tr><td>2025Q3</td><td class="n">140.6</td><td class="n">+33.3%</td><td class="n">61.2%</td><td class="n">53.8</td><td class="n">12.9</td><td class="n pos">+41.0</td><td class="n">123</td><td class="n">49</td></tr><tr><td>2025Q4</td><td class="n">157.4</td><td class="n">+36.6%</td><td class="n">63.4%</td><td class="n">71.5</td><td class="n">13.1</td><td class="n pos">+58.4</td><td class="n">121</td><td class="n">50</td></tr><tr><td>2026Q1</td><td class="n">184.1</td><td class="n">+57.1%</td><td class="n">66.6%</td><td class="n">83.5</td><td class="n">14.7</td><td class="n pos">+68.8</td><td class="n">125</td><td class="n">49</td></tr><tr><td>2026Q2</td><td class="n">229.8</td><td class="n">+86.9%</td><td class="n">69.3%</td><td class="n">82.1</td><td class="n">16.4</td><td class="n pos">+65.7</td><td class="n">120</td><td class="n">57</td></tr><tr><td>2026Q3</td><td class="n">274.5</td><td class="n">+95.3%</td><td class="n">70.4%</td><td class="n">127.3</td><td class="n">23.7</td><td class="n pos">+103.6</td><td class="n">122</td><td class="n">57</td></tr></tbody></table>
+<p class="note">口径：10 家都齐的季度才计入（23 个季度，2020Q1 起）。</p></div>
+
+<div class="sec"><h2>表 2 · 最新季（2026Q3）逐家（按营收从大到小）</h2><table class="t"><thead><tr><th>公司</th><th class="n">营收(B)</th><th class="n">营收同比</th><th class="n">毛利率</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">存货天数</th><th class="n">应收天数</th></tr></thead><tbody><tr><td><span class="dot" style="background:#4a9eff"></span>英伟达 <span class="dim">NVDA</span></td><td class="n">115.8</td><td class="n">+103.2%</td><td class="n">74.8%</td><td class="n">48.3</td><td class="n">4.4</td><td class="n pos">+43.8</td><td class="n">124</td><td class="n">64</td></tr><tr><td><span class="dot" style="background:#ffb300"></span>美光 <span class="dim">MU</span></td><td class="n">54.2</td><td class="n">+379.3%</td><td class="n">86.8%</td><td class="n">44.0</td><td class="n">11.1</td><td class="n pos">+32.9</td><td class="n">131</td><td class="n">61</td></tr><tr><td><span class="dot" style="background:#3ecf8e"></span>博通 <span class="dim">AVGO</span></td><td class="n">35.4</td><td class="n">+96.7%</td><td class="n">67.7%</td><td class="n">14.3</td><td class="n">0.9</td><td class="n pos">+13.3</td><td class="n">46</td><td class="n">51</td></tr><tr><td><span class="dot" style="background:#f97316"></span>英特尔 <span class="dim">INTC</span></td><td class="n">16.5</td><td class="n">+20.9%</td><td class="n">43.0%</td><td class="n">5.1</td><td class="n">4.0</td><td class="n pos">+1.1</td><td class="n">126</td><td class="n">23</td></tr><tr><td><span class="dot" style="background:#c792ea"></span>AMD <span class="dim">AMD</span></td><td class="n">13.4</td><td class="n">+44.7%</td><td class="n">53.9%</td><td class="n">1.2</td><td class="n">0.6</td><td class="n pos">+0.6</td><td class="n">169</td><td class="n">63</td></tr><tr><td><span class="dot" style="background:#38bdf8"></span>应用材料 <span class="dim">AMAT</span></td><td class="n">10.4</td><td class="n">+53.1%</td><td class="n">50.4%</td><td class="n">3.3</td><td class="n">0.7</td><td class="n pos">+2.6</td><td class="n">122</td><td class="n">79</td></tr><tr><td><span class="dot" style="background:#fb7185"></span>高通 <span class="dim">QCOM</span></td><td class="n">10.3</td><td class="n">-8.4%</td><td class="n">50.7%</td><td class="n">2.7</td><td class="n">0.9</td><td class="n pos">+1.8</td><td class="n">155</td><td class="n">24</td></tr><tr><td><span class="dot" style="background:#f472b6"></span>泛林 <span class="dim">LRCX</span></td><td class="n">8.2</td><td class="n">+54.4%</td><td class="n">52.3%</td><td class="n">3.5</td><td class="n">0.3</td><td class="n pos">+3.2</td><td class="n">106</td><td class="n">63</td></tr><tr><td><span class="dot" style="background:#94a3b8"></span>德州仪器 <span class="dim">TXN</span></td><td class="n">6.1</td><td class="n">+27.7%</td><td class="n">64.2%</td><td class="n">3.4</td><td class="n">0.5</td><td class="n pos">+3.0</td><td class="n">196</td><td class="n">39</td></tr><tr><td><span class="dot" style="background:#a3e635"></span>科磊 <span class="dim">KLAC</span></td><td class="n">4.1</td><td class="n">+28.9%</td><td class="n">61.9%</td><td class="n">1.5</td><td class="n">0.2</td><td class="n pos">+1.3</td><td class="n">236</td><td class="n">68</td></tr></tbody></table>
+<p class="note">各家财季末不同（见「期末」列），按期末减 45 天对齐到 2026Q3；「—」= 应收没有季度数。</p></div>
+
+<div class="sec"><h2>与上游对账：云厂 Capex × 半导体链营收（产业链两头）</h2>
+<div class="sec" style="background:var(--card2)"><h2 style="margin-top:0">图 5 · TTM 比值与增量转化率</h2>
+<div id="chart5" class="chart"></div>
+<p class="note">蓝线 = 云厂 Capex（TTM）÷ 半导体链营收（TTM），%（右轴 0~100）；紫线 = 增量转化率（卖方营收 TTM 增量 ÷ 买方 Capex TTM 增量）。看走势不看单点。</p></div>
+<div class="sec" style="background:var(--card2);margin-top:10px"><h2 style="margin-top:0">图 6 · 两头同比增速（%）</h2>
+<div id="chart6" class="chart"></div>
+<p class="note">两条同比的相关性不高（0.84）：云厂先花钱、半导体晚 1~2 个季度确认收入，且口径不同——所以对账看 TTM 比值走势，不看单季增速谁高谁低。</p></div>
+<table class="t"><thead><tr><th>季度</th><th class="n">云Capex(B)</th><th class="n">半营收(B)</th><th class="n">云Capex TTM</th><th class="n">半营收 TTM</th><th class="n">TTM 比值</th><th class="n">增量转化率</th><th class="n">云Capex同比</th><th class="n">半营收同比</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">72.3</td><td class="n">115.2</td><td class="n">228</td><td class="n">404</td><td class="n">56.5%</td><td class="n">94.68</td><td class="n">+68.5%</td><td class="n">+31.9%</td></tr><tr><td>2025Q1</td><td class="n">71.9</td><td class="n">117.2</td><td class="n">256</td><td class="n">433</td><td class="n">59.1%</td><td class="n">104.13</td><td class="n">+62.3%</td><td class="n">+32.5%</td></tr><tr><td>2025Q2</td><td class="n">88.2</td><td class="n">123.0</td><td class="n">291</td><td class="n">461</td><td class="n">63.2%</td><td class="n">79.04</td><td class="n">+67.0%</td><td class="n">+29.4%</td></tr><tr><td>2025Q3</td><td class="n">97.3</td><td class="n">140.6</td><td class="n">330</td><td class="n">496</td><td class="n">66.5%</td><td class="n">91.50</td><td class="n">+65.3%</td><td class="n">+33.3%</td></tr><tr><td>2025Q4</td><td class="n">118.6</td><td class="n">157.4</td><td class="n">376</td><td class="n">538</td><td class="n">69.9%</td><td class="n">91.13</td><td class="n">+64.0%</td><td class="n">+36.6%</td></tr><tr><td>2026Q1</td><td class="n">129.8</td><td class="n">184.1</td><td class="n">434</td><td class="n">605</td><td class="n">71.7%</td><td class="n">115.70</td><td class="n">+80.5%</td><td class="n">+57.1%</td></tr><tr><td>2026Q2</td><td class="n">165.1</td><td class="n">229.8</td><td class="n">511</td><td class="n">712</td><td class="n">71.7%</td><td class="n">139.10</td><td class="n">+87.0%</td><td class="n">+86.9%</td></tr><tr><td>2026Q3</td><td class="n">201.9</td><td class="n">274.5</td><td class="n">615</td><td class="n">846</td><td class="n">72.8%</td><td class="n">128.01</td><td class="n">+107.6%</td><td class="n">+95.3%</td></tr></tbody></table>
+<p class="note">云厂 = MSFT/AMZN/GOOGL/META 四家 Capex 合计（AI现金流页同一份表）；TTM = 最近四季加总。比值抬升 = 云厂开支越来越集中在半导体。</p></div>
+
+<div class="sec"><h2>现金兑现：利润是不是真钱（对照 2021~22 周期顶标本）</h2>
+<div class="sec" style="background:var(--card2)"><h2 style="margin-top:0">图 7 · 现金含量 / FCF÷净利（TTM）与利润水分（单季，十亿美元）</h2>
+<div id="chart7" class="chart"></div>
+<p class="note">蓝线 = 净利现金含量（OCF/净利，TTM；跌破 1 = 利润压在存货/应收里）；绿线 = FCF/净利（TTM）；柱 = 单季利润水分拆成应收（紫）与存货（黄）。</p></div>
+<table class="t"><thead><tr><th>季度</th><th class="n">营收(B)</th><th class="n">现金含量</th><th class="n">FCF/净利</th><th class="n">应收增量(B)</th><th class="n">存货增量(B)</th><th class="n">利润水分(B)</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">115.2</td><td class="n ">1.44</td><td class="n ">0.98</td><td class="n">+5.1</td><td class="n">+3.2</td><td class="n neg">+8.2</td></tr><tr><td>2025Q1</td><td class="n">117.2</td><td class="n ">1.48</td><td class="n ">1.03</td><td class="n">-2.3</td><td class="n">+2.9</td><td class="n neg">+0.5</td></tr><tr><td>2025Q2</td><td class="n">123.0</td><td class="n ">1.34</td><td class="n ">0.95</td><td class="n">+6.4</td><td class="n">+3.2</td><td class="n neg">+9.6</td></tr><tr><td>2025Q3</td><td class="n">140.6</td><td class="n ">1.13</td><td class="n ">0.82</td><td class="n">+12.7</td><td class="n">+5.5</td><td class="n neg">+18.1</td></tr><tr><td>2025Q4</td><td class="n">157.4</td><td class="n ">1.13</td><td class="n ">0.87</td><td class="n">+4.6</td><td class="n">+3.0</td><td class="n neg">+7.6</td></tr><tr><td>2026Q1</td><td class="n">184.1</td><td class="n ">1.00</td><td class="n neg">0.80</td><td class="n">+14.2</td><td class="n">+7.8</td><td class="n neg">+22.1</td></tr><tr><td>2026Q2</td><td class="n">229.8</td><td class="n neg">0.93</td><td class="n neg">0.75</td><td class="n">+43.5</td><td class="n">+8.4</td><td class="n neg">+51.9</td></tr><tr><td>2026Q3</td><td class="n">274.5</td><td class="n neg">0.92</td><td class="n neg">0.75</td><td class="n">+35.9</td><td class="n">+16.1</td><td class="n neg">+52.0</td></tr></tbody></table>
+<p class="note">2022 标本：现金含量 2021Q4 跌破 1（营收转负前一年）、FCF/净利 TTM 最低 0.51（2022Q3，触底后利润 2023 年才见底）、存货同比 +50% vs 营收 +1%。这轮（2026Q3）现金含量 0.92、利润水分大头是应收——盯法：三条里任何一条恶化，翻 2022 年对照位置。</p></div>
+
+<div class="sec"><h2>在纳指里的位置（成分股基本面，截至 2026-06）</h2>
+<table class="t"><thead><tr><th>季度</th><th class="n">半导体市值占比</th><th class="n">半导体净利占比</th><th class="n">半导体 TTM PE</th><th class="n">其余 TTM PE</th><th class="n">半导体净利同比</th><th class="n">其余净利同比</th></tr></thead><tbody><tr><td>2025-03</td><td class="n">20.5%</td><td class="n">15.7%</td><td class="n">41.4</td><td class="n">29.9</td><td class="n">+25.2%</td><td class="n">+16.8%</td></tr><tr><td>2025-06</td><td class="n">24.1%</td><td class="n">16.6%</td><td class="n">50.2</td><td class="n">31.5</td><td class="n">+39.5%</td><td class="n">+26.1%</td></tr><tr><td>2025-09</td><td class="n">25.6%</td><td class="n">19.7%</td><td class="n">46.8</td><td class="n">33.4</td><td class="n">+83.0%</td><td class="n">+24.5%</td></tr><tr><td>2025-12</td><td class="n">25.8%</td><td class="n">21.9%</td><td class="n">42.2</td><td class="n">34.0</td><td class="n">+86.2%</td><td class="n">+19.9%</td></tr><tr><td>2026-03</td><td class="n">26.4%</td><td class="n">24.6%</td><td class="n">31.3</td><td class="n">28.3</td><td class="n">+124.8%</td><td class="n">+28.4%</td></tr><tr><td>2026-06</td><td class="n">32.5%</td><td class="n">26.2%</td><td class="n">37.8</td><td class="n">27.8</td><td class="n">+142.9%</td><td class="n">+36.3%</td></tr></tbody></table>
+<p class="note">口径：NDX 成分股逐季基本面（按披露日），半导体链 = 18 家（10 家 + ASML / ARM + EDA / 模拟 / 小众 6 家）；ASML、ARM 缺 mcap / ni_ttm，不计入分子。这张表和上半页的现金流不是同一个日期：基本面到 2026-06-30，现金流到 2026Q3。</p></div>
+
+<div class="sec"><h2>数据边界（先写在这里，防误读）</h2>
+<ul class="note">
+<li>数据来自 SEC XBRL 标准科目；季度值由单季或累计差分得到，<b>上游已核对</b>（四季和 vs 财年 382 组 0 处不符）。</li>
+<li>QCOM 的应收只有 8 个季度（零散）；AR 聚合只用有数公司；KLAC / QCOM 的 GP = Rev − COGS、LRCX 的 COGS = Rev − GP；ASML（欧元、20-F）与 ARM（2022 起、无存货）未纳入。</li>
+<li><b>不是「AI 收入」</b>：公司是合并口径，含手机、汽车、工业、软件（AVGO 的 VMware）等非 AI 业务；不能直接当 AI 投入 / AI 收入。</li>
+<li>分部拆分、在手订单（backlog）、客户集中度不在 XBRL，本页不含；Capex 指引不在 XBRL。</li>
+<li><b>对账不是严格恒等</b>：半导体营收还卖给手机 / 汽车 / 工业 / 存储客户，云厂 Capex 也含服务器、土地、机房等非芯片支出——两头的比值和转化率看的是<b>走势与骤变</b>，不是会计意义上的勾稽。</li>
+<li><b>转化率在增量大时才稳</b>：云厂 Capex TTM 增量接近 0 或为负的季度（2022Q4、2023Q1~Q3），转化率数值失真（分母小），图上看方向即可。</li>
+<li>本页只摆事实，不做买卖判断。</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "rev": [65.1, 69.1, 72.8, 76.8, 67.8, 63.3, 69.4, 77.1, 87.3, 88.4, 95.0, 105.4, 115.2, 117.2, 123.0, 140.6, 157.4, 184.1, 229.8, 274.5], "gm": [53.2, 55.5, 56.0, 56.2, 50.8, 47.5, 51.0, 54.4, 55.7, 57.4, 57.0, 55.6, 59.0, 54.9, 57.8, 61.2, 63.4, 66.6, 69.3, 70.4]};
+const D2 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "ocf": [22.5, 28.6, 25.7, 26.0, 24.7, 14.1, 23.0, 28.1, 32.0, 28.7, 33.6, 40.8, 39.6, 47.0, 42.3, 53.8, 71.5, 83.5, 82.1, 127.3], "capex": [8.6, 7.4, 7.7, 13.1, 10.8, 12.0, 10.1, 10.0, 10.8, 9.9, 11.0, 12.8, 12.6, 13.0, 11.3, 12.9, 13.1, 14.7, 16.4, 23.7], "fcf": [13.9, 21.2, 17.9, 12.9, 13.9, 2.1, 12.8, 18.1, 21.2, 18.8, 22.6, 28.0, 27.0, 34.0, 31.0, 41.0, 58.4, 68.8, 65.7, 103.6]};
+const D3 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "series": [{"name": "英伟达", "color": "#4a9eff", "data": [1.6, 2.5, 1.3, 2.8, 1.7, 2.7, 6.1, 7.1, 11.2, 15.0, 13.5, 16.8, 15.6, 26.2, 13.5, 22.1, 34.9, 48.6, 21.4, 43.8]}, {"name": "博通", "color": "#3ecf8e", "data": [3.4, 3.4, 3.5, 3.4, 3.9, 4.4, 4.6, 4.7, 4.7, 4.4, 4.8, 5.5, 6.0, 6.4, 7.0, 7.5, 8.0, 10.3, 13.7, 13.3]}, {"name": "AMD", "color": "#c792ea", "data": [0.8, 0.9, 0.8, 0.7, 0.4, 0.3, 0.3, 0.3, 0.2, 0.4, 0.4, 0.5, 1.1, 0.7, 1.7, 1.9, 2.4, 2.6, 1.6, 0.6]}, {"name": "美光", "color": "#ffb300", "data": [0.0, 1.3, 1.9, 0.7, -1.5, -1.9, -1.5, -1.2, -0.4, -0.2, 0.4, 0.3, 0.0, -0.1, 1.7, 0.1, 3.0, 5.5, 17.6, 32.9]}, {"name": "应用材料", "color": "#38bdf8", "data": [1.0, 1.5, 0.9, 2.5, 2.0, 2.0, 2.3, 1.2, 2.1, 1.1, 2.1, 2.2, 0.5, 1.1, 2.0, 2.0, 1.0, 0.2, 2.3, 2.6]}, {"name": "泛林", "color": "#f472b6", "data": [1.1, 1.3, 0.3, 1.3, 1.0, 1.6, 1.0, 0.9, 1.3, 1.3, 0.8, 1.5, 0.6, 1.0, 2.4, 1.6, 1.2, 0.8, 1.3, 3.2]}, {"name": "科磊", "color": "#a3e635", "data": [0.6, 0.4, 0.8, 0.7, 0.6, 0.9, 0.9, 0.8, 0.5, 0.8, 0.8, 0.9, 0.8, 1.0, 1.1, 1.1, 1.3, 0.6, 0.8, 1.3]}, {"name": "高通", "color": "#fb7185", "data": [2.4, 2.9, 0.6, 1.5, 2.7, 1.0, 2.4, 3.8, 2.7, 3.4, 2.7, 2.4, 4.3, 2.3, 2.6, 3.6, 4.4, 1.9, 0.5, 1.8]}, {"name": "德州仪器", "color": "#94a3b8", "data": [1.5, 1.7, 1.9, 1.1, 1.1, 0.2, -0.0, 0.4, 0.8, -0.2, 0.5, 0.4, 0.8, -0.3, 0.6, 1.0, 1.3, 0.8, 2.2, 3.0]}, {"name": "英特尔", "color": "#f97316", "data": [1.4, 5.2, 5.9, -1.8, 2.0, -9.2, -3.1, 0.1, -2.1, -7.2, -3.4, -2.4, -2.7, -4.4, -1.5, 0.1, 0.8, -2.5, 4.5, 1.1]}]};
+const D4 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "inv": [91.0, 94.0, 95.8, 99.9, 151.3, 152.2, 146.8, 141.7, 127.7, 134.1, 125.4, 115.0, 120.1, 112.2, 120.0, 123.2, 121.3, 125.2, 120.1, 122.2], "ar": [43.2, 43.6, 44.6, 49.4, 50.3, 50.3, 47.0, 41.6, 43.1, 47.0, 46.6, 46.1, 51.4, 48.1, 50.5, 48.7, 50.0, 49.3, 56.9, 57.5]};
+const D5 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "ratio": [null, null, null, 40.6, 42.1, 43.5, 45.0, 48.7, 50.8, 51.6, 51.7, 49.5, 48.9, 50.9, 52.9, 56.5, 59.1, 63.2, 66.5, 69.9, 71.7, 71.7, 72.8], "conv": [null, null, null, null, 162.1, 161.8, 146.1, 23.2, -191.0, -483.1, 101.9, 530.7, 242.5, 131.8, 129.1, 94.7, 104.1, 79.0, 91.5, 91.1, 115.7, 139.1, 128.0], "capYoY": [null, null, null, null, 53.4, 57.0, 46.0, 43.2, 9.9, 2.1, 1.0, 9.4, 30.5, 58.1, 59.3, 68.5, 62.3, 67.0, 65.3, 64.0, 80.5, 87.0, 107.6], "revYoY": [null, null, null, null, 33.7, 35.9, 28.1, 4.2, -8.4, -4.6, 0.5, 28.8, 39.7, 36.9, 36.7, 31.9, 32.5, 29.4, 33.3, 36.6, 57.1, 86.9, 95.3]};
+const D6 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "occ": [null, null, null, 1.61, 1.6, 1.35, 1.29, 1.34, 1.38, 1.52, 1.67, 1.5, 1.36, 1.41, 1.59, 1.44, 1.48, 1.34, 1.13, 1.13, 1.0, 0.93, 0.92], "fni": [null, null, null, 1.05, 1.1, 0.92, 0.83, 0.84, 0.71, 0.72, 0.87, 0.84, 0.86, 0.93, 1.07, 0.98, 1.03, 0.95, 0.82, 0.87, 0.8, 0.75, 0.75], "water_ar": [null, 0.2, 2.7, -1.3, 2.1, 6.4, 0.2, -3.6, -2.4, 1.6, 3.8, 1.4, 4.1, 3.0, 9.6, 5.1, -2.3, 6.4, 12.7, 4.6, 14.2, 43.5, 35.9], "water_inv": [null, 1.9, 0.7, -0.0, 1.3, 1.9, 3.2, 18.6, 0.1, -0.8, -0.0, -0.5, 1.2, 0.8, 2.9, 3.2, 2.9, 3.2, 5.5, 3.0, 7.8, 8.4, 16.1]};
+
+function 画1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['营收','毛利率']},
+    grid: {left:60, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'%', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'营收', type:'bar', data:D1.rev, itemStyle:{color:'#4a9eff'}},
+      {name:'毛利率', type:'line', yAxisIndex:1, data:D1.gm, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['OCF','Capex','FCF']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'OCF', type:'bar', data:D2.ocf, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex', type:'bar', data:D2.capex, itemStyle:{color:'#ffb300'}},
+      {name:'FCF', type:'line', data:D2.fcf, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:D3.series.map(s=>s.name)},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'十亿美元', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: D3.series.map(s=>({name:s.name, type:'line', data:s.data, itemStyle:{color:s.color}, lineStyle:{width:2}})),
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画4(){
+  const el = document.getElementById('chart4'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['存货天数','应收天数']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D4.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'天', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: [
+      {name:'存货天数', type:'line', data:D4.inv, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'应收天数', type:'line', data:D4.ar, itemStyle:{color:'#c792ea'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+画1(); 画2(); 画3(); 画4();
+function 画5(){
+  const el = document.getElementById('chart5'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['TTM 比值','增量转化率']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D5.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'转化率 %', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'TTM 比值', type:'line', data:D5.ratio, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'增量转化率', type:'line', yAxisIndex:1, data:D5.conv, itemStyle:{color:'#c792ea'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画6(){
+  const el = document.getElementById('chart6'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['云Capex同比','半营收同比']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D5.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'云Capex同比', type:'line', data:D5.capYoY, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'半营收同比', type:'line', data:D5.revYoY, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function 画7(){
+  const el = document.getElementById('chart7'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['现金含量','FCF/净利','应收增量','存货增量']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D6.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'倍', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'十亿美元', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'现金含量', type:'line', data:D6.occ, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2},
+        markLine:{symbol:'none', label:{color:'#ff7a8a'}, data:[{yAxis:1, name:'1.0', lineStyle:{color:'#ff7a8a', type:'dashed'}}]}},
+      {name:'FCF/净利', type:'line', data:D6.fni, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+      {name:'应收增量', type:'bar', yAxisIndex:1, data:D6.water_ar, itemStyle:{color:'#c792ea'}},
+      {name:'存货增量', type:'bar', yAxisIndex:1, data:D6.water_inv, itemStyle:{color:'#ffb300'}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+画5(); 画6(); 画7();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

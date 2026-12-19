@@ -19,6 +19,7 @@ NAV_LINKS = [
     ("compare.html", "Comparison"),
     ("macro.html", "Macro quadrant"),
     ("ai_chain.html", "AI chain"),
+    ("tops_bottoms.html", "Swings library"),
 ]
 
 
