@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import json
 from pathlib import Path
 
 FILES = {
@@ -115,6 +116,13 @@ def main() -> None:
         out = sanitize(dst_name, src)
         (docs / dst_name).write_text(out, encoding="utf-8")
         print(f"{src_path.name} -> {dst_name} ({len(out) // 1024} KB)")
+
+    # ---- English companions + language switch banners (en_companions.py) ----
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from en_companions import run as en_run
+
+    en_run(docs, aw_root)
 
     # leftover check: no personal mapping, no broken internal links should remain
     leftover = []
