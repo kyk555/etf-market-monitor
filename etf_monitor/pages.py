@@ -136,8 +136,8 @@ def _ech_episodes(ndx: pd.DataFrame, episodes: list[dict], gid: str = "episodes"
 
 def _ech_scatter_intrayear(rows: list, gid: str = "intrayear") -> str:
     """Scatter: x = full-year return %, y = intrayear max drawdown % (one dot per year)."""
-    pts = [[r["year"], r["year_return_pct"], r["intrayear_dd_pct"]] for r in rows]
-    avg_dd = round(sum(r[2] for r in pts) / max(1, len(pts)), 1)
+    pts = [[r["year_return_pct"], r["intrayear_dd_pct"], r["year"]] for r in rows]
+    avg_dd = round(sum(r[1] for r in pts) / max(1, len(pts)), 1)
     opt = {
         "backgroundColor": "transparent", "animation": False,
         "grid": {"left": 56, "right": 24, "top": 20, "bottom": 52},
