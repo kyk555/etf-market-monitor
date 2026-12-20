@@ -132,6 +132,15 @@ def render_macro_en(bundle: dict) -> str:
                  "label": {"show": False}}}],
         }
     chart = _init("bubble-en", opt, 460)
+    econ_file = {"United States": "macro_us_en.html", "China": "macro_cn_en.html",
+                 "Eurozone": "macro_eu_en.html", "Japan": "macro_jp_en.html",
+                 "United Kingdom": "macro_uk_en.html", "Russia": "macro_ru_en.html",
+                 "India": "macro_in_en.html", "Indonesia": "macro_id_en.html",
+                 "Brazil": "macro_br_en.html"}
+    chart += ("<script>window.addEventListener('load',function(){"
+              "var c=echarts.getInstanceByDom(document.getElementById('bubble-en'));"
+              "if(c)c.on('click',function(p){var m=" + _json.dumps(econ_file) + ";"
+              "if(m[p.name])location.href=m[p.name];});});</script>")
 
     cards = "".join([
         _card("Economies scored", f"{len(pts)} / 9", "all scored this month"),
@@ -145,6 +154,8 @@ def render_macro_en(bundle: dict) -> str:
                   "url": "https://kyk555.github.io/etf-market-monitor/macro_en.html",
                   "license": "https://creativecommons.org/licenses/by/4.0/"})
 
+    import sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parent))
     macro_cn_src = Path("docs/macro.html").read_text(encoding="utf-8")
     css_m = re.search(r"<style>(.*?)</style>", macro_cn_src, re.S)
     css_txt = css_m.group(1) if css_m else ""
@@ -156,7 +167,7 @@ def render_macro_en(bundle: dict) -> str:
                     "中文完整版（full dashboard）", "macro.html")
             + _h1("Global macro quadrant — 9 economies")
             + ('<div class="asof" style="color:#8b929c;font-size:13px;margin-bottom:18px">growth momentum × price momentum '
-               '· each score = where today\’s marginal change sits in its own 10-year history · latest data month: '
+               '· each score = where today’s marginal change sits in its own 10-year history · latest data month: '
                + bundle["latest"] + "</div>")
             + ('<div class="summary" style="background:#1d2026;border-left:3px solid #fab219;padding:12px 16px;'
                'margin:14px 0;color:#d6d9de;font-size:13.5px;line-height:1.8">'
@@ -180,7 +191,13 @@ def render_macro_en(bundle: dict) -> str:
                       '<a href="macro.html">全球宏观象限（中文完整版）</a>. Same data, same methodology.')
             + _footer()
             + "</body></html>")
-    return head + body
+    page = head + body
+    import sys as _s
+    _s.path.insert(0, str(Path(__file__).resolve().parent))
+    from macro_en_dict import TRANSLATIONS as _MT
+    for zh, en in sorted(_MT, key=lambda x: -len(x[0])):
+        page = page.replace(zh, en)
+    return page
 
 
 # ------------------------------------------------------------ AI chain EN
