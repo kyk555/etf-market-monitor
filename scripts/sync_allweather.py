@@ -124,6 +124,33 @@ def main() -> None:
 
     en_run(docs, aw_root)
 
+    # ---- final pass: site nav on every synced/companion page (runs last) ----
+    import sys as _sys2
+    _sys2.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from etf_monitor.panel import nav as site_nav
+
+    _NAV_PAGES = {
+        "macro.html": "zh", "macro_en.html": "en", "ai_chain.html": "zh", "ai_chain_en.html": "en",
+        "tops_bottoms.html": "zh", "tops_bottoms_en.html": "en",
+        "macro_us.html": "zh", "macro_cn.html": "zh", "macro_jp.html": "zh", "macro_eu.html": "zh",
+        "macro_uk.html": "zh", "macro_ru.html": "zh", "macro_in.html": "zh", "macro_id.html": "zh",
+        "macro_br.html": "zh", "ai_cashflow.html": "zh", "ai_power.html": "zh",
+        "ai_semis.html": "zh", "ai_valuation.html": "zh",
+    }
+    nav_bar_cache = {}
+    for fname, lang in _NAV_PAGES.items():
+        pg = docs / fname
+        if not pg.exists():
+            continue
+        s2 = pg.read_text(encoding="utf-8")
+        nav_bar = site_nav(fname if lang == "en" else fname)  # nav() keys off filename for lang
+        if '<nav id="sitenav"' in s2:
+            s2 = re.sub(r'<nav id="sitenav".*?</nav>', nav_bar, s2, count=1, flags=re.S)
+        else:
+            s2 = re.sub(r"(<body[^>]*>)", r"" + nav_bar, s2, count=1)
+        pg.write_text(s2, encoding="utf-8")
+        print("nav:", fname)
+
     # leftover check: no personal mapping, no broken internal links should remain
     leftover = []
     for dst_name in list(FILES.values()) + list(SPECIAL.values()):

@@ -12,7 +12,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(SCRIPTS))
 
 from etf_monitor import backtest as bt_mod
 from etf_monitor import compare as cmp_mod
@@ -178,6 +180,16 @@ def build() -> None:
     llms += "- The repo implements no trading strategy and provides no investment advice.\n"
     (DOCS / "llms.txt").write_text(llms, encoding="utf-8")
     (DOCS / "llms-full.txt").write_text(llms, encoding="utf-8")
+
+    # 6. zh mirrors of the four generated pages (language toggle counterparts)
+    from zh_maps import ZH_MAPS
+    for fname, pairs in ZH_MAPS.items():
+        page = (DOCS / fname).read_text(encoding="utf-8")
+        for zh_en_pair in pairs:
+            page = page.replace(zh_en_pair[0], zh_en_pair[1])
+        stem = fname.replace(".html", "")
+        (DOCS / (stem + "_zh.html")).write_text(page, encoding="utf-8")
+        print("zh mirror:", stem + "_zh.html")
 
     print("built:", ", ".join(sorted(p.name for p in DOCS.glob("*.html"))))
 

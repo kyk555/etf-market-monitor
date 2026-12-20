@@ -26,7 +26,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .chart{width:100%;height:300px}
 .note{color:var(--muted);font-size:12.5px}
 </style></head>
-<body><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro quadrant</a><a href="ai_chain_en.html" style="color:#8b929c;text-decoration:none">AI chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Swings library</a><a href="index.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
 <h1>AI 估值与预期差 · 纳斯达克100</h1>
 <p class="lead">前瞻 PE / 滚动 PE / 隐含盈利增速 / 敏感性 ｜ 来源 WSJ 周度 + History of Market + NDX 估值（日频）｜ 报告期 2026-09-25 ｜ 只读，不构成投资建议</p>
 <p class="note">同系列：<a href="ai_chain.html">AI 产业链总览</a>（云厂 → 半导体 → 电力） ｜ <a href="ai_cashflow.html">AI 现金流总账本 · 纳指四大厂</a>（季度 OCF / Capex / FCF / 剪刀差）</p>
@@ -36,7 +36,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <p>三件事摆在一起看：<b>① 前瞻 PE 在历史上算贵还是便宜</b>（分位）；<b>② 现在的价格已经默认未来一年盈利要涨多少</b>（隐含 EPS 增速）；<b>③ 如果盈利被下修，估值会变成什么样</b>（敏感性表）。</p>
 <p class="note">本页不预测涨跌，只回答「现在的价格已经 price in 了什么」。</p></div>
 
-<div class="cards"><div class="card"><div class="v">24.15</div><div class="k">前瞻 PE（WSJ，2026-09-25）</div><div class="s">近 5 年分位 20% ｜ 近 10 年 44%</div></div><div class="card"><div class="v">35.22</div><div class="k">滚动 PE（WSJ，同日）</div><div class="s">隐含 1 年 EPS 增速 +45.8%</div></div><div class="card"><div class="v">22.37</div><div class="k">前瞻 PE（History of Market）</div><div class="s">近 10 年分位 45%（另一套口径，不与 WSJ 合并）</div></div><div class="card"><div class="v">24.24</div><div class="k">NDX 加权 PE（剔亏损，日频 2026-12-17）</div><div class="s">TTM 净利增速 +55%</div></div></div>
+<div class="cards"><div class="card"><div class="v">24.15</div><div class="k">前瞻 PE（WSJ，2026-09-25）</div><div class="s">近 5 年分位 20% ｜ 近 10 年 44%</div></div><div class="card"><div class="v">35.22</div><div class="k">滚动 PE（WSJ，同日）</div><div class="s">隐含 1 年 EPS 增速 +45.8%</div></div><div class="card"><div class="v">22.37</div><div class="k">前瞻 PE（History of Market）</div><div class="s">近 10 年分位 45%（另一套口径，不与 WSJ 合并）</div></div><div class="card"><div class="v">23.31</div><div class="k">NDX 加权 PE（剔亏损，日频 2026-12-16）</div><div class="s">TTM 净利增速 +54%</div></div></div>
 
 <div class="sec"><h2>名词解释（说人话）</h2>
 <table class="t"><thead><tr><th style="width:200px">词</th><th>是什么意思</th></tr></thead><tbody>
@@ -54,10 +54,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <div class="sec"><h2>专业解读：最新数据在说什么</h2>
 <ul>
-<li><b>前瞻 PE 在近年低位，但「便宜」是预期推出来的</b>：WSJ 前瞻 PE 24.15（2026-09-25），近 3 年 5% 分位、5 年 20%、10 年 44%；2026 年内区间 22.69~27.27，目前低于年内均值 25.18。同期滚动 PE 35.22，反解出市场已默认未来一年 EPS 增长 +45.8%（TTM 净利增速 +55.2%）。</li>
+<li><b>前瞻 PE 在近年低位，但「便宜」是预期推出来的</b>：WSJ 前瞻 PE 24.15（2026-09-25），近 3 年 5% 分位、5 年 20%、10 年 44%；2026 年内区间 22.69~27.27，目前低于年内均值 25.18。同期滚动 PE 35.22，反解出市场已默认未来一年 EPS 增长 +45.8%（TTM 净利增速 +54.4%）。</li>
 <li><b>最近 12 周：前瞻 PE 降、滚动 PE 升</b>：前瞻 PE 从 25.50 降到 24.15，滚动 PE 从 34.50 升到 35.22，隐含 1 年 EPS 增速从 +35.3% 抬到 +45.8%——一降一升之间，估值「变便宜」不是股价跌出来的，是盈利预期上修推出来的。</li>
 <li><b>安全垫有多薄</b>：EPS 下修 10% → 前瞻 PE 26.8（近 5 年 56% / 近 10 年 64% 分位）；下修 20% → 30.2（94% / 90%）；下修 30% → 34.5（100% / 100%）。EPS 只要下修 20%，前瞻 PE 就从「3 年低位」跳到 10 年 90% 分位。</li>
-<li><b>另一把尺子（日频、TTM、剔亏损）</b>：NDX 加权 PE 24.24（2026-12-17），2007 年以来 51% 分位；2026 年内区间 22.9~36.6；TTM 净利增速 +55.2%。它是 TTM 口径、不是前瞻，不能和 WSJ 的 24.15 直接比。</li>
+<li><b>另一把尺子（日频、TTM、剔亏损）</b>：NDX 加权 PE 23.31（2026-12-16），2007 年以来 46% 分位；2026 年内区间 22.9~36.6；TTM 净利增速 +54.4%。它是 TTM 口径、不是前瞻，不能和 WSJ 的 24.15 直接比。</li>
 <li><b>历史参照</b>：WSJ 前瞻 PE 从 2021 年末的 30.2 倍降到 2022-06 的 19.85 倍（-34%）——估值收缩本身能有多猛，这是一份现货参考。</li>
 </ul></div>
 
@@ -66,7 +66,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <li><b>前瞻 PE 低 ≠ 便宜</b>：分母是分析师一致预期，不是事实；在 AI 资本开支上行期，一致预期往往滞后且偏乐观。</li>
 <li><b>EPS 与估值会双击</b>：敏感性表假设「股价不动」，现实中盈利下修时股价通常同时下跌（2022 年即是）；别把敏感性表当成「跌完就到位」。</li>
 <li><b>分位依赖窗口</b>：同一读数 3 年 5% vs 10 年 44%——近 3 年因为 2024-2025 估值偏高抬高了窗口；不要只挑最低的那个分位说事。</li>
-<li><b>数据滞后、口径也不一致</b>：WSJ 周度止于 2026-09-25（距 NDX 日频 2026-12-17 约 83 天）、History of Market 止于 2026-08-05（约 134 天）。这两套读的是几个月前的估值，不能描述「今天」；今天只有 NDX 日频的 TTM 口径。</li>
+<li><b>数据滞后、口径也不一致</b>：WSJ 周度止于 2026-09-25（距 NDX 日频 2026-12-16 约 82 天）、History of Market 止于 2026-08-05（约 133 天）。这两套读的是几个月前的估值，不能描述「今天」；今天只有 NDX 日频的 TTM 口径。</li>
 <li><b>五套口径不合并</b>：不同来源的 PE 算法、样本、是否剔亏损、是否前瞻都不同，跨源比较会得出错误结论。</li>
 <li><b>结构不同</b>：NDX 成分与盈利集中度（AI 四大厂占比）已经和 10 年前不同，历史分位只是参照，不是均值回归的保证。</li>
 <li>本页不预测涨跌、不做买卖判断。</li>
@@ -93,7 +93,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <li><b>只有 1 年期一致预期</b>：前瞻 PE 反解出来的是未来 12 个月；2027/2028 的卖方一致预期不在库，页面上没有。</li>
 <li><b>「隐含 1 年 EPS 增速」= 滚动 PE ÷ 前瞻 PE − 1 = +45.8%</b>：这是市场当前价格里已经包含的「未来一年盈利要涨多少」，不是我们的预测。</li>
 <li><b>五套估值口径不合并</b>（见 估值/说明.html）：本页只用 WSJ 与 History of Market 两套作对照，NDX 估值日频独立列出。</li>
-<li>WSJ 周度数据到 2026-09-25；NDX 日频到 2026-12-17。两者日期不同，不能相互替换。</li>
+<li>WSJ 周度数据到 2026-09-25；NDX 日频到 2026-12-16。两者日期不同，不能相互替换。</li>
 <li>Capex 指引未接（XBRL 没有）；「股价隐含 Capex 增速」不做。</li>
 </ul></div>
 </main>

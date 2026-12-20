@@ -12,27 +12,6 @@ from pathlib import Path
 BG, CARD, TEXT, MUTED, STRONG, ACCENT = "#16181c", "#1d2026", "#d6d9de", "#8b929c", "#eef0f3", "#fab219"
 LINE = "#7ea6d9"
 
-NAV_LINKS = [
-    ("index.html", "Nasdaq portrait"),
-    ("qqq.html", "QQQ panel"),
-    ("qqq_report.html", "Honest report"),
-    ("compare.html", "Comparison"),
-    ("macro.html", "Macro quadrant"),
-    ("ai_chain.html", "AI chain"),
-    ("tops_bottoms.html", "Swings library"),
-]
-
-
-def nav(current_key: str) -> str:
-    """Site navigation for the brandbar; current page highlighted."""
-    items = []
-    for key, label in NAV_LINKS:
-        if key == current_key:
-            items.append(f'<a href="{key}" style="color:{ACCENT};font-weight:700;text-decoration:none">{label}</a>')
-        else:
-            items.append(f'<a href="{key}" style="color:{MUTED};text-decoration:none">{label}</a>')
-    return f'<nav style="display:flex;gap:18px;font-size:12.5px;align-items:center;flex-wrap:wrap">{"".join(items)}</nav>'
-
 _CSS = f"""
 body {{ margin:0; background:{BG}; color:{TEXT}; font-family:'Segoe UI',system-ui,sans-serif; }}
 .wrap {{ max-width:1180px; margin:0 auto; padding:28px 36px 40px; }}
@@ -45,15 +24,51 @@ h1 {{ color:{STRONG}; font-size:30px; margin:26px 0 4px; }}
 .card {{ background:{CARD}; border:1px solid #2a2e35; border-radius:10px; padding:14px 18px; min-width:150px; }}
 .card .k {{ color:{MUTED}; font-size:12px; margin-bottom:6px; }}
 .card .v {{ color:{STRONG}; font-size:22px; font-variant-numeric:tabular-nums; }}
-.card .s {{ color:{MUTED}; font-size:11.5px; margin-top:4px; }}
 .card .v b {{ color:{ACCENT}; }}
+.card .s {{ color:{MUTED}; font-size:11.5px; margin-top:4px; }}
 .chart {{ background:{CARD}; border:1px solid #2a2e35; border-radius:12px; padding:18px; }}
 .chart h2 {{ color:{STRONG}; font-size:15px; margin:0 0 10px; }}
 .legend {{ color:{MUTED}; font-size:11.5px; margin-top:8px; }}
 .disc {{ color:{MUTED}; font-size:12px; margin-top:26px; line-height:1.7; }}
-.bar-wrap {{ background:#101216; border-radius:6px; height:14px; position:relative; margin-top:6px; }}
-.bar-mark {{ position:absolute; top:-3px; width:3px; height:20px; background:{ACCENT}; border-radius:2px; }}
+.echart {{ width:100%; }}
 """
+
+# section registry: key -> (en_label, zh_label, en_file, zh_file)
+SECTIONS = [
+    ("portrait", "Nasdaq portrait", "纳指画像", "index.html", "index_zh.html"),
+    ("qqq", "QQQ panel", "QQQ 面板", "qqq.html", "qqq_zh.html"),
+    ("report", "Honest report", "诚实报告", "qqq_report.html", "qqq_report_zh.html"),
+    ("compare", "Comparison", "家族对比", "compare.html", "compare_zh.html"),
+    ("macro", "Macro quadrant", "宏观象限", "macro_en.html", "macro.html"),
+    ("ai_chain", "AI chain", "AI 链", "ai_chain_en.html", "ai_chain.html"),
+    ("tops_bottoms", "Swings library", "顶底库", "tops_bottoms_en.html", "tops_bottoms.html"),
+]
+
+# counterpart map: file -> the same section in the other language
+COUNTERPART = {}
+for _key, _en_l, _zh_l, _en_f, _zh_f in SECTIONS:
+    COUNTERPART[_en_f] = _zh_f
+    COUNTERPART[_zh_f] = _en_f
+
+
+def nav(current_file: str) -> str:
+    """Site-wide nav: section links in the current page's language + a language toggle
+    that switches the whole site to the other language (counterpart of this page)."""
+    zh_page = current_file in {f for _, _, _, _, f in SECTIONS if f.endswith("_zh.html")} or current_file.endswith("_zh.html")
+    zh_page = zh_page or current_file in ("macro.html", "ai_chain.html", "tops_bottoms.html")
+    lang = "zh" if zh_page else "en"
+    items = []
+    for key, en_l, zh_l, en_f, zh_f in SECTIONS:
+        f = zh_f if lang == "zh" else en_f
+        label = zh_l if lang == "zh" else en_l
+        cur = (current_file == f)
+        style = f"color:{ACCENT};font-weight:700;text-decoration:none" if cur else f"color:{MUTED};text-decoration:none"
+        items.append(f'<a href="{f}" style="{style}">{label}</a>')
+    toggle_label = "English" if lang == "zh" else "中文"
+    target = COUNTERPART.get(current_file, "index.html")
+    toggle = f'<a href="{target}" style="color:{ACCENT};border:1px solid {ACCENT};border-radius:4px;padding:1px 8px;text-decoration:none">{toggle_label}</a>'
+    return (f'<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto">'
+            + "".join(items) + toggle + "</nav>")
 
 
 def _svg_price(frame, days: int = 500) -> str:
