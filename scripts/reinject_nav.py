@@ -9,14 +9,7 @@ sys.path.insert(0, str(ROOT))
 from etf_monitor.panel import nav as site_nav
 
 docs = ROOT / "docs"
-NAV_PAGES = [
-    "macro.html", "macro_en.html", "ai_chain.html", "ai_chain_en.html",
-    "tops_bottoms.html", "tops_bottoms_en.html",
-    "macro_us.html", "macro_cn.html", "macro_jp.html", "macro_eu.html",
-    "macro_uk.html", "macro_ru.html", "macro_in.html", "macro_id.html",
-    "macro_br.html", "ai_cashflow.html", "ai_power.html",
-    "ai_semis.html", "ai_valuation.html",
-]
+NAV_PAGES = sorted(p.name for p in docs.glob("*.html"))
 
 for fname in NAV_PAGES:
     pg = docs / fname
