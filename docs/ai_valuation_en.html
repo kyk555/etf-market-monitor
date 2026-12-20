@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI valuation & expectation gap · NDX 100</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink)}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:#6b7686}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+</style></head>
+<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro Quadrant</a><a href="ai_chain_en.html" style="color:#8b929c;text-decoration:none">AI Chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Tops & Bottoms</a><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="ai_valuation.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI valuation & expectation gap · Nasdaq 100</h1>
+<p class="lead">Forward PE / trailing PE / implied earnings growth / sensitivity | sources: WSJ weekly + History of Market + NDX valuation (daily) | report date 2026-09-25 | read-only, not investment advice</p>
+<p class="note">Same series: <a href="ai_chain_en.html">AI industry chain overview</a>(cloud → semis → power) |  <a href="ai_cashflow_en.html">AI cashflow ledger · NDX Big-4</a>(quarterly OCF / capex / FCF / scissors gap)</p>
+
+<div class="sec"><h2>What this page does (one sentence)</h2>
+<p>How much optimism and pessimism is <b>already embedded in the Nasdaq 100's price</b> right now? This page measures it with the price-earnings ratio: for the same earnings, how much is the market willing to pay?</p>
+<p>Three things read side by side: <b>(1) whether forward PE is rich or cheap historically </b>(percentile); <b>(2) how much earnings growth today's price already assumes for the next year </b>(implied EPS growth); <b>(3) what valuation becomes if earnings get cut </b>(the sensitivity table).</p>
+<p class="note">This page forecasts no ups or downs; it only answers what today's price has already priced in.</p></div>
+
+<div class="cards"><div class="card"><div class="v">24.15</div><div class="k">Forward PE (WSJ, 2026-09-25)</div><div class="s">5-year percentile 20% | 10-year 44%</div></div><div class="card"><div class="v">35.22</div><div class="k">Trailing PE (WSJ, same date)</div><div class="s">Implied 1-year EPS growth +45.8%</div></div><div class="card"><div class="v">22.37</div><div class="k">Forward PE (History of Market)</div><div class="s">10-year percentile 45% (a separate basis, not merged with WSJ)</div></div><div class="card"><div class="v">23.31</div><div class="k">NDX-weighted PE (ex-losses, daily 2026-12-16)</div><div class="s">TTM net income growth +54%</div></div></div>
+
+<div class="sec"><h2>Glossary (plain words)</h2>
+<table class="t"><thead><tr><th style="width:200px">Term</th><th>What it means</th></tr></thead><tbody>
+<tr><td>PE · price-to-earnings</td><td>Price ÷ earnings per share. Plainly: at today's earnings, how many years to earn back the price. High PE = the market pays up for the future — and falls harder when earnings disappoint.</td></tr>
+<tr><td>Forward PE</td><td>Today's price ÷  <b>the next 12 months'</b> estimated earnings (analyst consensus). It reads what the market pays for tomorrow.</td></tr>
+<tr><td>Trailing PE</td><td>Today's price ÷  <b>the past 12 months'</b> already-earned earnings. It reads what today's banked money is worth.</td></tr>
+<tr><td>Implied 1-year EPS growth</td><td>= trailing PE ÷ forward PE − 1. Meaning: for today's price to make sense, the market <b>already assumes</b> per-share earnings will grow that much over the next year. It is an assumption hidden in the price, not our forecast.</td></tr>
+<tr><td>Percentile</td><td>Where the current value ranks in the last N years: 0% = lowest on record, 100% = highest. A better reference than the absolute level alone.</td></tr>
+<tr><td>Sensitivity</td><td>Hold the price, cut earnings x%, and see what forward PE becomes. It gauges the valuation buffer: if a 20% cut pushes PE to a historical high, there is little room for error.</td></tr>
+<tr><td>Consensus</td><td>The average of analysts' forward earnings estimates (from WSJ weekly data).</td></tr>
+<tr><td>Bases are not merged</td><td>Valuation has several sources with different algorithms (WSJ / History of Market / NDX daily); this page lists them separately instead of splicing one line — like rulers with different scales, they don't join.</td></tr>
+<tr><td>TTM net income growth</td><td>How much the last four quarters' net income rose vs the same period a year ago (NDX-weighted basis).</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>Reading the latest data</h2>
+<ul>
+<li><b>Forward PE is near recent lows — but the cheapness is expectation-made</b>: WSJ forward PE 24.15 (2026-09-25) — 5% 3-year percentile, 20% 5-year, 44% 10-year; the 2026 range is 22.69-27.27 and we sit below the 25.18 average. Trailing PE 35.22 at the same date back-solves to the market assuming +45.8% EPS growth over the next year (TTM net income growth +54.4%).</li>
+<li><b>Last 12 weeks: forward PE down, trailing PE up</b>: forward PE fell from 25.50 to 24.15, trailing PE rose from 34.50 to 35.22, implied 1-year EPS growth lifted from +35.3% to +45.8% — the valuation got cheaper not through price falls but through upward earnings revisions.</li>
+<li><b>How thin the safety cushion is</b>: a 10% EPS cut → forward PE 26.8 (56% of 5y / 64% of 10y); 20% → 30.2 (94% / 90%); 30% → 34.5 (100% / 100%). A 20% cut jumps forward PE from a 3-year low to the 90th percentile of a decade.</li>
+<li><b>Another ruler (daily, TTM, ex-losses)</b>: NDX-weighted PE 23.31 (2026-12-16), 46% percentile since 2007; 2026 range 22.9-36.6; TTM net income growth +54.4%. It is TTM, not forward — don't compare directly with WSJ's 24.15.</li>
+<li><b>A historical reference</b>: WSJ forward PE fell from 30.2x in late 2021 to 19.85x in June 2022 (-34%) — a live specimen of how violent valuation compression can be.</li>
+</ul></div>
+
+<div class="sec"><h2>Risk notes</h2>
+<ul>
+<li><b>Low forward PE ≠ cheap</b>: the denominator is analyst consensus, not fact; in an AI capex upcycle, consensus tends to lag and skew optimistic.</li>
+<li><b>EPS and valuation can double-hit</b>: the sensitivity table assumes a frozen price; in reality earnings cuts come with price falls (2022 did exactly that). Don't read the table as 'the fall already prices it'.</li>
+<li><b>Percentiles depend on the window</b>: the same reading is 5% over 3 years vs 44% over 10 — the 3-year window is inflated by rich 2024-2025 valuations; don't cherry-pick the lowest percentile.</li>
+<li><b>The data lags and the bases differ</b>: WSJ weekly ends 2026-09-25 (about 82 days behind the 2026-12-16 NDX daily) and History of Market ends 2026-08-05 (about 133 days). Both describe valuations from months ago, not today; today only the NDX daily TTM basis speaks.</li>
+<li><b>Five bases, not merged</b>: the sources differ in PE algorithm, sample, loss-exclusion and forward-vs-trailing — cross-source comparison produces wrong conclusions.</li>
+<li><b>The structure changed</b>: NDX's composition and earnings concentration (the AI Big-4's share) differ from a decade ago — historical percentiles are a reference, not a guarantee of mean reversion.</li>
+<li>This page forecasts no moves and makes no buy/sell judgment.</li>
+</ul></div>
+
+
+<div class="sec"><h2>Fig 1 · Forward PE: WSJ weekly (5 years)</h2>
+<div id="c1" class="chart"></div>
+<p class="note">WSJ weekly is noisy (source's own note); smooth 4-8 weeks for trend. The table below gives percentiles.</p></div>
+
+<div class="sec"><h2>Fig 2 · Forward PE annual median (WSJ, since 2011)</h2>
+<div id="c2" class="chart"></div></div>
+
+<div class="sec"><h2>Table 1 · Forward PE percentiles (current 24.15)</h2>
+<table class="t"><thead><tr><th>Series</th><th class="n">Window</th><th class="n">Current percentile</th><th class="n">In-window median</th><th class="n">Weeks in sample</th></tr></thead><tbody><tr><td>WSJ forward PE</td><td class="n">3 -year</td><td class="n">5%</td><td class="n">27.2</td><td class="n">148</td></tr><tr><td>WSJ forward PE</td><td class="n">5 -year</td><td class="n">20%</td><td class="n">26.3</td><td class="n">251</td></tr><tr><td>WSJ forward PE</td><td class="n">10 -year</td><td class="n">44%</td><td class="n">24.9</td><td class="n">509</td></tr><tr><td>History of Market forward PE</td><td class="n">3 -year</td><td class="n">31%</td><td class="n">25.3</td><td class="n">157</td></tr><tr><td>History of Market forward PE</td><td class="n">5 -year</td><td class="n">41%</td><td class="n">24.8</td><td class="n">262</td></tr><tr><td>History of Market forward PE</td><td class="n">10 -year</td><td class="n">58%</td><td class="n">23.2</td><td class="n">523</td></tr></tbody></table>
+<p class="note">The two bases are not merged. WSJ forward runs ~7% above History of Market (notes.html §2), hence different percentiles; the table is a per-window reference only.</p></div>
+
+<div class="sec"><h2>Table 2 · Sensitivity: forward PE under EPS cuts</h2>
+<table class="t"><thead><tr><th class="n">EPS cut</th><th class="n">Forward PE becomes</th><th class="n">5-year percentile</th><th class="n">10-year percentile</th></tr></thead><tbody><tr><td class="n">−10%</td><td class="n">26.8</td><td class="n">56%</td><td class="n">64%</td></tr><tr><td class="n">−20%</td><td class="n">30.2</td><td class="n">94%</td><td class="n">90%</td></tr><tr><td class="n">−30%</td><td class="n">34.5</td><td class="n">100%</td><td class="n">100%</td></tr></tbody></table>
+<p class="note">New PE = 24.15 ÷ (1 − cut). Percentiles use the same WSJ forward window. A 20% cut puts forward PE at 30.2 (90th percentile of 10 years) — the cell the brief asked for: forward PE after 10/20/30% EPS cuts.</p></div>
+
+<div class="sec"><h2>Data boundaries</h2>
+<ul class="note">
+<li><b>Only 1-year consensus exists</b>: forward PE back-solves the next 12 months; 2027/2028 sell-side consensus is not in the library and not on the page.</li>
+<li><b>'Implied 1-year EPS growth' = trailing PE ÷ forward PE − 1 = +45.8%</b>: that is what today's price already embeds for next year's earnings — not our forecast.</li>
+<li><b>Five valuation bases, not merged</b> (see valuation/notes.html): this page uses only WSJ and History of Market as the contrast pair, with the NDX daily valuation listed separately.</li>
+<li>WSJ weekly ends 2026-09-25; NDX daily ends 2026-12-16. Different dates — not interchangeable.</li>
+<li>Capex guidance is not wired (absent from XBRL); 'price-implied capex growth' is not built.</li>
+</ul></div>
+</main>
+<script>
+const D1 = {x: ["2021-07", "2021-08", "2021-08", "2021-08", "2021-08", "2021-09", "2021-09", "2021-09", "2021-09", "2021-10", "2021-10", "2021-10", "2021-10", "2021-10", "2021-11", "2021-11", "2021-11", "2021-11", "2021-12", "2021-12", "2021-12", "2021-12", "2021-12", "2022-01", "2022-01", "2022-01", "2022-01", "2022-02", "2022-02", "2022-02", "2022-02", "2022-03", "2022-03", "2022-03", "2022-03", "2022-04", "2022-04", "2022-04", "2022-04", "2022-04", "2022-05", "2022-05", "2022-05", "2022-05", "2022-06", "2022-06", "2022-06", "2022-06", "2022-07", "2022-07", "2022-07", "2022-07", "2022-08", "2022-08", "2022-08", "2022-08", "2022-09", "2022-09", "2022-09", "2022-09", "2022-09", "2022-10", "2022-10", "2022-10", "2022-10", "2022-11", "2022-11", "2022-11", "2022-11", "2022-11", "2022-12", "2022-12", "2022-12", "2022-12", "2022-12", "2023-01", "2023-01", "2023-01", "2023-01", "2023-02", "2023-02", "2023-02", "2023-02", "2023-03", "2023-03", "2023-03", "2023-03", "2023-03", "2023-04", "2023-04", "2023-04", "2023-04", "2023-05", "2023-05", "2023-05", "2023-05", "2023-06", "2023-06", "2023-06", "2023-06", "2023-07", "2023-07", "2023-07", "2023-07", "2023-08", "2023-08", "2023-08", "2023-08", "2023-09", "2023-09", "2023-09", "2023-09", "2023-09", "2023-10", "2023-10", "2023-10", "2023-10", "2023-11", "2023-11", "2023-11", "2023-11", "2023-12", "2023-12", "2023-12", "2023-12", "2023-12", "2024-01", "2024-01", "2024-01", "2024-01", "2024-02", "2024-02", "2024-02", "2024-02", "2024-03", "2024-03", "2024-03", "2024-03", "2024-03", "2024-04", "2024-04", "2024-04", "2024-04", "2024-05", "2024-05", "2024-05", "2024-05", "2024-06", "2024-06", "2024-06", "2024-06", "2024-07", "2024-07", "2024-07", "2024-07", "2024-08", "2024-08", "2024-08", "2024-08", "2024-08", "2024-09", "2024-09", "2024-09", "2024-10", "2024-10", "2024-10", "2024-11", "2024-11", "2024-11", "2024-11", "2024-11", "2024-12", "2024-12", "2024-12", "2024-12", "2025-01", "2025-01", "2025-01", "2025-01", "2025-01", "2025-01", "2025-02", "2025-02", "2025-02", "2025-02", "2025-03", "2025-03", "2025-03", "2025-03", "2025-04", "2025-04", "2025-04", "2025-04", "2025-05", "2025-05", "2025-05", "2025-05", "2025-05", "2025-06", "2025-06", "2025-06", "2025-06", "2025-07", "2025-07", "2025-07", "2025-07", "2025-08", "2025-08", "2025-08", "2025-09", "2025-09", "2025-09", "2025-10", "2025-10", "2025-10", "2025-10", "2025-10", "2025-11", "2025-11", "2025-12", "2025-12", "2025-12", "2026-01", "2026-01", "2026-01", "2026-01", "2026-01", "2026-02", "2026-02", "2026-02", "2026-03", "2026-03", "2026-03", "2026-03", "2026-04", "2026-04", "2026-04", "2026-04", "2026-05", "2026-05", "2026-05", "2026-05", "2026-05", "2026-06", "2026-06", "2026-06", "2026-06", "2026-07", "2026-07", "2026-07", "2026-07", "2026-07", "2026-08", "2026-08", "2026-08", "2026-08", "2026-09", "2026-09", "2026-09", "2026-09"], y: [29.5, 29.1, 29.1, 28.6, 29.3, 29.1, 29.2, 29.1, 28.8, 27.8, 28.0, 28.2, 28.9, 29.4, 30.4, 29.9, 30.5, 30.4, 29.8, 30.0, 29.8, 30.1, 30.2, 28.0, 27.6, 22.9, 23.9, 24.9, 25.6, 24.8, 24.8, 24.5, 23.6, 25.0, 25.8, 26.1, 25.6, 24.8, 24.8, 23.2, 22.9, 22.1, 21.4, 22.0, 22.8, 22.0, 19.9, 21.2, 21.0, 21.0, 21.9, 22.8, 23.1, 24.3, 24.4, 24.2, 22.3, 22.6, 22.6, 20.9, 20.8, 20.8, 20.3, 21.0, 21.1, 20.9, 22.3, 22.5, 22.5, 22.4, 23.1, 22.8, 21.8, 21.9, 22.0, 21.2, 21.6, 21.5, 23.1, 24.9, 25.2, 25.1, 24.0, 24.0, 24.2, 24.7, 24.9, 25.4, 25.7, 26.0, 26.1, 26.1, 25.8, 26.3, 26.6, 26.7, 27.6, 28.4, 29.8, 28.6, 28.9, 29.3, 30.5, 29.1, 29.1, 27.6, 27.1, 27.0, 27.4, 27.0, 27.3, 26.8, 26.1, 26.1, 26.8, 26.5, 25.1, 25.8, 26.4, 27.2, 27.6, 27.6, 27.3, 28.5, 28.8, 28.9, 27.9, 28.5, 29.1, 30.1, 29.6, 30.0, 30.3, 30.6, 30.4, 31.3, 28.6, 28.0, 27.4, 26.8, 27.1, 26.2, 26.1, 26.0, 27.4, 27.4, 27.4, 28.1, 28.6, 29.0, 29.0, 29.5, 29.6, 28.6, 28.2, 27.9, 27.4, 29.0, 29.8, 29.4, 28.8, 29.1, 29.2, 29.8, 30.4, 30.3, 29.6, 30.7, 31.3, 30.9, 28.7, 28.3, 28.0, 27.4, 27.1, 26.4, 25.1, 25.1, 27.1, 27.6, 27.2, 27.6, 27.9, 28.1, 26.1, 25.2, 24.5, 25.1, 25.2, 23.4, 24.4, 23.7, 24.5, 25.4, 25.4, 27.4, 27.5, 27.9, 28.1, 29.4, 28.6, 29.1, 29.4, 29.6, 29.9, 30.0, 29.9, 29.9, 29.0, 26.4, 26.6, 26.5, 26.9, 29.1, 28.5, 27.9, 27.8, 26.2, 26.1, 26.4, 25.1, 25.9, 25.6, 25.7, 25.6, 25.8, 25.9, 25.3, 25.3, 25.5, 24.4, 24.6, 23.2, 23.0, 22.7, 23.6, 24.6, 25.1, 24.9, 24.5, 26.2, 26.1, 27.1, 27.3, 26.6, 26.6, 26.3, 27.0, 25.5, 25.1, 25.1, 24.8, 25.3, 25.9, 24.1, 24.2, 25.2, 24.6, 24.2, 24.1]};
+const D2 = {x: ["2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], y: [13.5, 14.0, 16.2, 18.9, 19.4, 19.0, 21.1, 20.6, 21.2, 30.4, 29.2, 22.7, 26.6, 28.8, 27.0, 25.3]};
+function draw(id, D, name, color){
+  const el = document.getElementById(id); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({tooltip:{trigger:'axis'}, grid:{left:52,right:20,top:30,bottom:48},
+    xAxis:{type:'category', data:D.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis:{type:'value', axisLabel:{color:'#9ca3af'}},
+    series:[{name:name, type:'line', data:D.y, itemStyle:{color:color}, lineStyle:{width:2}, symbol:'none'}]});
+  window.addEventListener('resize', ()=>c.resize());
+}
+draw('c1', D1, 'Forward PE', '#4a9eff');
+draw('c2', D2, '-yearmedian Forward PE', '#c792ea');
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI power chain cashflow · 4 independent power producers</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dim{color:var(--muted);font-size:12px}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
+</style></head>
+<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro Quadrant</a><a href="ai_chain_en.html" style="color:#8b929c;text-decoration:none">AI Chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Tops & Bottoms</a><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="ai_power.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI power chain cashflow · 4 independent power producers</h1>
+<p class="lead">Vistra · NRG Energy · Constellation · Talen ｜ Quarter revenue / net income / OCF / Capex / FCF ｜ Data source SEC companyfacts（XBRL）｜ latest quarter 2026Q2 ｜ read-only, not investment advice</p>
+<p class="note">AI industry chain: <a href="ai_cashflow_en.html">Upstream · Big-4 cloud</a> → <a href="ai_semis_en.html">Midstream · 10 semiconductors</a> → <b>Downstream · 4 power names (this page)</b>  | Overview: <a href="ai_chain_en.html">AI industry chain overview</a></p>
+
+<div class="sec"><h2>What this page does (one sentence)</h2>
+<p>Data centers are factories that eat electricity: every AI training and inference run draws power, and the new load concentrates in two markets — PJM (Pennsylvania-New Jersey) and ERCOT (Texas). This page watches 4 <b>independent power producers</b> (Vistra, NRG, Constellation, Talen) each quarter for <b>revenue, net income, operating cashflow and capex</b> — answering one question: <b>has the data centers' electricity turned into power prices and revenue?</b></p>
+<p>The watch-list differs from semiconductors: regulated pricing makes margins less meaningful, and capex-heavy IPPs run negative FCF as a norm — so this stage reads two things: <b>(1) revenue crystallization </b>(is data-center load visible in the growth); <b>(2) capex direction </b>(building capacity is their real-money vote on AI demand). </p>
+<p class="note">This page presents facts only, with no buy/sell conclusions; every number traces back to the original SEC filings (XBRL).</p></div>
+
+<div class="cards"><div class="card"><div class="v">76.4B</div><div class="k">Last four quarters, total revenue</div><div class="s">YoY +4.1%</div></div><div class="card"><div class="v">7.5B</div><div class="k">Last four quarters, total capex</div><div class="s">YoY +32.2%</div></div><div class="card"><div class="v">+4.53B</div><div class="k">Last four quarters, total FCF</div><div class="s">IPPs are capex-heavy; either sign is normal</div></div><div class="card"><div class="v">-0.3%</div><div class="k">Latest quarter (2026Q2) revenue YoY</div><div class="s">net margin 6.2%</div></div><div class="card"><div class="v">4/4 names</div><div class="k">companies with data in the latest quarter</div><div class="s">if CEG is missing, only 3 names that quarter</div></div></div>
+
+<div class="sec"><h2>Glossary (plain words)</h2>
+<table class="t"><thead><tr><th style="width:200px">Term</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Independent power producer (IPP)</td><td>A company that generates its own power and sells it at market prices (the 4 names here). Unlike utilities/regulated operators, whose prices are set by regulators for a fixed return — data centers show up and they cannot earn much more right away.</td></tr>
+<tr><td>PJM / ERCOT</td><td>The two US wholesale power markets: PJM in the east (Pennsylvania-New Jersey area) and ERCOT in Texas. Data-center load concentrates in these two, and this page's 4 names are their main players.</td></tr>
+<tr><td>Revenue YoY (power edition)</td><td>Includes power prices, fuel costs and hedging P&L — not a pure volume growth rate; data-center load is one component and lags 1-2 years (PPA signed → grid-connected → metered).</td></tr>
+<tr><td>Capex (IPP edition)</td><td>Money for gas turbines, restarting nuclear units and expanding plants. Rising capex = building capacity for future load — their real-money stance on AI demand.</td></tr>
+<tr><td>FCF (IPP edition)</td><td>OCF − capex. IPPs are asset-heavy, so alternating FCF signs are <b>the norm</b> — unlike semis where negative FCF is a red light; here read direction and magnitude only.</td></tr>
+<tr><td>Power purchase agreement (PPA)</td><td>A long-term electricity contract between a data center and a plant (e.g. CEG's nuclear deal with Microsoft). Signing does not book revenue immediately but locks in future revenue — invisible in XBRL, read the announcements.</td></tr>
+<tr><td>Carve-out basis</td><td>CEG was spun off from Exelon in 2022; pre-spin financials are carve-out books, not a full standalone company — don't use early 2021-2022.</td></tr>
+<tr><td>Bankruptcy restructuring breakpoint</td><td>TLN went bankrupt in 2022 and emerged restructured in 2023 — a different legal entity; historical financials do not compare. This table only carries post-restructuring.</td></tr>
+<tr><td>TTM / TTM PE</td><td>TTM = last four quarters summed; TTM PE = market cap ÷ TTM net income (used in the Position in NDX section).</td></tr>
+<tr><td>XBRL / SEC companyfacts</td><td>The SEC requires listed companies to file in a standard machine-readable format; every number on this page comes from that official library — not second-hand reposts.</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>Reading the latest data</h2>
+<ul>
+<li><b>Revenue is growing moderately</b>: latest quarter (2026Q2) the 4 names' combined revenue is 19.9B (YoY -0.3%); by name: Vistra +2.1%, NRG Energy -12.9%, Constellation +10.5%, Talen +36.7%. Note this is a names-with-data YoY — when CEG is missing the aggregate covers only 3; don't force cross-quarter comparisons.</li>
+<li><b>Capex is lifting</b>: last four quarters capex 7.5B (YoY +32.2%); latest-quarter YoY by name: Vistra -10.3%, NRG Energy +55.8%, Constellation +54.6%, Talen +672.2% — IPPs are building capacity for data-center load (gas turbines, restarts, PPAs); capex is their real-money vote on AI demand.</li>
+<li><b>FCF signs alternate — that's normal</b>: latest-quarter FCF +0.42B — IPPs are capex-heavy and fuel/hedging margin noise jitters OCF; don't copy semis' FCF/net-income watch. For power read revenue crystallization + capex direction.</li>
+<li><b>Reconciling with upstream</b>: semis' last-four-quarter revenue is 846B (+70.6%); the 4 power names total 76.4B (+4.1%) — the power stage is small with small elasticity: however high data-center share goes, it grows off tens of billions; don't apply semis' growth expectations to it.</li>
+<li><b>Position in NDX</b>: as of 2026-06, the 4 power names (CEG/EXC/AEP/XEL) are 0.7% of NDX market cap and 0.9% of TTM net income; power TTM net income YoY +2.1%; TTM PE 22.4x (rest of the index 30.5x).</li>
+</ul></div>
+
+<div class="sec"><h2>Risk notes</h2>
+<ul>
+<li><b>Data-center revenue is not broken out</b>: none of the four splits data-center / major-customer revenue in XBRL — only consolidated; revenue YoY includes prices, fuel and hedging, so it is not AI demand by definition.</li>
+<li><b>IPPs only</b>: regulated utilities (AEP/XEL/EXC/DUK) have rate-regulated pricing; data-center elasticity reaches profit only through rate cases — excluded here. This table understates the power sector and overstates data-center elasticity.</li>
+<li><b>CEG is on a carve-out basis</b>: spun off from Exelon in Feb 2022; early 2021-2022 years are carve-out (not a full standalone company) — don't use them.</li>
+<li><b>TLN bankruptcy breakpoint</b>: bankrupt May 2022, restructured May 2023 — a different accounting entity; this table carries TLN only from 2023-09. <b>don't run TLN YoY across the breakpoint</b>. TLN's 2026Q1 net income is missing (source-side).</li>
+<li><b>CEG latest quarter missing</b>: all four items missing in 2026Q3 (source-side) — that quarter's aggregate covers 3 names; the names card flags it.</li>
+<li><b>Power prices and weather</b>: seasonal peaks, fuel prices and hedging styles (NRG vs VST differ) all jitter single quarters; TTM and last-four-quarters are steadier.</li>
+<li><b>Regulation and policy</b>: grid-connection queues, local rate politics (price hikes get yelled at) and nuclear PPA approvals (the CEG-Microsoft style) are exogenous variables.</li>
+<li><b>Data gets revised</b>: quarterly values take the latest filing; upstream verified 76 four-quarter-sum vs fiscal-year pairs (0 mismatches).</li>
+<li>This page presents facts only and makes no buy/sell judgment.</li>
+</ul></div>
+
+
+<div class="sec"><h2>Fig 1 · 4-name combined revenue (bars, $ bn) & YoY (line, %)</h2>
+<div id="chart1" class="chart"></div>
+<p class="note">Aggregate = sum of names with data that quarter (only 3 when CEG is missing for 2026Q3); revenue includes price and fuel factors, not pure volume.</p></div>
+
+<div class="sec"><h2>Fig 2 · The 4 combined: OCF / capex / FCF ($ bn)</h2>
+<div id="chart2" class="chart"></div>
+<p class="note">Alternating FCF signs are the IPP norm; capex direction (expansion pace) carries more information than FCF sign.</p></div>
+
+<div class="sec"><h2>Fig 3 · Revenue by name ($ bn)</h2>
+<div id="chart3" class="chart"></div></div>
+
+<div class="sec"><h2>Table 1 · Last 8 quarters combined ($ bn)</h2><table class="t"><thead><tr><th>Quarter</th><th class="n">Revenue (B)</th><th class="n">Revenue YoY</th><th class="n">Net margin</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th></tr></thead><tbody><tr><td>2024Q2 (4 names)</td><td class="n">16.32</td><td class="n">+nan%</td><td class="n">14.5%</td><td class="n">1.62</td><td class="n">1.17</td><td class="n pos">+0.45</td></tr><tr><td>2024Q3 (4 names)</td><td class="n">20.52</td><td class="n">+nan%</td><td class="n">12.1%</td><td class="n">1.72</td><td class="n">1.36</td><td class="n pos">+0.35</td></tr><tr><td>2024Q4 (4 names)</td><td class="n">16.59</td><td class="n">+nan%</td><td class="n">12.2%</td><td class="n">1.30</td><td class="n">1.37</td><td class="n neg">-0.07</td></tr><tr><td>2025Q1 (4 names)</td><td class="n">19.96</td><td class="n">+17.0%</td><td class="n">2.3%</td><td class="n">1.68</td><td class="n">1.81</td><td class="n neg">-0.13</td></tr><tr><td>2025Q2 (4 names)</td><td class="n">17.50</td><td class="n">+7.2%</td><td class="n">6.5%</td><td class="n">2.32</td><td class="n">1.87</td><td class="n pos">+0.45</td></tr><tr><td>2025Q3 (4 names)</td><td class="n">19.87</td><td class="n">-3.2%</td><td class="n">9.8%</td><td class="n">4.29</td><td class="n">1.12</td><td class="n pos">+3.17</td></tr><tr><td>2025Q4 (4 names)</td><td class="n">19.17</td><td class="n">+15.5%</td><td class="n">1.9%</td><td class="n">2.64</td><td class="n">2.15</td><td class="n pos">+0.49</td></tr><tr><td>2026Q2 (4 names)</td><td class="n">19.90</td><td class="n">-0.3%</td><td class="n">6.2%</td><td class="n">2.83</td><td class="n">2.41</td><td class="n pos">+0.42</td></tr></tbody></table>
+<p class="note">Basis: sum of names with data that quarter; quarters align to calendar seasons via period-end minus 45 days.</p></div>
+
+<div class="sec"><h2>Table 2 · Latest quarter (2026Q2) by name</h2><table class="t"><thead><tr><th>Company</th><th class="n">Revenue (B)</th><th class="n">Revenue YoY</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">Capex YoY</th><th class="n">FCF(B)</th></tr></thead><tbody><tr><td><span class="dot" style="background:#4a9eff"></span>Vistra <span class="dim">VST</span></td><td class="n">4.02</td><td class="n">+2.1%</td><td class="n">1.02</td><td class="n">0.69</td><td class="n">-10.3%</td><td class="n pos">+0.33</td></tr><tr><td><span class="dot" style="background:#ffb300"></span>NRG Energy <span class="dim">NRG</span></td><td class="n">7.48</td><td class="n">-12.9%</td><td class="n">1.12</td><td class="n">0.34</td><td class="n">+55.8%</td><td class="n pos">+0.78</td></tr><tr><td><span class="dot" style="background:#3ecf8e"></span>Constellation <span class="dim">CEG</span></td><td class="n">7.50</td><td class="n">+10.5%</td><td class="n">1.13</td><td class="n">1.25</td><td class="n">+54.6%</td><td class="n neg">-0.12</td></tr><tr><td><span class="dot" style="background:#c792ea"></span>Talen <span class="dim">TLN</span></td><td class="n">0.89</td><td class="n">+36.7%</td><td class="n">-0.43</td><td class="n">0.14</td><td class="n">+672.2%</td><td class="n neg">-0.57</td></tr></tbody></table>
+<p class="note">'No data this quarter (source-side)' = the company has not filed that quarter; never backfill from a missing-name company's history.</p></div>
+
+<div class="sec"><h2>Position in NDX (constituent fundamentals, as of 2026-06)</h2>
+<table class="t"><thead><tr><th>Quarter</th><th class="n">Power share of market cap</th><th class="n">Power share of net income</th><th class="n">Power TTM PE</th><th class="n">Rest TTM PE</th><th class="n">Power net income YoY</th></tr></thead><tbody><tr><td>2025-03</td><td class="n">0.89%</td><td class="n">1.40%</td><td class="n">20.1</td><td class="n">31.9</td><td class="n">+10.7%</td></tr><tr><td>2025-06</td><td class="n">0.86%</td><td class="n">1.41%</td><td class="n">21.1</td><td class="n">34.7</td><td class="n">+22.4%</td></tr><tr><td>2025-09</td><td class="n">0.82%</td><td class="n">1.28%</td><td class="n">23.0</td><td class="n">36.2</td><td class="n">+13.5%</td></tr><tr><td>2025-12</td><td class="n">0.81%</td><td class="n">1.17%</td><td class="n">24.6</td><td class="n">35.9</td><td class="n">-3.8%</td></tr><tr><td>2026-03</td><td class="n">0.88%</td><td class="n">1.16%</td><td class="n">22.1</td><td class="n">29.1</td><td class="n">+18.5%</td></tr><tr><td>2026-06</td><td class="n">0.69%</td><td class="n">0.93%</td><td class="n">22.4</td><td class="n">30.5</td><td class="n">+2.1%</td></tr></tbody></table>
+<p class="note">Basis: quarterly NDX constituent fundamentals; power = CEG / EXC / AEP / XEL (regulated EXC/AEP/XEL count in the position table because they are in the index). This table and the upper half are neither the same companies nor the same date: positions to 2026-06, cashflow to 2026Q2.</p></div>
+
+<div class="sec"><h2>Data boundaries (stated first, to prevent misreads)</h2>
+<ul class="note">
+<li>Data from standard SEC XBRL concepts; quarterly values derived from single quarters or cumulative differences. <b>Upstream verified </b>(76 four-quarter-sum vs fiscal-year pairs, 0 mismatches).</li>
+<li>CEG missing 2026Q3 (all four items — only 3 names that quarter); TLN only from 2023-09 (2022 bankruptcy restructuring — not comparable across), missing 2026Q1 NI; CEG early 2021-2022 is carve-out basis.</li>
+<li><b>Data-center revenue is not broken out</b>: consolidated revenue includes residential/commercial power — revenue YoY is not AI demand; PPAs are not in XBRL.</li>
+<li><b>Regulated utilities are not in this table</b> (rate-regulated; elasticity reaches profit only via rate cases); GE Vernova (grid equipment) is also out — no capex tag.</li>
+<li>This page presents facts only and makes no buy/sell judgment.</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q2"], "rev": [17.06, 16.32, 20.52, 16.59, 19.96, 17.5, 19.87, 19.17, 19.9], "yoy": [null, null, null, null, 17.0, 7.2, -3.2, 15.5, -0.3]};
+const D2 = {"x": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q2"], "ocf": [0.03, 1.62, 1.72, 1.3, 1.68, 2.32, 4.29, 2.64, 2.83], "capex": [1.3, 1.17, 1.36, 1.37, 1.81, 1.87, 1.12, 2.15, 2.41], "fcf": [-1.27, 0.45, 0.35, -0.07, -0.13, 0.45, 3.17, 0.49, 0.42]};
+const D3 = {"x": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q2"], "series": [{"name": "Vistra", "color": "#4a9eff", "data": [3.05, 3.85, 6.29, 4.04, 3.93, 4.25, 4.97, 4.58, 4.02]}, {"name": "NRG Energy", "color": "#ffb300", "data": [7.43, 6.66, 7.22, 6.82, 8.59, 6.74, 7.63, 7.75, 7.48]}, {"name": "Constellation", "color": "#3ecf8e", "data": [6.16, 5.47, 6.55, 5.38, 6.79, 6.1, 6.57, 6.07, 7.5]}, {"name": "Talen", "color": "#c792ea", "data": [0.42, 0.35, 0.46, 0.35, 0.65, 0.41, 0.7, 0.76, 0.89]}]};
+
+function draw1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:[' revenue','YoY']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'%', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:' revenue', type:'bar', data:D1.rev, itemStyle:{color:'#4a9eff'}},
+      {name:'YoY', type:'line', yAxisIndex:1, data:D1.yoy, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['OCF','Capex','FCF']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'OCF', type:'bar', data:D2.ocf, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex', type:'bar', data:D2.capex, itemStyle:{color:'#ffb300'}},
+      {name:'FCF', type:'line', data:D2.fcf, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:D3.series.map(s=>s.name)},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: D3.series.map(s=>({name:s.name, type:'line', data:s.data, itemStyle:{color:s.color}, lineStyle:{width:2}})),
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+draw1(); draw2(); draw3();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

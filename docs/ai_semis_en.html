@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semiconductor chain cashflow & operations ledger · 10 NDX names</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dim{color:var(--muted);font-size:12px}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
+</style></head>
+<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro Quadrant</a><a href="ai_chain_en.html" style="color:#8b929c;text-decoration:none">AI Chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Tops & Bottoms</a><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="ai_semis.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>Semiconductor chain cashflow & operations ledger · 10 NDX names</h1>
+<p class="lead">Nvidia · Broadcom · AMD · Micron · Applied Materials · Lam Research · KLA · Qualcomm · Texas Instruments · Intel | quarterly revenue / gross margin / OCF / capex / FCF / inventory / receivables | source SEC companyfacts (XBRL) | latest quarter 2026Q3 | read-only, not investment advice</p>
+<p class="note">AI industry chain: <a href="ai_cashflow_en.html">Upstream · Big-4 cloud</a> → <b>Midstream · semiconductors (this page)</b> → <a href="ai_power_en.html">Downstream · 4 power names</a>  | Overview: <a href="ai_chain_en.html">AI industry chain</a>  | Same-series valuation line: <a href="ai_valuation_en.html">AI valuation & expectation gap · NDX 100</a></p>
+
+<div class="sec"><h2>What this page does (one sentence)</h2>
+<p>The Big-4 cloud vendors spend  <b>over $600bn a year</b> on compute (see the  <a href="ai_cashflow_en.html">AI cashflow page</a>). Who pockets that money? This page lines up 10 semiconductor names' quarterly <b>revenue, gross margin, OCF, capex, inventory and receivables</b> side by side, answering two questions: <b>(1) Is AI capex turning into chip companies' revenue and cash? (2) Any early signs this cycle is turning (inventory piling up, receivables stretching)?</b></p>
+<p>In plain words: upstream buys the shovels (cloud spends); this page is the shovel sellers (chips, storage, equipment). Read the sellers' books to know whether the money was really earned.</p>
+<p class="note">This page presents facts only, with no buy/sell conclusions; every number traces back to the original SEC filings (XBRL).</p></div>
+
+<div class="cards"><div class="card"><div class="v">846B</div><div class="k">Last four quarters, total revenue</div><div class="s">YoY +70.6%</div></div><div class="card"><div class="v">364B</div><div class="k">Last four quarters, total OCF</div><div class="s">YoY +99.4%</div></div><div class="card"><div class="v">68B</div><div class="k">Last four quarters, total capex</div><div class="s">YoY +36.4%</div></div><div class="card"><div class="v">297B</div><div class="k">Last four quarters, total FCF</div><div class="s">OCF − Capex</div></div><div class="card"><div class="v">70.4%</div><div class="k">Latest-quarter gross margin (2026Q3)</div><div class="s">gross 193B / revenue 275B</div></div><div class="card"><div class="v">122 days</div><div class="k">Latest-quarter inventory days</div><div class="s">receivable days 57 (10/10 names carry AR)</div></div></div>
+
+<div class="sec"><h2>Glossary (plain words)</h2>
+<table class="t"><thead><tr><th style="width:180px">Term</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Semiconductor chain · these 10</td><td>The shovel buyers spend, the shovel sellers earn: chip design/manufacturing (Nvidia GPUs, Broadcom, AMD, Micron storage, Qualcomm, Texas Instruments, Intel) plus equipment (Applied Materials, Lam Research, KLA).</td></tr>
+<tr><td>Revenue / YoY</td><td>Cash from one quarter's sales; YoY = vs the same quarter a year ago. Watch whether growth is accelerating.</td></tr>
+<tr><td>Gross margin</td><td>(Revenue − COGS) ÷ revenue. Higher = stronger pricing power / tighter supply; gross margins at storage and GPU cycle tops are usually rich.</td></tr>
+<tr><td>OCF · operating cashflow</td><td>Cash the core business actually collects (sales receipts minus payments to staff and suppliers). More real than net income, which deducts depreciation — a non-cash charge.</td></tr>
+<tr><td>Capex · capital expenditure</td><td>Money for long-lived assets: fabs, equipment, buildings. When chipmakers expand, capex rises first and later returns as depreciation pressing on profit.</td></tr>
+<tr><td>FCF · free cashflow</td><td>OCF − capex: what's left of operating cash after investment — for dividends, buybacks and debt. Positive = the business funds itself.</td></tr>
+<tr><td>Inventory / inventory days</td><td>Goods still in the warehouse at period end ÷ quarterly COGS × 91 = days to sell through. Rising days = inventory piling (early demand-weakness sign).</td></tr>
+<tr><td>Receivables / receivable days</td><td>Billed but uncollected money; ÷ quarterly revenue × 91 = days to collect. Revenue growing slower than receivables (days stretching) = looser collection — a classic cycle-top signal.</td></tr>
+<tr><td>Quarter alignment (period-end minus 45 days)</td><td>Fiscal quarter-ends differ (Nvidia late October, Broadcom early November...); assign each to a calendar season by period-end minus 45 days, aligning all 10 to the same quarter.</td></tr>
+<tr><td>TTM / TTM PE</td><td>TTM = last four quarters summed (rolling twelve months); TTM PE = market cap ÷ TTM net income, for valuation (used in the Position in NDX section).</td></tr>
+<tr><td>Reconciliation · TTM ratio</td><td>Cloud capex (TTM) ÷ semis-chain revenue (TTM). A rising ratio = cloud buying increasingly concentrated in semiconductors (chips take a rising share of AI-server value); a plunge = buyer spend not converting into seller revenue.</td></tr>
+<tr><td>Incremental conversion</td><td>Semis-chain revenue TTM increment ÷ cloud capex TTM increment: per extra dollar of buyer spend, how many dollars of seller revenue. >100% is unremarkable (semis also sell phones/auto/storage; equipment makers add a second-order multiplier); a plunge (say to 0.1-0.5) is the first signal of a turn — it fell to 12% in 2022Q3.</td></tr>
+<tr><td>Cash conversion</td><td>OCF (TTM) ÷ net income (TTM): how much of book profit becomes real cash. Healthy years run 1.2-1.6 (heavy depreciation); <b>below 1 = profit starting to park in inventory / receivables</b>. It broke 1 in 2021Q4 — a full year before revenue went negative (2022Q4).</td></tr>
+<tr><td>FCF / net income</td><td>The stricter ruler: cash left after capex ÷ net income. It falls hardest at cycle tops (2022 low 0.51).</td></tr>
+<tr><td>Earnings moisture</td><td>This quarter's inventory increment + receivables increment: the part of book profit not yet converted to cash.<b>Mostly inventory = warehouses filling (as in 2022); mostly receivables = loosening terms to book revenue — more worrying.</b></td></tr>
+<tr><td>XBRL / SEC companyfacts</td><td>The SEC requires listed companies to file in a standard machine-readable format; every number on this page comes from that official library — not second-hand reposts.</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>Reading the latest data</h2>
+<ul>
+<li><b>The revenue line is accelerating</b>: latest quarter (2026Q3) the 10 names' combined revenue is 274.5B (YoY +95.3%) with gross margin 70.4% (a year ago 61.2%, +9.2pp).</li>
+<li><b>The increment is highly concentrated</b>: of the YoY increment, Nvidia 43.9pp, Micron 32.0pp, Broadcom 13.0pp — three names carry 89.0%; latest-quarter revenue share top three: Nvidia 42.2%, Micron 19.8%, Broadcom 12.9%.</li>
+<li><b>The cash is really coming in</b>: latest quarter OCF 127.3B, capex 23.7B, FCF 103.6B (FCF ratio 37.7%); last four quarters OCF YoY +97.2% and capex YoY +36.5% — profit and cash both expanding, with cash outpacing capex.</li>
+<li><b>Inventory isn't piling; receivables are rising</b>: latest-quarter inventory days 122 (a year ago 123, -1); inventory YoY +47.8% far below revenue +95.3%. Receivable days 57 (a year ago 49, +9) — receivables running faster as revenue explodes is the margin most worth watching now.</li>
+<li><b>Reconciling with upstream</b>: the Big-4 cloud's last-four-quarter capex is 615B (YoY +86.6%); semis-chain last-four-quarter revenue 846B (YoY +70.6%) — buyer spend and seller revenue growing in the same magnitude. But semis revenue includes phones, autos, industrial and storage — not a one-to-one mapping.</li>
+<li><b>Reconciliation reads</b>: cloud capex (TTM) ÷ semis-chain revenue (TTM) = 72.8% (range since 2020: 40.6-72.8%; a rising ratio = cloud spending concentrating in semis); incremental conversion: per extra $1 of cloud capex TTM, semis-chain revenue TTM gains $1.28; the last plunge sent you to the 2022 specimen (2022Q3 fell to 0.12, then semis revenue TTM went negative).</li>
+<li><b>Cash conversion (is profit real money)</b>: cash conversion (OCF/net income, TTM) 0.92 — below 1 for the first time since 2020Q4; FCF/net income (TTM) 0.75 (2022Q3 specimen low 0.51; last cycle it took 4 quarters to slide from 1.07 to 0.5-0.6); latest-quarter earnings moisture (inventory + receivables increment) +52.0B — receivables +35.9B vs inventory +16.1B, receivables-led unlike 2022's inventory pile-up. Cash conversion  Sub-1 quarters: 2026Q2 and 2026Q3.</li>
+<li><b>Position in NDX</b>: constituent fundamentals as of 2026-06: the 18-name semis chain is 32.5% of NDX market cap and 26.2% of TTM net income; semis-chain TTM net income YoY +142.9% (rest of index +36.3%); TTM PE 37.8x (rest 27.8x).</li>
+</ul></div>
+
+<div class="sec"><h2>Risk notes</h2>
+<ul>
+<li><b>Not all of semiconductors</b>: these 10 cover ~94% of the disclosed market cap of NDX's 18-name semis chain; missing ASML (EUR reporting, 20-F), ARM (since 2022, no inventory) and 8 EDA/analog/niche names (SNPS, CDNS, ADI, NXPI, MCHP, ON, GFS, MRVL).</li>
+<li><b>Consolidated numbers are not pure AI</b>: AVGO includes VMware software; INTC foundry/PC; QCOM handset licensing; NVDA gaming/auto; MU is storage — none is directly 'AI revenue'.</li>
+<li><b>Fiscal quarters are out of sync</b>: quarters assign by period-end minus 45 days — the latest quarter's period-ends run from 2026-09-03 to 2026-11-01, so one cell is never the same day; quarterly values derive from single quarters or cumulative differences.</li>
+<li><b>Gross margin basis</b>: KLAC/QCOM gross margin computes as revenue − COGS, not the reported GrossProfit tag; small differences vs the companies' own basis are possible.</li>
+<li><b>Days use single quarters and are seasonal</b>: inventory days = period-end inventory ÷ quarterly COGS × 91; receivable days likewise. Read same-quarter-last-year or a four-quarter move. QCOM appears in only scattered receivable quarters (10/10 names carry data), so early quarters may miss it.</li>
+<li><b>The YoY base is high</b>: 2025Q3 was a low base (MU +379%, NVDA +103% off that base) — don't extrapolate today's YoY linearly.</li>
+<li><b>Deep cyclicality</b>: storage (MU gross margin 86.8%) is this cycle's biggest swing factor — when memory prices/supply turn, profit and inventory reverse; inventory and receivables' marginal changes usually lead revenue tops.</li>
+<li><b>No segments, no backlog, no customer concentration</b>: XBRL carries only consolidated figures — segment splits, backlog and customer concentration are not in companyfacts; nor is capex guidance.</li>
+<li><b>Data gets revised</b>: quarterly values take the latest filing; restatements rewrite history; upstream verified 382 four-quarter-sum vs fiscal-year pairs (0 mismatches).</li>
+<li>This page presents facts only and makes no buy/sell judgment.</li>
+</ul></div>
+
+
+<div class="sec"><h2>Fig 1 · 10-name combined revenue (bars, $ bn) & gross margin (line, %) · last 20 quarters</h2>
+<div id="chart1" class="chart"></div>
+<p class="note">Revenue = 10-name sum (quarterly values from single quarters or cumulative differences); gross margin = combined gross profit ÷ combined revenue.</p></div>
+
+<div class="sec"><h2>Fig 2 · 10-name combined: OCF / capex / FCF ($ bn) · last 20 quarters</h2>
+<div id="chart2" class="chart"></div>
+<p class="note">Bars = operating cashflow and capex; line = FCF (OCF − capex).</p></div>
+
+<div class="sec"><h2>Fig 3 · FCF by name ($ bn) · last 20 quarters</h2>
+<div id="chart3" class="chart"></div></div>
+
+<div class="sec"><h2>Fig 4 · Inventory days & receivable days · last 20 quarters</h2>
+<div id="chart4" class="chart"></div>
+<p class="note">Inventory days = period-end inventory ÷ quarterly COGS × 91; receivable days = period-end receivables ÷ quarterly revenue × 91 (names with AR only).</p></div>
+
+<div class="sec"><h2>Table 1 · Last 8 quarters combined ($ bn)</h2><table class="t"><thead><tr><th>Quarter</th><th class="n">Revenue (B)</th><th class="n">Revenue YoY</th><th class="n">Gross margin</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">Inventory days</th><th class="n">Receivable days</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">115.2</td><td class="n">+31.9%</td><td class="n">59.0%</td><td class="n">39.6</td><td class="n">12.6</td><td class="n pos">+27.0</td><td class="n">120</td><td class="n">51</td></tr><tr><td>2025Q1</td><td class="n">117.2</td><td class="n">+32.5%</td><td class="n">54.9%</td><td class="n">47.0</td><td class="n">13.0</td><td class="n pos">+34.0</td><td class="n">112</td><td class="n">48</td></tr><tr><td>2025Q2</td><td class="n">123.0</td><td class="n">+29.4%</td><td class="n">57.8%</td><td class="n">42.3</td><td class="n">11.3</td><td class="n pos">+31.0</td><td class="n">120</td><td class="n">51</td></tr><tr><td>2025Q3</td><td class="n">140.6</td><td class="n">+33.3%</td><td class="n">61.2%</td><td class="n">53.8</td><td class="n">12.9</td><td class="n pos">+41.0</td><td class="n">123</td><td class="n">49</td></tr><tr><td>2025Q4</td><td class="n">157.4</td><td class="n">+36.6%</td><td class="n">63.4%</td><td class="n">71.5</td><td class="n">13.1</td><td class="n pos">+58.4</td><td class="n">121</td><td class="n">50</td></tr><tr><td>2026Q1</td><td class="n">184.1</td><td class="n">+57.1%</td><td class="n">66.6%</td><td class="n">83.5</td><td class="n">14.7</td><td class="n pos">+68.8</td><td class="n">125</td><td class="n">49</td></tr><tr><td>2026Q2</td><td class="n">229.8</td><td class="n">+86.9%</td><td class="n">69.3%</td><td class="n">82.1</td><td class="n">16.4</td><td class="n pos">+65.7</td><td class="n">120</td><td class="n">57</td></tr><tr><td>2026Q3</td><td class="n">274.5</td><td class="n">+95.3%</td><td class="n">70.4%</td><td class="n">127.3</td><td class="n">23.7</td><td class="n pos">+103.6</td><td class="n">122</td><td class="n">57</td></tr></tbody></table>
+<p class="note">Basis: only quarters with all 10 names count (23 quarters, from 2020Q1).</p></div>
+
+<div class="sec"><h2>Table 2 · Latest quarter (2026Q3) by name (largest revenue first)</h2><table class="t"><thead><tr><th>Company</th><th class="n">Revenue (B)</th><th class="n">Revenue YoY</th><th class="n">Gross margin</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">Inventory days</th><th class="n">Receivable days</th></tr></thead><tbody><tr><td><span class="dot" style="background:#4a9eff"></span>Nvidia <span class="dim">NVDA</span></td><td class="n">115.8</td><td class="n">+103.2%</td><td class="n">74.8%</td><td class="n">48.3</td><td class="n">4.4</td><td class="n pos">+43.8</td><td class="n">124</td><td class="n">64</td></tr><tr><td><span class="dot" style="background:#ffb300"></span>Micron <span class="dim">MU</span></td><td class="n">54.2</td><td class="n">+379.3%</td><td class="n">86.8%</td><td class="n">44.0</td><td class="n">11.1</td><td class="n pos">+32.9</td><td class="n">131</td><td class="n">61</td></tr><tr><td><span class="dot" style="background:#3ecf8e"></span>Broadcom <span class="dim">AVGO</span></td><td class="n">35.4</td><td class="n">+96.7%</td><td class="n">67.7%</td><td class="n">14.3</td><td class="n">0.9</td><td class="n pos">+13.3</td><td class="n">46</td><td class="n">51</td></tr><tr><td><span class="dot" style="background:#f97316"></span>Intel <span class="dim">INTC</span></td><td class="n">16.5</td><td class="n">+20.9%</td><td class="n">43.0%</td><td class="n">5.1</td><td class="n">4.0</td><td class="n pos">+1.1</td><td class="n">126</td><td class="n">23</td></tr><tr><td><span class="dot" style="background:#c792ea"></span>AMD <span class="dim">AMD</span></td><td class="n">13.4</td><td class="n">+44.7%</td><td class="n">53.9%</td><td class="n">1.2</td><td class="n">0.6</td><td class="n pos">+0.6</td><td class="n">169</td><td class="n">63</td></tr><tr><td><span class="dot" style="background:#38bdf8"></span>Applied Materials <span class="dim">AMAT</span></td><td class="n">10.4</td><td class="n">+53.1%</td><td class="n">50.4%</td><td class="n">3.3</td><td class="n">0.7</td><td class="n pos">+2.6</td><td class="n">122</td><td class="n">79</td></tr><tr><td><span class="dot" style="background:#fb7185"></span>Qualcomm <span class="dim">QCOM</span></td><td class="n">10.3</td><td class="n">-8.4%</td><td class="n">50.7%</td><td class="n">2.7</td><td class="n">0.9</td><td class="n pos">+1.8</td><td class="n">155</td><td class="n">24</td></tr><tr><td><span class="dot" style="background:#f472b6"></span>Lam Research <span class="dim">LRCX</span></td><td class="n">8.2</td><td class="n">+54.4%</td><td class="n">52.3%</td><td class="n">3.5</td><td class="n">0.3</td><td class="n pos">+3.2</td><td class="n">106</td><td class="n">63</td></tr><tr><td><span class="dot" style="background:#94a3b8"></span>Texas Instruments <span class="dim">TXN</span></td><td class="n">6.1</td><td class="n">+27.7%</td><td class="n">64.2%</td><td class="n">3.4</td><td class="n">0.5</td><td class="n pos">+3.0</td><td class="n">196</td><td class="n">39</td></tr><tr><td><span class="dot" style="background:#a3e635"></span>KLA <span class="dim">KLAC</span></td><td class="n">4.1</td><td class="n">+28.9%</td><td class="n">61.9%</td><td class="n">1.5</td><td class="n">0.2</td><td class="n pos">+1.3</td><td class="n">236</td><td class="n">68</td></tr></tbody></table>
+<p class="note">Fiscal quarter-ends differ (see the period-end column); aligned to 2026Q3 via period-end minus 45 days. '—' = no quarterly receivables.</p></div>
+
+<div class="sec"><h2>Reconciling with upstream: cloud capex × semis-chain revenue (both ends of the chain)</h2>
+<div class="sec" style="background:var(--card2)"><h2 style="margin-top:0">Fig 5 · TTM ratio & incremental conversion</h2>
+<div id="chart5" class="chart"></div>
+<p class="note">Blue = cloud capex (TTM) ÷ semis-chain revenue (TTM), % (right axis 0-100); purple = incremental conversion (seller revenue TTM increment ÷ buyer capex TTM increment). Read the trend, not single points.</p></div>
+<div class="sec" style="background:var(--card2);margin-top:10px"><h2 style="margin-top:0">Fig 6 · Both ends' YoY growth (%)</h2>
+<div id="chart6" class="chart"></div>
+<p class="note">The two YoY series correlate weakly (0.84): cloud spends first, semis book revenue 1-2 quarters later, and the bases differ — read the TTM-ratio trend, not which YoY is higher.</p></div>
+<table class="t"><thead><tr><th>Quarter</th><th class="n">Cloud capex (B)</th><th class="n">Semis rev (B)</th><th class="n">Cloud capex TTM</th><th class="n">Semis rev TTM</th><th class="n">TTM ratio</th><th class="n">Incremental conversion</th><th class="n">Cloud capex YoY</th><th class="n">Semis rev YoY</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">72.3</td><td class="n">115.2</td><td class="n">228</td><td class="n">404</td><td class="n">56.5%</td><td class="n">94.68</td><td class="n">+68.5%</td><td class="n">+31.9%</td></tr><tr><td>2025Q1</td><td class="n">71.9</td><td class="n">117.2</td><td class="n">256</td><td class="n">433</td><td class="n">59.1%</td><td class="n">104.13</td><td class="n">+62.3%</td><td class="n">+32.5%</td></tr><tr><td>2025Q2</td><td class="n">88.2</td><td class="n">123.0</td><td class="n">291</td><td class="n">461</td><td class="n">63.2%</td><td class="n">79.04</td><td class="n">+67.0%</td><td class="n">+29.4%</td></tr><tr><td>2025Q3</td><td class="n">97.3</td><td class="n">140.6</td><td class="n">330</td><td class="n">496</td><td class="n">66.5%</td><td class="n">91.50</td><td class="n">+65.3%</td><td class="n">+33.3%</td></tr><tr><td>2025Q4</td><td class="n">118.6</td><td class="n">157.4</td><td class="n">376</td><td class="n">538</td><td class="n">69.9%</td><td class="n">91.13</td><td class="n">+64.0%</td><td class="n">+36.6%</td></tr><tr><td>2026Q1</td><td class="n">129.8</td><td class="n">184.1</td><td class="n">434</td><td class="n">605</td><td class="n">71.7%</td><td class="n">115.70</td><td class="n">+80.5%</td><td class="n">+57.1%</td></tr><tr><td>2026Q2</td><td class="n">165.1</td><td class="n">229.8</td><td class="n">511</td><td class="n">712</td><td class="n">71.7%</td><td class="n">139.10</td><td class="n">+87.0%</td><td class="n">+86.9%</td></tr><tr><td>2026Q3</td><td class="n">201.9</td><td class="n">274.5</td><td class="n">615</td><td class="n">846</td><td class="n">72.8%</td><td class="n">128.01</td><td class="n">+107.6%</td><td class="n">+95.3%</td></tr></tbody></table>
+<p class="note">Cloud = MSFT/AMZN/GOOGL/META combined capex (same table as the AI cashflow page); TTM = last four quarters summed. A rising ratio = cloud spending concentrating in semiconductors.</p></div>
+
+<div class="sec"><h2>Cash conversion: is profit real money (against the 2021-22 cycle-top specimen)</h2>
+<div class="sec" style="background:var(--card2)"><h2 style="margin-top:0">Fig 7 · Cash conversion / FCF÷net income (TTM) & earnings moisture (single quarter, $ bn)</h2>
+<div id="chart7" class="chart"></div>
+<p class="note">Blue = cash conversion (OCF/net income, TTM; below 1 = profit parked in inventory/receivables); green = FCF/net income (TTM); bars = single-quarter moisture split into receivables (purple) and inventory (yellow).</p></div>
+<table class="t"><thead><tr><th>Quarter</th><th class="n">Revenue (B)</th><th class="n">Cash conversion</th><th class="n">FCF / net income</th><th class="n">AR increment (B)</th><th class="n">Inventory increment (B)</th><th class="n">Moisture (B)</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">115.2</td><td class="n ">1.44</td><td class="n ">0.98</td><td class="n">+5.1</td><td class="n">+3.2</td><td class="n neg">+8.2</td></tr><tr><td>2025Q1</td><td class="n">117.2</td><td class="n ">1.48</td><td class="n ">1.03</td><td class="n">-2.3</td><td class="n">+2.9</td><td class="n neg">+0.5</td></tr><tr><td>2025Q2</td><td class="n">123.0</td><td class="n ">1.34</td><td class="n ">0.95</td><td class="n">+6.4</td><td class="n">+3.2</td><td class="n neg">+9.6</td></tr><tr><td>2025Q3</td><td class="n">140.6</td><td class="n ">1.13</td><td class="n ">0.82</td><td class="n">+12.7</td><td class="n">+5.5</td><td class="n neg">+18.1</td></tr><tr><td>2025Q4</td><td class="n">157.4</td><td class="n ">1.13</td><td class="n ">0.87</td><td class="n">+4.6</td><td class="n">+3.0</td><td class="n neg">+7.6</td></tr><tr><td>2026Q1</td><td class="n">184.1</td><td class="n ">1.00</td><td class="n neg">0.80</td><td class="n">+14.2</td><td class="n">+7.8</td><td class="n neg">+22.1</td></tr><tr><td>2026Q2</td><td class="n">229.8</td><td class="n neg">0.93</td><td class="n neg">0.75</td><td class="n">+43.5</td><td class="n">+8.4</td><td class="n neg">+51.9</td></tr><tr><td>2026Q3</td><td class="n">274.5</td><td class="n neg">0.92</td><td class="n neg">0.75</td><td class="n">+35.9</td><td class="n">+16.1</td><td class="n neg">+52.0</td></tr></tbody></table>
+<p class="note">2022 specimen: cash conversion broke 1 in 2021Q4 (a year before revenue went negative), FCF/net income TTM bottomed at 0.51 (2022Q3; profit bottomed only in 2023), inventory YoY +50% vs revenue +1%. This cycle (2026Q3): cash conversion 0.92, moisture led by receivables. Watch rule: if any of the three deteriorates, open the 2022 comparison.</p></div>
+
+<div class="sec"><h2>Position in NDX (constituent fundamentals, as of 2026-06)</h2>
+<table class="t"><thead><tr><th>Quarter</th><th class="n">Semis share of market cap</th><th class="n">Semis share of net income</th><th class="n">Semis TTM PE</th><th class="n">Rest TTM PE</th><th class="n">Semis net income YoY</th><th class="n">Rest net income YoY</th></tr></thead><tbody><tr><td>2025-03</td><td class="n">20.5%</td><td class="n">15.7%</td><td class="n">41.4</td><td class="n">29.9</td><td class="n">+25.2%</td><td class="n">+16.8%</td></tr><tr><td>2025-06</td><td class="n">24.1%</td><td class="n">16.6%</td><td class="n">50.2</td><td class="n">31.5</td><td class="n">+39.5%</td><td class="n">+26.1%</td></tr><tr><td>2025-09</td><td class="n">25.6%</td><td class="n">19.7%</td><td class="n">46.8</td><td class="n">33.4</td><td class="n">+83.0%</td><td class="n">+24.5%</td></tr><tr><td>2025-12</td><td class="n">25.8%</td><td class="n">21.9%</td><td class="n">42.2</td><td class="n">34.0</td><td class="n">+86.2%</td><td class="n">+19.9%</td></tr><tr><td>2026-03</td><td class="n">26.4%</td><td class="n">24.6%</td><td class="n">31.3</td><td class="n">28.3</td><td class="n">+124.8%</td><td class="n">+28.4%</td></tr><tr><td>2026-06</td><td class="n">32.5%</td><td class="n">26.2%</td><td class="n">37.8</td><td class="n">27.8</td><td class="n">+142.9%</td><td class="n">+36.3%</td></tr></tbody></table>
+<p class="note">Basis: quarterly NDX constituent fundamentals (by disclosure date); semis chain = 18 names (10 + ASML/ARM + 6 EDA/analog/niche); ASML and ARM lack mcap/ni_ttm and stay out of the numerator. This table and the upper half's cashflow are not the same date: fundamentals to 2026-06-30, cashflow to 2026Q3.</p></div>
+
+<div class="sec"><h2>Data boundaries (stated first, to prevent misreads)</h2>
+<ul class="note">
+<li>Data from standard SEC XBRL concepts; quarterly values derived from single quarters or cumulative differences. <b>Upstream verified </b>(382 four-quarter-sum vs fiscal-year pairs, 0 mismatches).</li>
+<li>QCOM has only 8 quarters of receivables (scattered); AR aggregation uses names with data; KLAC/QCOM GP = revenue − COGS, LRCX COGS = revenue − GP; ASML (EUR, 20-F) and ARM (since 2022, no inventory) excluded.</li>
+<li><b>Not AI revenue</b>: companies report consolidated numbers including phones, autos, industrial and software (AVGO's VMware) — not directly AI spend or AI revenue.</li>
+<li>Segment splits, backlog and customer concentration are not in XBRL and not on this page; nor is capex guidance.</li>
+<li><b>The reconciliation is not a strict identity</b>: semis revenue also sells to phone/auto/industrial/storage customers, and cloud capex includes servers, land and buildings — the ratio and conversion read <b>trend and abrupt changes</b>, not an accounting identity.</li>
+<li><b>Conversion is stable only when increments are large</b>: in quarters where the cloud-capex TTM increment is near zero or negative (2022Q4, 2023Q1-Q3), conversion distorts (small denominator) — read direction on the chart.</li>
+<li>This page presents facts only and makes no buy/sell judgment.</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "rev": [65.1, 69.1, 72.8, 76.8, 67.8, 63.3, 69.4, 77.1, 87.3, 88.4, 95.0, 105.4, 115.2, 117.2, 123.0, 140.6, 157.4, 184.1, 229.8, 274.5], "gm": [53.2, 55.5, 56.0, 56.2, 50.8, 47.5, 51.0, 54.4, 55.7, 57.4, 57.0, 55.6, 59.0, 54.9, 57.8, 61.2, 63.4, 66.6, 69.3, 70.4]};
+const D2 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "ocf": [22.5, 28.6, 25.7, 26.0, 24.7, 14.1, 23.0, 28.1, 32.0, 28.7, 33.6, 40.8, 39.6, 47.0, 42.3, 53.8, 71.5, 83.5, 82.1, 127.3], "capex": [8.6, 7.4, 7.7, 13.1, 10.8, 12.0, 10.1, 10.0, 10.8, 9.9, 11.0, 12.8, 12.6, 13.0, 11.3, 12.9, 13.1, 14.7, 16.4, 23.7], "fcf": [13.9, 21.2, 17.9, 12.9, 13.9, 2.1, 12.8, 18.1, 21.2, 18.8, 22.6, 28.0, 27.0, 34.0, 31.0, 41.0, 58.4, 68.8, 65.7, 103.6]};
+const D3 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "series": [{"name": "Nvidia", "color": "#4a9eff", "data": [1.6, 2.5, 1.3, 2.8, 1.7, 2.7, 6.1, 7.1, 11.2, 15.0, 13.5, 16.8, 15.6, 26.2, 13.5, 22.1, 34.9, 48.6, 21.4, 43.8]}, {"name": "Broadcom", "color": "#3ecf8e", "data": [3.4, 3.4, 3.5, 3.4, 3.9, 4.4, 4.6, 4.7, 4.7, 4.4, 4.8, 5.5, 6.0, 6.4, 7.0, 7.5, 8.0, 10.3, 13.7, 13.3]}, {"name": "AMD", "color": "#c792ea", "data": [0.8, 0.9, 0.8, 0.7, 0.4, 0.3, 0.3, 0.3, 0.2, 0.4, 0.4, 0.5, 1.1, 0.7, 1.7, 1.9, 2.4, 2.6, 1.6, 0.6]}, {"name": "Micron", "color": "#ffb300", "data": [0.0, 1.3, 1.9, 0.7, -1.5, -1.9, -1.5, -1.2, -0.4, -0.2, 0.4, 0.3, 0.0, -0.1, 1.7, 0.1, 3.0, 5.5, 17.6, 32.9]}, {"name": "Applied Materials", "color": "#38bdf8", "data": [1.0, 1.5, 0.9, 2.5, 2.0, 2.0, 2.3, 1.2, 2.1, 1.1, 2.1, 2.2, 0.5, 1.1, 2.0, 2.0, 1.0, 0.2, 2.3, 2.6]}, {"name": "Lam Research", "color": "#f472b6", "data": [1.1, 1.3, 0.3, 1.3, 1.0, 1.6, 1.0, 0.9, 1.3, 1.3, 0.8, 1.5, 0.6, 1.0, 2.4, 1.6, 1.2, 0.8, 1.3, 3.2]}, {"name": "KLA", "color": "#a3e635", "data": [0.6, 0.4, 0.8, 0.7, 0.6, 0.9, 0.9, 0.8, 0.5, 0.8, 0.8, 0.9, 0.8, 1.0, 1.1, 1.1, 1.3, 0.6, 0.8, 1.3]}, {"name": "Qualcomm", "color": "#fb7185", "data": [2.4, 2.9, 0.6, 1.5, 2.7, 1.0, 2.4, 3.8, 2.7, 3.4, 2.7, 2.4, 4.3, 2.3, 2.6, 3.6, 4.4, 1.9, 0.5, 1.8]}, {"name": "Texas Instruments", "color": "#94a3b8", "data": [1.5, 1.7, 1.9, 1.1, 1.1, 0.2, -0.0, 0.4, 0.8, -0.2, 0.5, 0.4, 0.8, -0.3, 0.6, 1.0, 1.3, 0.8, 2.2, 3.0]}, {"name": "Intel", "color": "#f97316", "data": [1.4, 5.2, 5.9, -1.8, 2.0, -9.2, -3.1, 0.1, -2.1, -7.2, -3.4, -2.4, -2.7, -4.4, -1.5, 0.1, 0.8, -2.5, 4.5, 1.1]}]};
+const D4 = {"x": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "inv": [91.0, 94.0, 95.8, 99.9, 151.3, 152.2, 146.8, 141.7, 127.7, 134.1, 125.4, 115.0, 120.1, 112.2, 120.0, 123.2, 121.3, 125.2, 120.1, 122.2], "ar": [43.2, 43.6, 44.6, 49.4, 50.3, 50.3, 47.0, 41.6, 43.1, 47.0, 46.6, 46.1, 51.4, 48.1, 50.5, 48.7, 50.0, 49.3, 56.9, 57.5]};
+const D5 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "ratio": [null, null, null, 40.6, 42.1, 43.5, 45.0, 48.7, 50.8, 51.6, 51.7, 49.5, 48.9, 50.9, 52.9, 56.5, 59.1, 63.2, 66.5, 69.9, 71.7, 71.7, 72.8], "conv": [null, null, null, null, 162.1, 161.8, 146.1, 23.2, -191.0, -483.1, 101.9, 530.7, 242.5, 131.8, 129.1, 94.7, 104.1, 79.0, 91.5, 91.1, 115.7, 139.1, 128.0], "capYoY": [null, null, null, null, 53.4, 57.0, 46.0, 43.2, 9.9, 2.1, 1.0, 9.4, 30.5, 58.1, 59.3, 68.5, 62.3, 67.0, 65.3, 64.0, 80.5, 87.0, 107.6], "revYoY": [null, null, null, null, 33.7, 35.9, 28.1, 4.2, -8.4, -4.6, 0.5, 28.8, 39.7, 36.9, 36.7, 31.9, 32.5, 29.4, 33.3, 36.6, 57.1, 86.9, 95.3]};
+const D6 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "occ": [null, null, null, 1.61, 1.6, 1.35, 1.29, 1.34, 1.38, 1.52, 1.67, 1.5, 1.36, 1.41, 1.59, 1.44, 1.48, 1.34, 1.13, 1.13, 1.0, 0.93, 0.92], "fni": [null, null, null, 1.05, 1.1, 0.92, 0.83, 0.84, 0.71, 0.72, 0.87, 0.84, 0.86, 0.93, 1.07, 0.98, 1.03, 0.95, 0.82, 0.87, 0.8, 0.75, 0.75], "water_ar": [null, 0.2, 2.7, -1.3, 2.1, 6.4, 0.2, -3.6, -2.4, 1.6, 3.8, 1.4, 4.1, 3.0, 9.6, 5.1, -2.3, 6.4, 12.7, 4.6, 14.2, 43.5, 35.9], "water_inv": [null, 1.9, 0.7, -0.0, 1.3, 1.9, 3.2, 18.6, 0.1, -0.8, -0.0, -0.5, 1.2, 0.8, 2.9, 3.2, 2.9, 3.2, 5.5, 3.0, 7.8, 8.4, 16.1]};
+
+function draw1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:[' revenue','Gross margin']},
+    grid: {left:60, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'%', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:' revenue', type:'bar', data:D1.rev, itemStyle:{color:'#4a9eff'}},
+      {name:'Gross margin', type:'line', yAxisIndex:1, data:D1.gm, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['OCF','Capex','FCF']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'OCF', type:'bar', data:D2.ocf, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex', type:'bar', data:D2.capex, itemStyle:{color:'#ffb300'}},
+      {name:'FCF', type:'line', data:D2.fcf, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:D3.series.map(s=>s.name)},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: D3.series.map(s=>({name:s.name, type:'line', data:s.data, itemStyle:{color:s.color}, lineStyle:{width:2}})),
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw4(){
+  const el = document.getElementById('chart4'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['Inventory days','Receivable days']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D4.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:' days', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: [
+      {name:'Inventory days', type:'line', data:D4.inv, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'Receivable days', type:'line', data:D4.ar, itemStyle:{color:'#c792ea'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+draw1(); draw2(); draw3(); draw4();
+function draw5(){
+  const el = document.getElementById('chart5'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['TTM ratio','Incremental conversion']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D5.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'conversion %', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'TTM ratio', type:'line', data:D5.ratio, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'Incremental conversion', type:'line', yAxisIndex:1, data:D5.conv, itemStyle:{color:'#c792ea'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw6(){
+  const el = document.getElementById('chart6'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['Cloud capex YoY','Semis rev YoY']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D5.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'Cloud capex YoY', type:'line', data:D5.capYoY, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'Semis rev YoY', type:'line', data:D5.revYoY, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw7(){
+  const el = document.getElementById('chart7'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['Cash conversion','FCF / net income','AR increment','Inventory increment']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D6.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'x', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'$ bn', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'Cash conversion', type:'line', data:D6.occ, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2},
+        markLine:{symbol:'none', label:{color:'#ff7a8a'}, data:[{yAxis:1, name:'1.0', lineStyle:{color:'#ff7a8a', type:'dashed'}}]}},
+      {name:'FCF / net income', type:'line', data:D6.fni, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+      {name:'AR increment', type:'bar', yAxisIndex:1, data:D6.water_ar, itemStyle:{color:'#c792ea'}},
+      {name:'Inventory increment', type:'bar', yAxisIndex:1, data:D6.water_inv, itemStyle:{color:'#ffb300'}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+draw5(); draw6(); draw7();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

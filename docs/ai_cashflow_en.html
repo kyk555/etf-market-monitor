@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI cashflow ledger · NDX Big-4</title>
+<script src="echarts.min.js"></script>
+<style>
+:root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:26px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+.card .k{font-size:12px;color:var(--muted)}
+.card .s{font-size:12px;color:var(--dim,#6b7686)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.sec h2{font-size:15px;color:var(--teal);margin:0 0 8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.t th.n{text-align:right}
+table.t td{border-bottom:1px solid #263140;padding:4px 6px}
+a{color:var(--teal)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dim{color:var(--muted);font-size:12px}
+.chart{width:100%;height:300px}
+.note{color:var(--muted);font-size:12.5px}
+.note li{margin:2px 0}
+</style></head>
+<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro Quadrant</a><a href="ai_chain_en.html" style="color:#8b929c;text-decoration:none">AI Chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Tops & Bottoms</a><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="ai_cashflow.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI cashflow ledger · NDX Big-4</h1>
+<p class="lead">Microsoft · Amazon · Alphabet · Meta ｜ Quarter OCF / Capex / FCF ｜ Data source SEC companyfacts（XBRL）｜ as of 2026-09-30 ｜ read-only, not investment advice</p>
+<p class="note">AI industry chain: <b>Upstream · cloud (this page)</b> → <a href="ai_semis_en.html">Midstream · 10 semiconductors</a> → <a href="ai_power_en.html">Downstream · 4 power names</a>  | Overview: <a href="ai_chain_en.html">AI industry chain</a>  | Same-series valuation line: <a href="ai_valuation_en.html">AI valuation & expectation gap · NDX 100</a></p>
+
+<div class="sec"><h2>What this page does (one sentence)</h2>
+<p>Microsoft, Amazon, Alphabet and Meta are spending unprecedented money on AI (GPUs, data centers). This page lines up the four names' quarterly <b>operating cashflow (OCF)</b> & <b>capital expenditure (capex)</b> side by side, answering one question: <b>is this spending paid from money they earned, or from money they borrowed?</b></p>
+<p>The two lines on the chart say it all: <b>OCF keeps up with capex → self-funding</b>；<b>Capex exceeds OCF (a positive funding gap) → debt and finance leases carry it</b>. This is the first layer of evidence on whether NDX earnings can cash out — plainly: <b>are they spending faster than they earn?</b></p>
+<p class="note">This page presents facts only, with no buy/sell conclusions; every number traces back to the original SEC filings (XBRL).</p></div>
+
+<div class="cards"><div class="card"><div class="v">677B</div><div class="k">Last four quarters, total OCF</div><div class="s">YoY +26.1%</div></div><div class="card"><div class="v">615B</div><div class="k">Last four quarters, total capex</div><div class="s">YoY +86.6%</div></div><div class="card"><div class="v">+61B</div><div class="k">Last four quarters, total FCF</div><div class="s">OCF − Capex</div></div><div class="card"><div class="v">-26B</div><div class="k">Latest quarter (2026-09) FCF</div><div class="s">OCF 175B / Capex 202B</div></div><div class="card"><div class="v">-97.2pp</div><div class="k">Latest-quarter scissors gap (OCF YoY − capex YoY)</div><div class="s">OCF +10.4% / Capex +107.6%</div></div></div>
+
+<div class="sec"><h2>Glossary (plain words)</h2>
+<table class="t"><thead><tr><th style="width:180px">Term</th><th>What it means</th></tr></thead><tbody>
+<tr><td>OCF · operating cashflow</td><td>Cash the core business actually collects (subscriptions, cloud, retail receipts minus payments to staff and suppliers). More real than net income, which deducts a non-cash depreciation charge.</td></tr>
+<tr><td>Capex · capital expenditure</td><td>Money for long-lived assets: data centers, land, servers, GPUs. One big outlay, but the income statement only depreciates it gradually.</td></tr>
+<tr><td>FCF · free cashflow</td><td>OCF − capex: what remains for dividends, buybacks and debt after investment. Negative = money must come from outside.</td></tr>
+<tr><td>Funding gap</td><td>Capex − OCF. Positive = operating cash doesn't cover investment — bonds, finance leases or equity fill the gap; negative = surplus.</td></tr>
+<tr><td>Scissors gap</td><td>OCF YoY − capex YoY (percentage points). Positive = earnings growing faster than spending (self-funding improving); negative = spending outpacing earnings (the gap widening).</td></tr>
+<tr><td>New finance leases</td><td>Equipment/facilities added via finance leases: borrowing to buy assets in substance, but the cash never touches the capex line (disclosed in financing notes).</td></tr>
+<tr><td>D&A · depreciation & amortization</td><td>The non-cash charge that spreads past purchases into costs over years. Today's capex becomes future years' depreciation pressing on profit.</td></tr>
+<tr><td>RPO · remaining performance obligations</td><td>Contracted but not-yet-recognized revenue. It converts to revenue over time — visibility into future income.</td></tr>
+<tr><td>TTM</td><td>Last four quarters summed (rolling twelve months).</td></tr>
+<tr><td>XBRL / SEC companyfacts</td><td>The SEC requires listed companies to file in a standard machine-readable format; every number on this page comes from that official library — not second-hand reposts.</td></tr>
+</tbody></table></div>
+
+
+<div class="sec"><h2>Reading the latest data</h2>
+<ul>
+<li><b>The Big-4's combined FCF turns negative for the first time</b>: latest quarter (2026-09) free cashflow is -26.4B, -15.1% of OCF; in the sample (39 complete four-name quarters since 2016-12) this is the only negative-FCF quarter (2026-09).</li>
+<li><b>Spending outpaced earning by an order of magnitude</b>: latest-quarter capex YoY +107.6% (2nd highest in the sample), OCF YoY +10.4%, scissors gap -97.2pp (2nd lowest; the record low -98.9pp).</li>
+<li><b>Last-four-quarter FCF down to 61B</b>: the prior four quarters were 207B → the latest four 61B (-70%); OCF's last-four-quarter YoY averages +27.1%, but the latest single quarter slowed to +10.4% (prior +33.7%) — a clear single-quarter deceleration.</li>
+<li><b>By name</b>: latest-quarter FCF positive only for Microsoft +19B; negative for Amazon -35B, Alphabet -9B, Meta -1B. Amazon is chronically negative (15 of 39 sample quarters); Alphabet 2 and Meta 1 — these two turned negative only in this cycle.</li>
+<li><b>The 2018 comparison</b>: the last scissors gap near -100pp was 2018-03 (-98.9pp): that quarter still ran a 45.9% FCF ratio, and the next quarter OCF YoY recovered to +49.3% with FCF ratio back to 54.2%. This time the FCF ratio is -15.1% with OCF YoY +10.4% — a similar gap on a thinner base; whether it recovers like 2018 depends on OCF growth.</li>
+<li><b>Circumstantial evidence</b>: new finance leases totaled 8.7B in the latest quarter (bypassing the capex line but still borrowing to buy assets); RPO stands at Microsoft 683B and Alphabet 568B — future-revenue visibility intact, but only these two disclose it.</li>
+</ul></div>
+
+<div class="sec"><h2>Risk notes</h2>
+<ul>
+<li><b>Not a precise AI-spend figure</b>: OCF / capex are the four groups' consolidated figures including ads, e-commerce and software — non-AI businesses; capex also covers non-AI uses (land, offices) — not directly AI spend.</li>
+<li><b>single quarters are seasonal</b>: calendar Q4 is usually high on both OCF and capex — don't extrapolate a single quarter; last four quarters summed is steadier.</li>
+<li><b>The capex bill comes later</b>: today's capex becomes 2-4 years of depreciation pressing margins; Microsoft quarterly D&A is missing (custom tag) so the depreciation pace is incomplete.</li>
+<li><b>A persistent gap → debt markets</b>: if the scissors gap stays negative, debt, finance leases or buyback pauses follow; new finance leases bypass the capex line — the real funding need is bigger than book capex.</li>
+<li><b>YoY has base traps</b>: 2025-09's OCF YoY +37.6% and capex YoY +65.3% inflated this year's base; single-quarter YoY gets amplified or shrunk by bases.</li>
+<li><b>Sample gaps</b>: RPO only Microsoft/Alphabet (Amazon stopped 2020-06, Meta does not disclose); new leases missing for Meta — don't extrapolate 4 names from 2.</li>
+<li><b>Data gets revised</b>：Quarterly values come from XBRL cumulative differencing, taking the latest filing; company restatements rewrite history; upstream verified 76 four-quarter-sum vs fiscal-year pairs (0 mismatches) — no guarantee against future revisions.</li>
+<li>This page presents facts only and makes no buy/sell judgment.</li>
+</ul></div>
+
+
+<div class="sec"><h2>Fig 1 · Big-4 combined：OCF  &  Capex（$ bn，last 20 quarters）</h2>
+<div id="chart1" class="chart"></div>
+<p class="note">Bars = adjusted operating cashflow (OCF) & capital expenditure (capex); line = FCF (OCF − capex). Quarterly values restored from cumulative differencing — see notes.md.</p></div>
+
+<div class="sec"><h2>Fig 2 · YoY scissors gap: OCF YoY − capex YoY (pp)</h2>
+<div id="chart2" class="chart"></div>
+<p class="note">Positive = operating cashflow outpacing capex (self-funding improving)；negative = capex outpacing it (the gap widening).</p></div>
+
+<div class="sec"><h2>Fig 3 · By name FCF（$ bn，last 20 quarters）</h2>
+<div id="chart3" class="chart"></div></div>
+
+<div class="sec"><h2>Table 1 · Last 8 quarters combined ($ bn)</h2><table class="t"><thead><tr><th>Quarter</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">OCF YoY</th><th class="n">Capex YoY</th><th class="n">Scissors gap</th></tr></thead><tbody><tr><td>2024-12</td><td class="n">135.0</td><td class="n">72.3</td><td class="n pos">+62.7</td><td class="n">+35.5%</td><td class="n">+68.5%</td><td class="n neg">-33.0pp</td></tr><tr><td>2025-03</td><td class="n">114.2</td><td class="n">71.9</td><td class="n pos">+42.3</td><td class="n">+15.4%</td><td class="n">+62.3%</td><td class="n neg">-47.0pp</td></tr><tr><td>2025-06</td><td class="n">128.5</td><td class="n">88.2</td><td class="n pos">+40.2</td><td class="n">+18.4%</td><td class="n">+67.0%</td><td class="n neg">-48.5pp</td></tr><tr><td>2025-09</td><td class="n">159.0</td><td class="n">97.3</td><td class="n pos">+61.7</td><td class="n">+37.6%</td><td class="n">+65.3%</td><td class="n neg">-27.7pp</td></tr><tr><td>2025-12</td><td class="n">178.8</td><td class="n">118.6</td><td class="n pos">+60.2</td><td class="n">+32.4%</td><td class="n">+64.0%</td><td class="n neg">-31.6pp</td></tr><tr><td>2026-03</td><td class="n">150.7</td><td class="n">129.8</td><td class="n pos">+21.0</td><td class="n">+31.9%</td><td class="n">+80.5%</td><td class="n neg">-48.5pp</td></tr><tr><td>2026-06</td><td class="n">171.8</td><td class="n">165.1</td><td class="n pos">+6.7</td><td class="n">+33.7%</td><td class="n">+87.0%</td><td class="n neg">-53.3pp</td></tr><tr><td>2026-09</td><td class="n">175.5</td><td class="n">201.9</td><td class="n neg">-26.4</td><td class="n">+10.4%</td><td class="n">+107.6%</td><td class="n neg">-97.2pp</td></tr></tbody></table>
+<p class="note">Basis: only quarters with all four names count (39 complete quarters).「Scissors gap」= OCF YoY − Capex YoY。</p></div>
+
+<div class="sec"><h2>table 2 · latest quarter（2026-09）By name</h2><table class="t"><thead><tr><th>Company</th><th class="n">OCF(B)</th><th class="n">Capex(B)</th><th class="n">FCF(B)</th><th class="n">OCF YoY</th><th class="n">Capex YoY</th></tr></thead><tbody><tr><td><span class="dot" style="background:#4a9eff"></span>Microsoft <span class="dim">MSFT</span></td><td class="n">58</td><td class="n">39</td><td class="n pos">+19</td><td class="n">+28.7%</td><td class="n">+103.0%</td></tr><tr><td><span class="dot" style="background:#ffb300"></span>Amazon <span class="dim">AMZN</span></td><td class="n">42</td><td class="n">77</td><td class="n neg">-35</td><td class="n">+19.4%</td><td class="n">+120.1%</td></tr><tr><td><span class="dot" style="background:#3ecf8e"></span>Alphabet <span class="dim">GOOGL</span></td><td class="n">42</td><td class="n">51</td><td class="n neg">-9</td><td class="n">-12.6%</td><td class="n">+114.4%</td></tr><tr><td><span class="dot" style="background:#c792ea"></span>Meta <span class="dim">META</span></td><td class="n">33</td><td class="n">34</td><td class="n neg">-1</td><td class="n">+9.3%</td><td class="n">+80.3%</td></tr></tbody></table>
+<p class="note">Latest quarter is 2026-09-30 (filing dates differ by company — see the disclosure-date column in the quarter table).</p></div>
+
+<div class="sec"><h2>Data boundaries (stated first, to prevent misreads)</h2>
+<ul class="note">
+<li>Data from standard SEC XBRL concepts; quarterly values derived from single quarters or cumulative differences. <b>upstream verified annually</b>(four-quarter-sum vs fiscal-year: 0 mismatches).</li>
+<li>D&A：MSFT Quartermissing（custom tag）；GOOGL only from  2023 onward、RPO：MSFT/GOOGL available；AMZN stopped 2020-06；META does not disclose.</li>
+<li><b>Not AI revenue</b>：OCF/Capex are group-level figures — the cloud segment is not broken out OCF/Capex。Capex 含非 AI uses — not directly  AI spend.</li>
+<li>「Capex guidance」absent from XBRL，not on this page；「Consensus」not wired.</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"], "ocf": [79.6, 61.8, 65.2, 67.6, 78.5, 66.7, 91.2, 102.9, 99.6, 99.0, 108.5, 115.6, 135.0, 114.2, 128.5, 159.0, 178.8, 150.7, 171.8, 175.5], "capex": [36.6, 35.5, 37.0, 39.3, 39.3, 33.9, 33.4, 36.9, 42.9, 44.3, 52.9, 58.9, 72.3, 71.9, 88.2, 97.3, 118.6, 129.8, 165.1, 201.9], "fcf": [43.0, 26.3, 28.2, 28.3, 39.2, 32.8, 57.8, 65.9, 56.7, 54.7, 55.6, 56.7, 62.7, 42.3, 40.2, 61.7, 60.2, 21.0, 6.7, -26.4]};
+const D2 = {"x": ["2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"], "ocf_yoy": [-0.1, 6.7, -7.6, -5.4, -1.4, 8.0, 39.9, 52.1, 27.0, 48.3, 18.9, 12.4, 35.5, 15.4, 18.4, 37.6, 32.4, 31.9, 33.7, 10.4], "capex_yoy": [25.6, 29.6, 19.8, 20.1, 7.3, -4.5, -9.7, -6.0, 9.4, 30.5, 58.1, 59.3, 68.5, 62.3, 67.0, 65.3, 64.0, 80.5, 87.0, 107.6], "sci": [-25.6, -22.9, -27.4, -25.5, -8.7, 12.5, 49.5, 58.1, 17.6, 17.8, -39.2, -47.0, -33.0, -47.0, -48.5, -27.7, -31.6, -48.5, -53.3, -97.2]};
+const D3 = {"x": ["2021-12", "2022-03", "2022-06", "2022-09", "2022-12", "2023-03", "2023-06", "2023-09", "2023-12", "2024-03", "2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"], "series": [{"name": "Microsoft", "color": "#4a9eff", "data": [8.6, 20.0, 17.8, 16.9, 4.9, 17.8, 19.8, 20.7, 9.1, 21.0, 23.3, 19.3, 6.5, 20.3, 25.6, 25.7, 5.9, 15.8, 19.6, 18.6]}, {"name": "Amazon", "color": "#ffb300", "data": [3.2, -17.7, -6.8, -5.0, 12.6, -9.4, 5.0, 8.7, 27.9, 4.1, 7.7, 3.4, 17.8, -8.0, 0.3, 0.4, 14.9, -18.2, -8.8, -34.8]}, {"name": "Alphabet", "color": "#3ecf8e", "data": [18.6, 15.3, 12.6, 16.1, 16.0, 17.2, 21.8, 22.6, 7.9, 16.8, 13.5, 17.6, 24.8, 19.0, 5.3, 24.5, 24.6, 10.1, -5.9, -9.1]}, {"name": "Meta", "color": "#c792ea", "data": [12.7, 8.6, 4.6, 0.3, 5.7, 7.2, 11.2, 13.9, 11.8, 12.8, 11.2, 16.5, 13.6, 11.1, 9.0, 11.2, 14.8, 13.2, 1.7, -1.2]}]};
+
+function draw1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['OCF','Capex','FCF']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'OCF', type:'bar', data:D1.ocf, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex', type:'bar', data:D1.capex, itemStyle:{color:'#ffb300'}},
+      {name:'FCF', type:'line', data:D1.fcf, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'pp', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: [
+      {name:'OCF YoY', type:'line', data:D2.ocf_yoy, itemStyle:{color:'#4a9eff'}},
+      {name:'Capex YoY', type:'line', data:D2.capex_yoy, itemStyle:{color:'#ffb300'}},
+      {name:'Scissors gap', type:'bar', data:D2.sci, itemStyle:{color:'#c792ea'}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:D3.series.map(s=>s.name)},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    series: D3.series.map(s=>({name:s.name, type:'line', data:s.data, itemStyle:{color:s.color}, lineStyle:{width:2}})),
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+draw1(); draw2(); draw3();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>

@@ -1,4 +1,9 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script src="echarts.min.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "AI value-chain — cloud capex vs semiconductor revenue vs power revenue", "description": "Three-stage reconciliation of the AI value chain from SEC filings: 4 hyperscalers' capex (2008+), 10 semiconductor suppliers' revenue and 4 power producers' revenue (2020+), aligned on calendar quarters, XBRL-traceable. Frozen snapshot.", "url": "https://kyk555.github.io/etf-market-monitor/ai_chain_en.html", "license": "https://creativecommons.org/licenses/by/4.0/"}</script><title>AI value-chain — capex vs revenue, three stages</title><style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI industry chain overview · Cloud → Semis → Power</title>
+<script src="echarts.min.js"></script>
+<style>
 :root{--bg:#111827;--card:#1f2937;--card2:#18212f;--line:#374151;--ink:#f3f4f6;--text:#d1d5db;--muted:#9ca3af;--teal:#2dd4bf;--green:#3ecf8e;--amber:#ffb300;--red:#ff7a8a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
@@ -24,4 +29,146 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .chart{width:100%;height:300px}
 .note{color:var(--muted);font-size:12.5px}
 .note li{margin:2px 0}
-</style></head><nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro Quadrant</a><a href="ai_chain_en.html" style="color:#fab219;font-weight:700;text-decoration:none">AI Chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Tops & Bottoms</a><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="ai_chain.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — pipeline refreshes live in production; public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational · not investment advice.</div><div style="max-width:1180px;margin:0 auto;padding:10px 36px;font-family:system-ui,sans-serif"><div class="brand" style="display:flex;justify-content:space-between;border-bottom:1px solid #2a2e35;padding-bottom:14px"><div class="b" style="color:#fab219;font-weight:700;letter-spacing:2px">ETF MARKET MONITOR</div><nav style="font-size:12.5px"><a href="ai_chain.html" style="color:#8b929c;text-decoration:none">中文完整版（full dashboard）</a></nav></div><h1 style="color:#eef0f3;font-size:26px;margin:18px 0 6px;font-family:system-ui,sans-serif">AI value-chain — capex vs revenue, three stages</h1><div class="asof" style="color:#8b929c;font-size:13px;margin-bottom:18px">upstream buyers fund the chain; midstream suppliers book it; downstream power sells the electricity it draws — do the three stages tell the same story? · calendar-quarter alignment</div><div class="cards"><div class="card"><div class="k">Stage 1 · cloud capex</div><div class="v">$202B</div><div class="s">4 buyers, ▲ +108% YoY · 2026Q3</div></div><div class="card"><div class="k">Stage 2 · semis revenue</div><div class="v">$248B</div><div class="s">10 suppliers, ▲ +92% YoY · 2026Q3</div></div><div class="card"><div class="k">Stage 3 · power revenue</div><div class="v">$17B</div><div class="s">4 IPPs, ▼ -12% YoY · 2026Q3</div></div><div class="card"><div class="k">Buyer–seller spread</div><div class="v"><b>+15pp</b></div><div class="s">capex YoY − semis revenue YoY — the reconciliation gap</div></div></div><h2 style="color:#eef0f3;font-size:16px;margin:26px 0 8px;font-family:system-ui,sans-serif">The three stages, quarterly ($B) — interactive zoom</h2><div class="chart"><div id="ai-en" class="echart" style="width:100%;height:380px"></div><script>window.addEventListener('load',function(){var el=document.getElementById('ai-en');var ch=echarts.init(el);ch.setOption({"backgroundColor": "transparent", "animation": false, "grid": {"left": 60, "right": 24, "top": 40, "bottom": 50}, "legend": {"top": 4, "textStyle": {"color": "#d6d9de"}, "data": ["cloud capex", "semis revenue", "power revenue"]}, "tooltip": {"trigger": "axis", "backgroundColor": "#1d2026", "borderColor": "#2a2e35", "textStyle": {"color": "#d6d9de"}}, "dataZoom": [{"type": "inside"}, {"type": "slider", "height": 16, "bottom": 8}], "xAxis": {"type": "category", "data": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "axisLabel": {"color": "#8b929c", "interval": 3}}, "yAxis": {"type": "value", "scale": true, "axisLabel": {"color": "#8b929c"}, "splitLine": {"lineStyle": {"color": "#2a2e35"}}}, "color": ["#fab219", "#7ee787", "#7ea6d9"], "series": [{"name": "cloud capex", "type": "line", "data": [20.1, 20.8, 25.1, 29.1, 27.4, 30.9, 32.7, 36.6, 35.5, 37.0, 39.3, 39.3, 33.9, 33.4, 36.9, 42.9, 44.3, 52.9, 58.9, 72.3, 71.9, 88.2, 97.3, 118.6, 129.8, 165.1, 201.9], "showSymbol": false, "lineStyle": {"width": 2}}, {"name": "semis revenue", "type": "line", "data": [52.0, 52.3, 58.2, 62.3, 64.0, 67.5, 71.6, 75.8, 57.7, 79.5, 73.7, 83.1, 45.4, 61.9, 90.1, 80.7, 84.0, 90.3, 99.1, 109.9, 112.4, 119.2, 128.8, 144.7, 166.8, 206.6, 247.8], "showSymbol": false, "lineStyle": {"width": 2}}, {"name": "power revenue", "type": "line", "data": [4.9, 4.7, 6.4, 4.6, 16.9, 12.0, 14.0, 15.9, 16.6, 14.3, 19.7, 19.1, 19.7, 15.0, 18.8, 15.7, 17.1, 16.3, 20.5, 16.6, 20.0, 17.5, 19.9, 19.2, 28.6, 19.9, 17.5], "showSymbol": false, "lineStyle": {"width": 2}}]});window.addEventListener('resize',function(){ch.resize();});});</script></div><h2 style="color:#eef0f3;font-size:16px;margin:26px 0 8px;font-family:system-ui,sans-serif">Per-company detail (latest 4 quarters)</h2><div class="two"><div><div class="method" style="background:#1d2026;border:1px solid #2a2e35;border-left:3px solid #fab219;border-radius:8px;padding:12px 16px;color:#8b929c;font-size:12.5px;line-height:1.7"><b>Stage 1 — cloud buyers' capex</b> (from cash-flow statements)</div><table class="evt"><tr><th>quarter</th><th>Meta</th><th>Amazon</th><th>Microsoft</th><th>Alphabet</th><th>Total</th></tr><tr><td style="color:#8b929c">2026Q3</td><td>33.9</td><td>77.3</td><td>39.4</td><td>51.4</td><td><b>201.9</b></td></tr><tr><td style="color:#8b929c">2026Q2</td><td>30.1</td><td>54.2</td><td>35.8</td><td>44.9</td><td><b>165.1</b></td></tr><tr><td style="color:#8b929c">2026Q1</td><td>19.0</td><td>44.2</td><td>30.9</td><td>35.7</td><td><b>129.8</b></td></tr><tr><td style="color:#8b929c">2025Q4</td><td>21.4</td><td>39.5</td><td>29.9</td><td>27.9</td><td><b>118.6</b></td></tr></table></div><div><div class="method" style="background:#1d2026;border:1px solid #2a2e35;border-left:3px solid #fab219;border-radius:8px;padding:12px 16px;color:#8b929c;font-size:12.5px;line-height:1.7"><b>Stage 2 — semis revenue</b> / <b>Stage 3 — power revenue</b></div><table class="evt"><tr><th>quarter</th><th>AMD</th><th>Broadcom</th><th>Applied Materials</th><th>Texas Instruments</th><th>Lam Research</th><th>KLA</th><th>Micron</th><th>NVIDIA</th><th>Intel</th><th>Qualcomm</th><th>Total</th></tr><tr><td style="color:#8b929c">2026Q3</td><td>13.4</td><td>29.6</td><td>9.1</td><td>6.1</td><td>8.2</td><td>4.1</td><td>54.2</td><td>96.2</td><td>16.5</td><td>10.3</td><td><b>247.8</b></td></tr><tr><td style="color:#8b929c">2026Q2</td><td>11.5</td><td>22.2</td><td>7.9</td><td>5.5</td><td>6.7</td><td>3.7</td><td>41.5</td><td>81.6</td><td>16.1</td><td>9.9</td><td><b>206.6</b></td></tr><tr><td style="color:#8b929c">2026Q1</td><td>10.3</td><td>19.3</td><td>7.0</td><td>4.8</td><td>5.8</td><td>3.4</td><td>23.9</td><td>68.1</td><td>13.6</td><td>10.6</td><td><b>166.8</b></td></tr><tr><td style="color:#8b929c">2025Q4</td><td>10.3</td><td>18.0</td><td>6.8</td><td>4.4</td><td>5.3</td><td>3.3</td><td>13.6</td><td>57.0</td><td>13.7</td><td>12.3</td><td><b>144.7</b></td></tr></table><h2 style="color:#eef0f3;font-size:16px;margin:26px 0 8px;font-family:system-ui,sans-serif">Data files &amp; traceability</h2><div class="method" style="background:#1d2026;border:1px solid #2a2e35;border-left:3px solid #fab219;border-radius:8px;padding:12px 16px;color:#8b929c;font-size:12.5px;line-height:1.7">data/ai_chain/*.csv — every row carries its XBRL item, disclosure date and fiscal period, so any number can be traced back to its filing. The full compiled dataset ships frozen; live updates are part of the delivered service.</div></div></div><div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot built from public official statistics and public SEC filings. Describes the past; implements no strategy; not investment advice. Part of github.com/kyk555/etf-market-monitor.</div></body></html>
+</style></head>
+<nav id="sitenav" style="display:flex;gap:16px;font-size:12.5px;align-items:center;flex-wrap:wrap;margin-left:auto"><a href="macro_en.html" style="color:#8b929c;text-decoration:none">Macro Quadrant</a><a href="ai_chain_en.html" style="color:#fab219;font-weight:700;text-decoration:none">AI Chain</a><a href="tops_bottoms_en.html" style="color:#8b929c;text-decoration:none">Tops & Bottoms</a><a href="index.html" style="color:#8b929c;text-decoration:none">Nasdaq portrait</a><a href="qqq.html" style="color:#8b929c;text-decoration:none">QQQ panel</a><a href="qqq_report.html" style="color:#8b929c;text-decoration:none">Honest report</a><a href="compare.html" style="color:#8b929c;text-decoration:none">Comparison</a><a href="ai_chain.html" style="color:#fab219;border:1px solid #fab219;border-radius:4px;padding:1px 8px;text-decoration:none">中文</a></nav><div style="max-width:1180px;margin:0 auto;padding:6px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px">English overview (EN) → <a href="ai_chain_en.html" style="color:#fab219">ai_chain_en.html</a></div><div style="max-width:1180px;margin:0 auto;padding:8px 36px 0;font-family:system-ui,sans-serif;font-size:12.5px;color:#8b929c">Frozen snapshot — data through the page's own latest release date (build 2026-12-19). The collection pipeline refreshes live in production; this public demo ships at a fixed cutoff. Part of <a href="https://github.com/kyk555/etf-market-monitor" style="color:#fab219">etf-market-monitor</a> · educational, descriptive only · not investment advice.</div><main>
+<h1>AI industry chain overview · Cloud → Semis → Power</h1>
+<p class="lead">One chain, three stages: upstream buyer (Big-4 cloud capex) → midstream seller (10 semis revenue) → downstream load (4 IPPs revenue) | all TTM | latest quarter 2026Q3 ｜ read-only, not investment advice</p>
+<p class="note">Detail pages: <a href="ai_cashflow_en.html">Upstream · AI cashflow ledger</a> ｜ <a href="ai_semis_en.html">Midstream · semiconductor chain cashflow</a> ｜ <a href="ai_power_en.html">Downstream · AI power</a>  | The other valuation line: <a href="ai_valuation_en.html">AI valuation & expectation gap</a></p>
+
+<div class="sec"><h2>What this page does (one sentence)</h2>
+<p>AI money flows along one chain: <b>cloud vendors borrow or spend their own cash on chips (capex) → chip companies book revenue → completed data centers draw power → power companies book revenue.</b>。
+This page lines up the three stages' quarterly numbers into one chain and watches two things:<b>(1) whether the hand-off between stages has broken</b>(buyer spent money — did seller revenue follow);<b>(2) whether each stage's own health read has flashed yellow</b>。</p>
+<p>Usage in one line: <b>upstream watches whether self-funding covers spending, midstream watches whether profits are real cash, downstream watches the expansion pace</b> — one headline read per stage; any abrupt change, open the matching detail page.</p>
+<p class="note">This page is the overview — no detailed calculations; every number traces back to the three data layers (SEC XBRL) and the three detail pages.</p></div>
+
+<div class="cards"><div class="card"><div class="v">615B</div><div class="k">Upstream · Cloud vendors Capex（TTM）</div><div class="s">YoY +107.6%</div></div><div class="card"><div class="v">846B</div><div class="k">Midstream · semis revenue (TTM)</div><div class="s">YoY +95.3%</div></div><div class="card"><div class="v">85.1B</div><div class="k">Downstream · Power revenue (TTM)</div><div class="s">YoY -12.1%</div></div><div class="card"><div class="v">72.8%</div><div class="k">Stage 1 reconciliation: cloud capex ÷ semis revenue</div><div class="s">Incremental conversion 1.28</div></div><div class="card"><div class="v">10.1%</div><div class="k">Stage 2 scale: power revenue ÷ semis revenue</div><div class="s">Incremental conversion -0.02</div></div></div>
+
+
+<div class="sec"><h2>What each stage watches (one headline read per stage)</h2>
+<table class="t">
+<thead><tr><th>Stage</th><th>Watch</th><th class="n">Current read</th><th>Status</th></tr></thead><tbody>
+<tr><td><b>Upstream · Cloud vendors</b><br><span class="dim">self-funding vs spending</span></td><td>FCF ratio = (OCF−capex)/OCF (latest quarter first, TTM for reference)</td><td class="n">-15.1%（TTM +9.1%）</td><td><span class="badge warn">Note</span></td></tr>
+<tr><td><b>Midstream · Semiconductors</b><br><span class="dim">real cash vs paper profit</span></td><td>Cash conversion = OCF/net income (TTM)</td><td class="n">0.92</td><td><span class="badge warn">Note</span></td></tr>
+<tr><td><b>Downstream · Power</b><br><span class="dim">expansion pace</span></td><td>Capex (TTM) YoY</td><td class="n">+38.0%</td><td><span class="badge ok">normal</span></td></tr>
+</tbody></table>
+<p class="note">latest-quarter FCF ratio -15.1% (TTM +9.1%); negative = in-quarter spend exceeded operating cashflow — funded by debt / finance leases / drawing down cash (AI cashflow page: 2026-09 is the first negative in-sample) ｜ Cash conversion OCF/net income（TTM）0.92；real cash vs paper profit (below 1 = profit parked in inventory/receivables) ｜ Capex (TTM) YoY +38.0%；expansion = their stance on AI demand (either sign is normal; read direction only)</p></div>
+
+
+<div class="sec"><h2>Where the chain stands now (reading)</h2>
+<p>Latest cell (2026Q3): <b>Every $100 of cloud capex maps to $72 of semiconductor-chain revenue.</b>——
+The ratio has climbed from ~40% in 2020 to here — cloud spending is concentrating on chips (semis take a rising share of AI servers); 
+Stage 1 incremental conversion 1.28 (>1 is normal: semis also sell phones/auto/storage, and equipment makers add a second-order multiplier).
+Stage 2 is a scale gauge, not a reconciliation: <b>the power stage is only ~10% of semiconductors' size</b> — even if data centers are the power companies' largest incremental customer, 
+it grows off a small base and its elasticity is far below semiconductors'; read stage 2 conversion for direction only.</p>
+<p>Constituent fundamentals as of 2026-06: the semis chain is 32.5% of NDX market cap and 26.2% of TTM net income; the 4 power names (CEG/EXC/AEP/XEL) are 0.69% of cap and 0.93% of income — <b>the chain's weight sits almost entirely in the midstream</b> — watching NDX means watching semis first; power is a confirmation signal, not a core-position signal.</p></div>
+
+<div class="sec"><h2>Fig 1 · Chain three stages TTM ($ bn): cloud capex / semis revenue / power revenue</h2>
+<div id="chart1" class="chart"></div>
+<p>This chart is the chain's size and speed. All three lines are <b>trailing-four-quarter sums (TTM)</b> — smoother than single quarters, for trend reading.
+Three layers to read: </p>
+<ul>
+<li><b>The gap between the two big lines is narrowing</b>: cloud capex went from 95B to 615B (since 2020Q4,  <b>6.5x</b> — more than doubling annually); 
+semis revenue went from 228B to 846B (3.7x) over the same span.
+The buyer is growing faster than the seller (6.5x vs 3.7x) — that is what 'cloud spending concentrating on chips' looks like. When the two lines <b>pull apart again</b>, that signals cloud spending rotating to other uses (land, buildings).</li>
+<li><b>Read the slopes, not the levels</b>: semis revenue (846B) being bigger than cloud capex (615B) is normal — semis also sell phones, cars and storage, not just to cloud vendors. What to watch is <b>the relationship between the two slopes</b>: similar slopes = smooth hand-off; cloud's line steepening while semis lag = money spent, goods not yet delivered (a normal lag, but 2-3 consecutive quarters of lag deserves caution).</li>
+<li><b>The green line (power) is on the right axis — the 'small number'</b>: from 21B to 85B, about 10% of semiconductors' size.<b>Don't compare its height with the other two lines</b> (scaled together it would hug the floor) — read its own slope only: turning up = data-center load starting to hit revenue; flat or falling = non-AI factors (tariffs on power prices, fuel) dominating. Its recent -12.1% YoY is what 'small base, big swings' looks like.</li>
+</ul></div>
+
+<div class="sec"><h2>Fig 2 · Two-stage reconciliation: stage 1 ratio / stage 1 conversion / stage 2 scale</h2>
+<div id="chart2" class="chart"></div>
+<p>This chart is the heart of the page — <b>whether the chain has broken shows up here</b>. Three lines, three meanings: </p>
+<ul>
+<li><b>Blue (stage 1 ratio) = cloud capex ÷ semis revenue, now 72.8%</b>In plain words: for every $100 of cloud spending, semis sell $100+ of goods. The ratio climbed from 42% in 2020 to 73% — not cloud vendors splurging, but their spending mix shifting toward <b>a rising chip share</b> (GPU/HBM take a growing share of AI-server value). If this line <b>turns down</b>there are two possible readings: benign (spending rotating to buildings/land; the ratio settles once chip deliveries catch up) and bad (cloud cutting capex) — use the yellow line to tell them apart.</li>
+<li><b>Purple (stage 1 conversion) = semis revenue increment ÷ cloud capex increment — the alarm</b>. In plain words: for each extra dollar of cloud spending, <b></b> semis sell <b></b>a few more dollars. It normally oscillates between 0.5 and 2 (semis have their own demand; equipment makers add a second-order multiplier); <b>a plunge or a negative print = the chain snapped</b> — the last occurrence was 2022Q4 (down to -334.52), after which semis revenue TTM went negative for 2022Q4-2023Q2. Currently 1.28, inside the healthy 0.5-2 band for four straight quarters.</li>
+<li><b>Green (stage 2 scale) = power revenue ÷ semis revenue, now 10.1%</b>. This is not a reconciliation — it's a <b>scale gauge</b>: the power stage is one-tenth of semiconductors. Its slide from a 27% high in 2021 to 10% now is not power weakening — semis simply grew too fast; <b>the denominator's expansion pressed the ratio down</b>. One sentence to remember for this line: power carries confirmation-signal weight, not main-signal weight.</li>
+</ul>
+<p class="note">Caveat: conversion distorts in quarters where the cloud-capex increment approaches zero (denominator near zero; the number jumps, e.g. 2023Q3) — read direction only in those cells, never the value.</p></div>
+
+<div class="sec"><h2>Fig 3 · Three stages' YoY growth (%)</h2>
+<div id="chart3" class="chart"></div>
+<p>This chart puts the three stages' heartbeats together, <b>specifically for lags and misalignment</b>。</p>
+<ul>
+<li><b>Why the three lines being out of sync is normal</b>: money takes time to flow down the chain — cloud vendors <b>in-quarter</b>place orders and spend (capex); semis book the revenue <b>1-2 quarters later</b> (delivery plus acceptance); power books it <b>another 1-2 years later</b> (data center built → grid-connected → metered). So the yellow line (cloud) usually moves first, blue (semis) follows, green (power) trails.<b>It's a change in that order that deserves attention</b>。</li>
+<li><b>Current shape: yellow at +107.6% leads, blue at +95.3% follows</b> — buyer accelerating, seller keeping up: the chain is <b>smooth</b>. Historically, stretches where blue overtakes yellow (around 2024Q1) were misalignment spells — cloud slowing, sellers working off backlogs; a widening yellow-blue gap (yellow far above blue) means 'money spent, goods not delivered' — confirm with fig 2's conversion.</li>
+<li><b>Green at -12.1% is the weakest of the three</b>: power is small and naturally volatile (fuel, prices and hedging can swing a single quarter ±20pp), and CEG is missing the latest quarter so the aggregate covers only 3 names, mixing basis changes into the YoY.<b>Don't draw conclusions from green's reading</b> — its value is directional: turning positive and rising = data-center load crystallizing into revenue; persistently negative = the AI story hasn't reached this stage's revenue yet.</li>
+<li><b>How to read this chart</b>: all three lines rising = chain at full speed; yellow turning (cloud cutting spend) is the earliest alarm — blue and green follow 2-3 quarters later; all three falling means the chain is already contracting, and stocks usually priced it long before.</li>
+</ul></div>
+
+<div class="sec"><h2>Table 1 · Chain, last 8 quarters side by side</h2><table class="t"><thead><tr><th>Quarter</th><th class="n">Cloud capex (B)</th><th class="n">Semis rev (B)</th><th class="n">Power rev (B)</th><th class="n">Cloud capex TTM</th><th class="n">Semis rev TTM</th><th class="n">Power rev TTM</th><th class="n">Stage 1 ratio</th><th class="n">Stage 1 conversion</th><th class="n">Stage 2 scale</th></tr></thead><tbody><tr><td>2024Q4</td><td class="n">72.3</td><td class="n">115.2</td><td class="n">16.59</td><td class="n">228</td><td class="n">404</td><td class="n">70.5</td><td class="n">56.5%</td><td class="n">0.95</td><td class="n">17.4%</td></tr><tr><td>2025Q1</td><td class="n">71.9</td><td class="n">117.2</td><td class="n">19.96</td><td class="n">256</td><td class="n">433</td><td class="n">73.4</td><td class="n">59.1%</td><td class="n">1.04</td><td class="n">17.0%</td></tr><tr><td>2025Q2</td><td class="n">88.2</td><td class="n">123.0</td><td class="n">17.50</td><td class="n">291</td><td class="n">461</td><td class="n">74.6</td><td class="n">63.2%</td><td class="n">0.79</td><td class="n">16.2%</td></tr><tr><td>2025Q3</td><td class="n">97.3</td><td class="n">140.6</td><td class="n">19.87</td><td class="n">330</td><td class="n">496</td><td class="n">73.9</td><td class="n">66.5%</td><td class="n">0.91</td><td class="n">14.9%</td></tr><tr><td>2025Q4</td><td class="n">118.6</td><td class="n">157.4</td><td class="n">19.17</td><td class="n">376</td><td class="n">538</td><td class="n">76.5</td><td class="n">69.9%</td><td class="n">0.91</td><td class="n">14.2%</td></tr><tr><td>2026Q1</td><td class="n">129.8</td><td class="n">184.1</td><td class="n">28.59</td><td class="n">434</td><td class="n">605</td><td class="n">85.1</td><td class="n">71.7%</td><td class="n">1.16</td><td class="n">14.1%</td></tr><tr><td>2026Q2</td><td class="n">165.1</td><td class="n">229.8</td><td class="n">19.90</td><td class="n">511</td><td class="n">712</td><td class="n">87.5</td><td class="n">71.7%</td><td class="n">1.39</td><td class="n">12.3%</td></tr><tr><td>2026Q3</td><td class="n">201.9</td><td class="n">274.5</td><td class="n">17.48</td><td class="n">615</td><td class="n">846</td><td class="n">85.1</td><td class="n">72.8%</td><td class="n">1.28</td><td class="n">10.1%</td></tr></tbody></table>
+<p class="note">All TTM. Conversion distorts when the cloud-capex increment approaches zero (small denominator) — read direction only.</p></div>
+
+<div class="sec"><h2>Data boundaries (stated first, to prevent misreads)</h2>
+<ul class="note">
+<li>The three stages use different bases: <b>cloud capex is 'buying'</b> (includes servers, land and buildings — non-chip spend); <b>semis revenue is 'selling'</b> (includes phones/auto/storage — non-AI demand); <b>power revenue is 'after consumption'</b> (includes residential/commercial). The reconciliation reads <b>trend and abrupt changes</b>, not an accounting identity.</li>
+<li>Lags differ by stage: cloud spends in-quarter, semis book revenue 1-2 quarters later, power later still (PPA signed → grid-connected → metered, 1-2 years); the growth mismatch is structural.</li>
+<li>Semis cash conversion 2026Q3 = 0.92 (below 1 = profit parked in inventory/receivables); this page only carries the read — see the semis page for detail and the 2022 specimen comparison:  <a href="ai_semis_en.html">semis page</a>。</li>
+<li>CEG missing 2026Q3 (downstream covers only 3 names that quarter); TLN is not comparable across its 2023 restructuring; details on the  <a href="ai_power_en.html">power page</a> data boundaries.</li>
+<li>'Position in NDX' uses constituent fundamentals (2026-06), a different date from the cashflow quarters.</li>
+<li>This page presents facts only and makes no buy/sell judgment.</li>
+</ul></div>
+
+</main>
+<script>
+const D1 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "cap": [null, null, null, 95.2, 102.5, 112.5, 120.2, 127.6, 135.7, 141.8, 148.4, 151.1, 149.5, 145.9, 143.6, 147.2, 157.6, 177.0, 198.9, 228.3, 256.0, 291.3, 329.8, 376.1, 433.9, 510.7, 615.4], "semi": [null, null, null, 228.4, 241.8, 257.4, 270.2, 283.7, 295.7, 302.1, 302.9, 294.0, 280.2, 274.1, 277.7, 297.2, 322.3, 347.9, 376.2, 404.0, 432.8, 460.8, 495.9, 538.1, 605.0, 711.9, 845.8], "pw": [null, null, null, 20.54, 32.52, 39.73, 47.38, 58.72, 58.47, 60.84, 66.55, 69.71, 72.81, 73.46, 72.56, 69.19, 66.53, 67.88, 69.59, 70.5, 73.4, 74.57, 73.92, 76.5, 85.13, 87.52, 85.13]};
+const D2 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "r1": [null, null, null, 41.7, 42.4, 43.7, 44.5, 45.0, 45.9, 46.9, 49.0, 51.4, 53.4, 53.2, 51.7, 49.5, 48.9, 50.9, 52.9, 56.5, 59.1, 63.2, 66.5, 69.9, 71.7, 71.7, 72.8], "c1": [null, null, null, null, 184.1, 154.9, 167.5, 181.9, 148.1, 104.2, 12.3, -334.5, 867.3, 169.5, -150.4, 530.7, 242.5, 131.8, 129.1, 94.7, 104.1, 79.0, 91.5, 91.1, 115.7, 139.1, 128.0], "r2": [null, null, null, 9.0, 13.4, 15.4, 17.5, 20.7, 19.8, 20.1, 22.0, 23.7, 26.0, 26.8, 26.1, 23.3, 20.6, 19.5, 18.5, 17.4, 17.0, 16.2, 14.9, 14.2, 14.1, 12.3, 10.1]};
+const D3 = {"x": ["2020Q1", "2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3"], "capY": [null, null, null, null, 36.2, 48.1, 30.6, 25.6, 29.6, 19.8, 20.1, 7.3, -4.5, -9.7, -6.0, 9.4, 30.5, 58.1, 59.3, 68.5, 62.3, 67.0, 65.3, 64.0, 80.5, 87.0, 107.6], "semiY": [null, null, null, null, 26.0, 29.0, 21.4, 21.4, 18.4, 9.2, 1.1, -11.7, -17.9, -8.0, 4.8, 28.8, 39.7, 36.9, 36.7, 31.9, 32.5, 29.4, 33.3, 36.6, 57.1, 86.9, 95.3], "pwY": [null, null, null, null, 245.6, 152.0, 120.2, 249.2, -1.5, 19.8, 40.7, 19.9, 18.7, 4.5, -4.6, -17.7, -13.5, 9.0, 9.1, 5.8, 17.0, 7.2, -3.2, 15.5, 43.2, 13.7, -12.1]};
+
+function draw1(){
+  const el = document.getElementById('chart1'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['cloud capex','semis revenue','power revenue']},
+    grid: {left:60, right:60, top:36, bottom:56},
+    xAxis: {type:'category', data:D1.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'$ bn', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'power (small)', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'cloud capex', type:'line', data:D1.cap, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'semis revenue', type:'line', data:D1.semi, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'power revenue', type:'line', yAxisIndex:1, data:D1.pw, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw2(){
+  const el = document.getElementById('chart2'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['Stage 1 ratio','Stage 1 conversion','Stage 2 scale']},
+    grid: {left:56, right:56, top:36, bottom:56},
+    xAxis: {type:'category', data:D2.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: [{type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+            {type:'value', name:'conversion %', axisLabel:{color:'#9ca3af'}, splitLine:{show:false}}],
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'Stage 1 ratio', type:'line', data:D2.r1, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'Stage 1 conversion', type:'line', yAxisIndex:1, data:D2.c1, itemStyle:{color:'#c792ea'}, lineStyle:{width:2}},
+      {name:'Stage 2 scale', type:'line', data:D2.r2, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+function draw3(){
+  const el = document.getElementById('chart3'); if(!window.echarts) return;
+  const c = echarts.init(el);
+  c.setOption({
+    tooltip: {trigger:'axis'},
+    legend: {textStyle:{color:'#9ca3af'}, data:['Cloud capex YoY','Semis rev YoY','Power rev YoY']},
+    grid: {left:52, right:20, top:36, bottom:56},
+    xAxis: {type:'category', data:D3.x, axisLabel:{color:'#9ca3af', rotate:45}},
+    yAxis: {type:'value', name:'%', nameTextStyle:{color:'#9ca3af'}, axisLabel:{color:'#9ca3af'}},
+    dataZoom: [{type:'inside'}],
+    series: [
+      {name:'Cloud capex YoY', type:'line', data:D3.capY, itemStyle:{color:'#ffb300'}, lineStyle:{width:2}},
+      {name:'Semis rev YoY', type:'line', data:D3.semiY, itemStyle:{color:'#4a9eff'}, lineStyle:{width:2}},
+      {name:'Power rev YoY', type:'line', data:D3.pwY, itemStyle:{color:'#3ecf8e'}, lineStyle:{width:2}},
+    ],
+  });
+  window.addEventListener('resize', ()=>c.resize());
+}
+draw1(); draw2(); draw3();
+</script>
+<div style="max-width:1180px;margin:20px auto 30px;padding:14px 36px;border-top:1px solid #2a2e35;font-family:system-ui,sans-serif;font-size:12px;color:#565d66;line-height:1.7">Frozen educational snapshot of a private research dashboard. Built from public official statistics and public SEC filings; describes only what has already happened; implements no trading strategy; not investment advice. Source: github.com/kyk555/etf-market-monitor.</div></body></html>
