@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 data/*_daily.csv
 !data/sample_qqq.csv
+scripts/_gate_tmp.js
