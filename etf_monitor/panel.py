@@ -35,13 +35,13 @@ h1 {{ color:{STRONG}; font-size:30px; margin:26px 0 4px; }}
 
 # section registry: key -> (en_label, zh_label, en_file, zh_file)
 SECTIONS = [
+    ("macro", "Macro Quadrant", "宏观象限", "macro_en.html", "macro.html"),
+    ("ai_chain", "AI Chain", "AI 链", "ai_chain_en.html", "ai_chain.html"),
+    ("tops_bottoms", "Tops & Bottoms", "顶底库", "tops_bottoms_en.html", "tops_bottoms.html"),
     ("portrait", "Nasdaq portrait", "纳指画像", "index.html", "index_zh.html"),
     ("qqq", "QQQ panel", "QQQ 面板", "qqq.html", "qqq_zh.html"),
     ("report", "Honest report", "诚实报告", "qqq_report.html", "qqq_report_zh.html"),
     ("compare", "Comparison", "家族对比", "compare.html", "compare_zh.html"),
-    ("macro", "Macro quadrant", "宏观象限", "macro_en.html", "macro.html"),
-    ("ai_chain", "AI chain", "AI 链", "ai_chain_en.html", "ai_chain.html"),
-    ("tops_bottoms", "Swings library", "顶底库", "tops_bottoms_en.html", "tops_bottoms.html"),
 ]
 
 # counterpart map: file -> the same section in the other language
